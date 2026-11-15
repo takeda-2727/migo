@@ -3,19 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Homepage</title>
-  <link rel="stylesheet" href="style.css">
+  <title>MIGO — Daikanyama Tacos / Enoshima Beach</title>
+  <meta name="description" content="代官山のメキシカン・アメリカン タコス「MIGO Daikanyama」と、江ノ島の海の家。">
+  <script src="js/pt-head.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header>
-    <h1>My Homepage</h1>
+<body class="page-hub" data-theme="dark">
+
+  <!-- loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__disc" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#0c0b0b"/>
+        <g fill="none" stroke="rgba(255,255,255,.08)">
+          <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/>
+          <circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/>
+        </g>
+        <path d="M100 4 A96 96 0 0 1 180 48" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>
+        <circle cx="100" cy="100" r="34" fill="#d8432c"/>
+        <text x="100" y="106" text-anchor="middle" font-family="Shrikhand" font-size="17" fill="#f8f1e1">MIGO</text>
+        <circle cx="100" cy="100" r="3" fill="#0c0b0b"/>
+      </svg>
+      <p class="loader__count"><span id="loader-num">0</span>%</p>
+      <p class="loader__label">DROPPING THE NEEDLE…</p>
+    </div>
+  </div>
+  <div class="pt" aria-hidden="true">
+    <div class="pt__layer"></div><div class="pt__layer"></div><div class="pt__layer"></div>
+    <div class="pt__label"><span class="pt__kicker"></span><span class="pt__title"></span></div>
+  </div>
+  <script>window.PT_ENTER && ptPaint(window.PT_ENTER)</script>
+
+  <header class="header">
+    <a href="index.html" class="header__logo" data-magnetic aria-label="MIGO トップ">MIGO</a>
+    <nav class="header__nav" aria-label="メイン">
+      <a href="daikanyama.html">Daikanyama</a>
+      <a href="enoshima.html">Enoshima</a>
+    </nav>
+    <button class="header__menu" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
   </header>
+  <nav class="gnav" aria-label="グローバル">
+    <a href="index.html"><span>Home</span><small>00</small></a>
+    <a href="daikanyama.html"><span>Daikanyama</span><small>01 / TACOS</small></a>
+    <a href="enoshima.html"><span>Enoshima</span><small>02 / BEACH</small></a>
+  </nav>
+
+  <canvas id="gl-hub" class="gl-bg" aria-hidden="true"></canvas>
+
   <main>
-    <p>ようこそ！ここから新しいホームページを作っていきます。</p>
+    <section class="hub" aria-label="MIGO">
+      <a class="hub__side hub__side--a" href="daikanyama.html" data-cursor="TACOS">
+        <span class="kicker">Side A — Tacos</span>
+        <h2 class="hub__title">Daikanyama</h2>
+        <p class="hub__desc">代官山のメキシカン・アメリカン タコス</p>
+        <span class="hub__go">ENTER <span>→</span></span>
+      </a>
+      <a class="hub__side hub__side--b" href="enoshima.html" data-cursor="BEACH">
+        <span class="kicker">Side B — Beach</span>
+        <h2 class="hub__title">Enoshima</h2>
+        <p class="hub__desc">江ノ島の海の家(準備中)</p>
+        <span class="hub__go"><span>←</span> ENTER</span>
+      </a>
+      <h1 class="hub__logo"><span data-split data-stagger=".3" data-duration="1.6" data-delay=".5">MIGO</span></h1>
+      <p class="hub__tag">TWO PLACES · ONE GROOVE</p>
+      <div class="hub__scroll" aria-hidden="true">SCROLL</div>
+    </section>
+
+    <section class="statement" data-theme="dark">
+      <span class="kicker" data-fade>About MIGO</span>
+      <p data-words style="margin-top:32px">From a back street in Daikanyama to the shore of Enoshima — <em>tacos,</em> music, and salty air on the same record.</p>
+      <p class="ja" data-fade>代官山の路地裏にある小さなタコス屋と、江ノ島の海の家。A面とB面のように、ひとつのレコードに収まった二つの場所。<span class="tbd">仮コピー</span></p>
+    </section>
+
+    <section class="places" aria-label="店舗">
+      <a class="place" href="daikanyama.html" data-tilt data-cursor="VIEW">
+        <div class="place__media">
+          <span class="place__chip">SIDE A</span>
+          <img src="assets/img/daikanyama-door.jpg" alt="MIGO Daikanyama のレコード型ロゴが描かれた入口ガラス" loading="lazy">
+        </div>
+        <div class="place__body">
+          <h3 class="place__name">MIGO Daikanyama</h3>
+          <span class="place__num">01 / TACOS</span>
+        </div>
+      </a>
+      <a class="place" href="enoshima.html" data-tilt data-cursor="VIEW" style="margin-top:12vh">
+        <div class="place__media">
+          <span class="place__chip">SIDE B</span>
+          <div class="ph">PHOTO COMING SOON</div>
+        </div>
+        <div class="place__body">
+          <h3 class="place__name">MIGO Beach Enoshima</h3>
+          <span class="place__num">02 / BEACH</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="marquee" data-theme="dark" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Tacos <i>y</i> Beach</span>
+        <span class="marquee__item">Daikanyama <i>✶</i></span>
+        <span class="marquee__item">Enoshima <i>✶</i></span>
+      </div>
+    </div>
   </main>
-  <footer>
-    <small>&copy; 2026</small>
+
+  <footer class="footer" data-theme="dark">
+    <p class="footer__big"><span data-split>¡Gracias!</span></p>
+    <div class="footer__grid">
+      <div><h3>01 / TACOS</h3><a href="daikanyama.html">MIGO Daikanyama</a></div>
+      <div><h3>02 / BEACH</h3><a href="enoshima.html">MIGO Beach Enoshima</a></div>
+      <div><h3>FOLLOW</h3><a href="#" aria-disabled="true">Instagram <span class="tbd">準備中</span></a></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 MIGO</span><span>TOKYO · KANAGAWA</span></div>
   </footer>
-  <script src="script.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shader-bg.js"></script>
+  <script src="js/hub.js"></script>
 </body>
 </html>

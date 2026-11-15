@@ -1,0 +1,323 @@
+/* =========================================================
+   MIGO Daikanyama — page script
+   ========================================================= */
+(() => {
+  const { reduce } = window.MIGO;
+  const PAL = ["#d8432c", "#f3a51a", "#e8579a", "#2e7a59", "#bfe0d1", "#f8f1e1"];
+  const isMobile = () => innerWidth <= 768;
+
+  /* ---------- papel picado (cut-paper flags) ---------- */
+  function papelPath(w, h, seed) {
+    // outer: rect with zig-zag bottom; holes via even-odd
+    let d = `M0 0H${w}V${h - 10}`;
+    const teeth = 8;
+    for (let i = teeth; i >= 0; i--) d += `L${(w / teeth) * i} ${i % 2 ? h : h - 10}`;
+    d += "Z";
+    const hole = (cx, cy, r, type) => {
+      if (type === 0) return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+      if (type === 1) return `M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}Z`;
+      // petal / flower-ish: 4 small diamonds
+      const s = r * 0.55;
+      return [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => `M${cx + a * s} ${cy + b * s - s * 0.6}L${cx + a * s + s * 0.6} ${cy + b * s}L${cx + a * s} ${cy + b * s + s * 0.6}L${cx + a * s - s * 0.6} ${cy + b * s}Z`).join("");
+    };
+    // central motif
+    d += hole(w / 2, h * 0.42, w * 0.2, seed % 3);
+    d += hole(w / 2, h * 0.42, w * 0.07, (seed + 1) % 2);
+    // border dots + corner diamonds
+    for (let i = 0; i < 5; i++) d += hole(w * (0.14 + i * 0.18), h * 0.1, 2.4, 0);
+    d += hole(w * 0.18, h * 0.72, 5, 1) + hole(w * 0.82, h * 0.72, 5, 1);
+    d += hole(w * 0.18, h * 0.3, 4, 2) + hole(w * 0.82, h * 0.3, 4, 2);
+    for (let i = 0; i < 4; i++) d += hole(w * (0.26 + i * 0.16), h * 0.8, 3, (i + seed) % 2);
+    return d;
+  }
+  document.querySelectorAll(".papel").forEach((p) => {
+    const flags = p.querySelector(".papel__flags");
+    const n = isMobile() ? 6 : 11;
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      const c = ["#f3a51a", "#e8579a", "#2e7a59", "#bfe0d1", "#f8f1e1"][i % 5];
+      const sag = Math.sin((i / (n - 1)) * Math.PI) * 18; // string sags in the middle
+      html += `<div class="papel__flag" style="--d:${(3 + (i % 4) * 0.45).toFixed(2)}s;--delay:${(-i * 0.37).toFixed(2)}s;--y:${sag.toFixed(1)}px">
+        <svg viewBox="0 0 80 96"><path fill="${c}" fill-rule="evenodd" d="${papelPath(80, 96, i)}"/></svg></div>`;
+    }
+    flags.innerHTML = html;
+    // the string (follows the sag)
+    p.querySelector(".papel__string").innerHTML =
+      `<svg viewBox="0 0 100 10" preserveAspectRatio="none" width="100%" height="40"><path d="M0 1 Q50 ${isMobile() ? 6 : 9} 100 1" fill="none" stroke="currentColor" stroke-width=".25" vector-effect="non-scaling-stroke"/></svg>`;
+  });
+
+  /* ---------- hero intro + bg collapse (blue-yard movieBg clip) ---------- */
+  const hero = document.querySelector(".t-hero");
+  const heroBg = document.querySelector(".t-hero__bg");
+  window.MIGO.onReady(() => {
+    if (reduce) return;
+    gsap.from(".papel__flag", { yPercent: -120, rotate: () => gsap.utils.random(-30, 30), duration: 1.6, ease: "elastic.out(1, .5)", stagger: { each: 0.05, from: "center" } });
+    gsap.from(".t-hero__foot > *", { y: 30, autoAlpha: 0, duration: 1.2, ease: "expo.out", delay: 0.6, stagger: 0.1 });
+    gsap.timeline({
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 },
+    })
+      .to(heroBg, { clipPath: "inset(6% 5% 22% 5% round 48px)", ease: "none" }, 0)
+      .to(".t-hero__title", { yPercent: -30, ease: "none" }, 0)
+      .to(".papel", { yPercent: -60, autoAlpha: 0, ease: "none" }, 0);
+  });
+  gsap.set(heroBg, { clipPath: "inset(0% 0% 0% 0% round 0px)" });
+
+  /* ---------- horizontal menu (pinned on desktop) ---------- */
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 769px)", () => {
+    const section = document.querySelector(".t-menu");
+    const track = document.querySelector(".t-menu__track");
+    const bar = document.querySelector(".t-menu__bar span");
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    const tween = gsap.to(track, {
+      x: () => -dist(), ease: "none",
+      scrollTrigger: {
+        trigger: section, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1,
+        invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (s) => gsap.set(bar, { scaleX: s.progress }),
+      },
+    });
+    const cards = [...track.querySelectorAll(".mcard")];
+    cards.forEach((card, i) => {
+      const r = i % 2 ? 7 : -7;
+      gsap.fromTo(card, { rotate: r, yPercent: 14 }, {
+        rotate: r * 0.25, yPercent: 0, ease: "none",
+        scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "center 60%", scrub: true },
+      });
+      // hover pushes neighbours apart (blue-yard menuCard hover)
+      card.addEventListener("pointerenter", () => {
+        cards.forEach((c, j) => { if (j !== i) gsap.to(c, { xPercent: j < i ? -9 : 9, duration: 1.1, ease: "expo.out" }); });
+        gsap.to(card, { scale: 1.04, duration: 1.1, ease: "expo.out" });
+      });
+      card.addEventListener("pointerleave", () => gsap.to(cards, { xPercent: 0, scale: 1, duration: 1.1, ease: "expo.out" }));
+    });
+    return () => gsap.set(cards, { clearProps: "all" });
+  });
+
+  /* ---------- tracklist preview follower ---------- */
+  const preview = document.querySelector(".preview");
+  if (preview && window.MIGO.fine && !reduce) {
+    const pos = { x: 0, y: 0, vx: 0 };
+    const icon = preview.querySelector("use");
+    gsap.ticker.add(() => {
+      const nx = pos.x + (window.MIGO.mouse.x - pos.x) * 0.14;
+      pos.vx = nx - pos.x; pos.x = nx;
+      pos.y += (window.MIGO.mouse.y - pos.y) * 0.14;
+      preview.style.left = pos.x + "px"; preview.style.top = pos.y + "px";
+      preview.style.rotate = gsap.utils.clamp(-25, 25, pos.vx * 1.4) + "deg";
+    });
+    document.querySelectorAll(".track").forEach((t) => {
+      t.addEventListener("pointerenter", () => {
+        preview.style.background = t.dataset.color || "#e8579a";
+        if (icon) icon.setAttribute("href", "#" + (t.dataset.icon || "i-cup"));
+        gsap.to(preview, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" });
+      });
+      t.addEventListener("pointerleave", () => gsap.to(preview, { scale: 0, opacity: 0, duration: 0.5, ease: "expo.out" }));
+    });
+  }
+
+  /* =========================================================
+     WebGL — spinning 3D vinyl (amanation cube behaviour:
+     overshoot scale-in + full spin, sin float, drag to rotate)
+     ========================================================= */
+  const canvas = document.getElementById("gl-record");
+  if (!canvas || !window.THREE) return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // full-screen MSAA canvas: cap fill cost
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 13);
+
+  function grooveTexture() {
+    const S = 1024, c = document.createElement("canvas");
+    c.width = c.height = S;
+    const g = c.getContext("2d"), cx = S / 2;
+    g.fillStyle = "#0c0b0b"; g.fillRect(0, 0, S, S);
+    // fine grooves
+    for (let r = 175; r < 506; r += 1.5) {
+      g.strokeStyle = `rgba(255,255,255,${(0.025 + Math.random() * 0.06).toFixed(3)})`;
+      g.lineWidth = 0.7;
+      g.beginPath(); g.arc(cx, cx, r, 0, Math.PI * 2); g.stroke();
+    }
+    // track gaps
+    [240, 318, 392, 460].forEach((r) => {
+      g.strokeStyle = "#000"; g.lineWidth = 6; g.beginPath(); g.arc(cx, cx, r, 0, 7); g.stroke();
+      g.strokeStyle = "rgba(255,255,255,.16)"; g.lineWidth = 1; g.beginPath(); g.arc(cx, cx, r + 3.5, 0, 7); g.stroke();
+    });
+    // static sheen baked lightly
+    const sh = g.createConicGradient ? g.createConicGradient(0.6, cx, cx) : null;
+    if (sh) {
+      sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.06, "rgba(255,255,255,.08)"); sh.addColorStop(0.12, "rgba(255,255,255,0)");
+      sh.addColorStop(0.5, "rgba(255,255,255,0)"); sh.addColorStop(0.56, "rgba(255,255,255,.07)"); sh.addColorStop(0.62, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = sh; g.beginPath(); g.arc(cx, cx, 506, 0, 7); g.arc(cx, cx, 172, 0, 7, true); g.fill();
+    }
+    // label
+    const lr = 172;
+    g.fillStyle = "#efe2bd"; g.beginPath(); g.arc(cx, cx, lr, 0, 7); g.fill();
+    // sunburst on label
+    for (let i = 0; i < 36; i++) {
+      g.fillStyle = i % 2 ? "rgba(216,67,44,.10)" : "rgba(243,165,26,.12)";
+      g.beginPath(); g.moveTo(cx, cx); g.arc(cx, cx, lr, (i / 36) * Math.PI * 2, ((i + 1) / 36) * Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = "#d8432c"; g.lineWidth = 12; g.beginPath(); g.arc(cx, cx, lr - 14, 0, 7); g.stroke();
+    g.strokeStyle = "#15120f"; g.lineWidth = 2; g.beginPath(); g.arc(cx, cx, lr - 26, 0, 7); g.stroke();
+    g.fillStyle = "#15120f"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = '400 92px "Shrikhand", serif'; g.fillText("MIGO", cx, cx - 34);
+    g.font = '400 30px "Anton", sans-serif'; g.fillText("TACOS · DAIKANYAMA", cx, cx + 46);
+    g.font = '400 17px "DM Mono", monospace'; g.fillText("SIDE A   ·   33⅓ RPM", cx, cx + 86);
+    // circular text
+    const txt = " ★ HECHO CON AMOR ★ TOKYO ★ MEXICAN-AMERICAN TACOS";
+    g.font = '400 15px "DM Mono", monospace';
+    for (let i = 0; i < txt.length; i++) {
+      const a = (i / txt.length) * Math.PI * 2 - Math.PI / 2;
+      g.save(); g.translate(cx + Math.cos(a) * (lr - 46), cx + Math.sin(a) * (lr - 46)); g.rotate(a + Math.PI / 2); g.fillText(txt[i], 0, 0); g.restore();
+    }
+    g.fillStyle = "#0c0b0b"; g.beginPath(); g.arc(cx, cx, 11, 0, 7); g.fill();
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return tex;
+  }
+
+  const holder = new THREE.Group(); // position / tilt
+  const spinner = new THREE.Group(); // spin around record axis
+  holder.add(spinner);
+  scene.add(holder);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+  const key = new THREE.DirectionalLight(0xffffff, 0.6); key.position.set(4, 6, 8); scene.add(key);
+  const warm = new THREE.PointLight(0xffa04a, 1.1, 30); warm.position.set(-4, 2, 7); scene.add(warm);
+  const pink = new THREE.PointLight(0xe8579a, 0.9, 30); pink.position.set(5, -4, 4); scene.add(pink);
+
+  // confetti (papel colours) drifting around the record
+  const CONF = isMobile() ? 40 : 90;
+  const confetti = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(0.16, 0.1),
+    new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true }),
+    CONF
+  );
+  const cData = [];
+  const dummy = new THREE.Object3D();
+  const col = new THREE.Color();
+  for (let i = 0; i < CONF; i++) {
+    cData.push({
+      x: THREE.MathUtils.randFloatSpread(16), y: THREE.MathUtils.randFloatSpread(10), z: THREE.MathUtils.randFloat(-4, 3),
+      vy: THREE.MathUtils.randFloat(0.15, 0.5), rx: Math.random() * 6, ry: Math.random() * 6,
+      sx: THREE.MathUtils.randFloat(0.6, 2.2), sy: THREE.MathUtils.randFloat(0.6, 2.2), ph: Math.random() * 6,
+    });
+    confetti.setColorAt(i, col.set(PAL[i % 5]));
+  }
+  scene.add(confetti);
+
+  let record = null;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    const geo = new THREE.CylinderGeometry(2.6, 2.6, 0.06, 160, 1);
+    const top = new THREE.MeshPhysicalMaterial({ map: grooveTexture(), roughness: 0.32, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.12 });
+    const side = new THREE.MeshStandardMaterial({ color: 0x0c0b0b, roughness: 0.35 });
+    record = new THREE.Mesh(geo, [side, top, top]);
+    spinner.add(record);
+  });
+
+  // state driven by scroll
+  const S = {
+    intro: reduce ? 1 : 0, introSpin: 0,
+    p1: 0, p2: 0, p3: 0,
+    drag: 0, dragTilt: 0, spin: 0,
+  };
+  const keyA = () => isMobile()
+    ? { x: 0, y: 1.0, tilt: -0.55, scale: 0.78, op: 1 }
+    : { x: 2.35, y: -0.1, tilt: -0.5, scale: 1, op: 1 };
+  const keyB = () => isMobile()
+    ? { x: -1.2, y: 4.5, tilt: -1.3, scale: 0.4, op: 0 }
+    : { x: -4.6, y: 2.6, tilt: -1.3, scale: 0.45, op: 0 };
+  const keyC = () => isMobile()
+    ? { x: 1.2, y: -0.8, tilt: -0.25, scale: 0.85, op: 0.5 }
+    : { x: 3.2, y: 0.2, tilt: -0.52, scale: 1.2, op: 1 };
+  const keyD = () => ({ ...keyC(), y: 4.5, op: 0 });
+  const mix = (a, b, t) => { const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o; };
+
+  window.MIGO.onReady(() => {
+    if (!reduce) {
+      // amanation-style entrance: overshoot scale + full rotation
+      gsap.to(S, { intro: 1, duration: 1.9, ease: "back.out(1.6)", delay: 0.15 });
+      gsap.fromTo(S, { introSpin: -Math.PI * 2.2 }, { introSpin: 0, duration: 2.1, ease: "power3.inOut", delay: 0.15 });
+    }
+    ScrollTrigger.create({ trigger: ".t-hero", start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (S.p1 = s.progress) });
+    ScrollTrigger.create({ trigger: ".t-sideb", start: "top 85%", end: "top 15%", scrub: true, onUpdate: (s) => (S.p2 = s.progress) });
+    ScrollTrigger.create({ trigger: ".t-sideb", start: "bottom 100%", end: "bottom 45%", scrub: true, onUpdate: (s) => (S.p3 = s.progress) });
+  });
+
+  // drag to scratch / rotate
+  const dragZone = document.querySelector(".t-hero__drag");
+  if (dragZone) {
+    let down = false, lx = 0, ly = 0;
+    dragZone.addEventListener("pointerdown", (e) => { down = true; lx = e.clientX; ly = e.clientY; dragZone.setPointerCapture(e.pointerId); });
+    dragZone.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      S.drag += (e.clientX - lx) * 0.004;
+      S.dragTilt = gsap.utils.clamp(-0.6, 0.6, S.dragTilt + (e.clientY - ly) * 0.004);
+      lx = e.clientX; ly = e.clientY;
+    });
+    const up = () => { down = false; gsap.to(S, { dragTilt: 0, duration: 1.6, ease: "elastic.out(1, .4)" }); };
+    dragZone.addEventListener("pointerup", up);
+    dragZone.addEventListener("pointercancel", up);
+  }
+
+  const ease = (t) => t * t * (3 - 2 * t);
+  const mouse = { x: 0, y: 0 };
+  const clock = new THREE.Clock();
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  gsap.ticker.add(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+    mouse.x += (window.MIGO.mouse.nx - mouse.x) * 0.05;
+    mouse.y += (window.MIGO.mouse.ny - mouse.y) * 0.05;
+
+    let s = mix(keyA(), keyB(), ease(S.p1));
+    s = mix(s, keyC(), ease(S.p2));
+    s = mix(s, keyD(), ease(S.p3));
+    canvas.style.opacity = s.op.toFixed(3);
+    if (s.op < 0.01) return; // skip rendering when invisible
+
+    // spin: base 33⅓ feel + scroll velocity + drag inertia
+    const v = Math.abs(window.MIGO.velocity);
+    S.spin += dt * (0.9 + Math.min(v * 0.08, 6)) + S.drag;
+    S.drag *= 0.92;
+    spinner.rotation.y = -(S.spin + S.introSpin);
+
+    const sc = s.scale * S.intro;
+    holder.scale.setScalar(Math.max(sc, 0.0001));
+    holder.position.set(s.x + mouse.x * 0.25, s.y + Math.sin(t * 1.2) * 0.12 + mouse.y * 0.15, 0);
+    holder.rotation.set(Math.PI / 2 + s.tilt + S.dragTilt - mouse.y * 0.18, 0, -0.12 + mouse.x * 0.2);
+
+    // face-on in Side B -> soften lights so the vinyl stays black
+    key.intensity = 0.6 - 0.28 * S.p2;
+    pink.intensity = 0.9 * (1 - 0.85 * S.p2);
+    warm.intensity = 1.1 * (1 - 0.5 * S.p2);
+    warm.position.x = -4 + mouse.x * 6;
+    warm.position.y = 2 + mouse.y * 4;
+
+    for (let i = 0; i < CONF; i++) {
+      const c = cData[i];
+      c.y -= c.vy * dt * (1 + v * 0.05);
+      if (c.y < -6) { c.y = 6; c.x = THREE.MathUtils.randFloatSpread(16); }
+      dummy.position.set(c.x + Math.sin(t * 0.8 + c.ph) * 0.4, c.y, c.z);
+      dummy.rotation.set(c.rx + t * c.sx, c.ry + t * c.sy, t * 0.3 + c.ph);
+      dummy.updateMatrix();
+      confetti.setMatrixAt(i, dummy.matrix);
+    }
+    confetti.instanceMatrix.needsUpdate = true;
+    confetti.material.opacity = Math.min(1, S.intro) * (1 - S.p1 * 0.9);
+
+    renderer.render(scene, camera);
+  });
+})();

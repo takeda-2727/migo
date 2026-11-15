@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIGO Daikanyama — Mexican-American Tacos</title>
+  <meta name="description" content="代官山のメキシカン・アメリカン タコス、MIGO Daikanyama。">
+  <script src="js/pt-head.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-tacos">
+
+  <!-- icon set -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-taco" viewBox="0 0 120 90">
+      <path d="M12 38 Q60 2 108 38" stroke="#2e7a59" stroke-width="16" stroke-linecap="round" fill="none" stroke-dasharray="1 11"/>
+      <ellipse cx="60" cy="38" rx="48" ry="13" fill="var(--meat, #8a4b2a)"/>
+      <circle cx="38" cy="31" r="5" fill="#d8432c"/><circle cx="62" cy="26" r="5" fill="#d8432c"/><circle cx="84" cy="32" r="5" fill="#d8432c"/>
+      <circle cx="50" cy="29" r="3" fill="#f8f1e1"/><circle cx="74" cy="28" r="3" fill="#f8f1e1"/>
+      <path d="M6 38 A54 48 0 0 0 114 38 Z" fill="#f2c46b" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 52h6M42 66h6M66 72h6M88 58h6M56 50h5" stroke="#c98f2e" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 100 100">
+      <path d="M60 4 L50 42" stroke="#15120f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M24 30 H76 L70 92 H30 Z" fill="#f8f1e1" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M26 46 H74 L70.5 89 H29.5Z" fill="var(--drink, #e8579a)"/>
+      <circle cx="74" cy="32" r="12" fill="#9bc53d" stroke="#15120f" stroke-width="3"/>
+      <path d="M74 22 V42 M64 32 H84" stroke="#15120f" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-bottle" viewBox="0 0 100 100">
+      <path d="M42 6h16v20c0 6 10 10 10 22v44a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V48c0-12 10-16 10-22z" fill="var(--drink, #f3a51a)" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="34" y="54" width="32" height="22" fill="#f8f1e1" stroke="#15120f" stroke-width="2"/>
+      <circle cx="50" cy="65" r="5" fill="#d8432c"/>
+    </symbol>
+    <symbol id="i-corn" viewBox="0 0 100 100">
+      <path d="M50 96 L50 72" stroke="#8a4b2a" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="50" cy="42" rx="16" ry="34" fill="#f3c73a" stroke="#15120f" stroke-width="3"/>
+      <path d="M36 30h28M35 42h30M36 54h28M41 18h18M41 66h18" stroke="#c98f2e" stroke-width="2"/>
+      <path d="M50 78 C30 72 22 52 28 32 C38 52 44 64 50 78Z M50 78 C70 72 78 52 72 32 C62 52 56 64 50 78Z" fill="#2e7a59" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-churro" viewBox="0 0 100 100">
+      <g transform="rotate(-30 50 50)">
+        <rect x="40" y="6" width="20" height="88" rx="10" fill="#c98f2e" stroke="#15120f" stroke-width="3"/>
+        <path d="M45 14v72M50 12v76M55 14v72" stroke="#8a4b2a" stroke-width="1.5"/>
+      </g>
+      <circle cx="22" cy="30" r="2.5" fill="#f8f1e1"/><circle cx="78" cy="70" r="2.5" fill="#f8f1e1"/><circle cx="30" cy="76" r="2" fill="#f8f1e1"/>
+    </symbol>
+    <symbol id="i-chili" viewBox="0 0 100 100">
+      <path d="M70 22 C88 30 84 60 60 78 C46 88 26 90 14 86 C34 80 48 66 54 50 C58 36 60 26 70 22Z" fill="#d8432c" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M70 22 C70 14 76 8 84 8" stroke="#2e7a59" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </svg>
+
+  <!-- loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__disc" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#0c0b0b"/>
+        <g fill="none" stroke="rgba(255,255,255,.08)">
+          <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/>
+          <circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/>
+        </g>
+        <path d="M100 4 A96 96 0 0 1 180 48" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>
+        <circle cx="100" cy="100" r="34" fill="#d8432c"/>
+        <text x="100" y="106" text-anchor="middle" font-family="Shrikhand" font-size="17" fill="#f8f1e1">MIGO</text>
+        <circle cx="100" cy="100" r="3" fill="#0c0b0b"/>
+      </svg>
+      <p class="loader__count"><span id="loader-num">0</span>%</p>
+      <p class="loader__label">DROPPING THE NEEDLE…</p>
+    </div>
+  </div>
+  <div class="pt" aria-hidden="true">
+    <div class="pt__layer"></div><div class="pt__layer"></div><div class="pt__layer"></div>
+    <div class="pt__label"><span class="pt__kicker"></span><span class="pt__title"></span></div>
+  </div>
+  <script>window.PT_ENTER && ptPaint(window.PT_ENTER)</script>
+
+  <header class="header">
+    <a href="index.html" class="header__logo" data-magnetic aria-label="MIGO トップ">MIGO</a>
+    <nav class="header__nav" aria-label="メイン">
+      <a href="daikanyama.html" aria-current="page">Daikanyama</a>
+      <a href="enoshima.html">Enoshima</a>
+    </nav>
+    <button class="header__menu" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <nav class="gnav" aria-label="グローバル">
+    <a href="index.html"><span>Home</span><small>00</small></a>
+    <a href="daikanyama.html"><span>Daikanyama</span><small>01 / TACOS</small></a>
+    <a href="enoshima.html"><span>Enoshima</span><small>02 / BEACH</small></a>
+  </nav>
+
+  <canvas id="gl-record" class="gl-bg" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- HERO -->
+    <section class="t-hero" aria-label="MIGO Daikanyama">
+      <div class="t-hero__bg" aria-hidden="true">
+        <div class="t-hero__rays"></div>
+        <div class="t-hero__sun"></div>
+      </div>
+      <div class="papel" aria-hidden="true">
+        <div class="papel__string" style="color:#15120f"></div>
+        <div class="papel__flags"></div>
+      </div>
+      <div class="t-hero__drag" data-cursor="DRAG" aria-hidden="true"></div>
+      <div class="t-hero__inner">
+        <h1 class="t-hero__title">
+          <span data-split data-stagger=".28" data-duration="1.5" data-rot="8">Migo</span>
+          <small><span data-split data-delay=".35" data-stagger=".4">Tacos · Daikanyama</span></small>
+        </h1>
+        <div class="t-hero__foot">
+          <p class="t-hero__lead">トルティーヤの上で、メキシコとアメリカが混ざり合う。<br>代官山の路地にある、小さなタコス・スタンド。<span class="tbd">仮コピー</span></p>
+          <p class="t-hero__meta">MEXICAN-AMERICAN TACOS<br>DAIKANYAMA, TOKYO<br>SINCE —</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Al Pastor <svg><use href="#i-taco"/></svg></span>
+        <span class="marquee__item">Carnitas <i>y</i></span>
+        <span class="marquee__item">Birria <svg><use href="#i-chili"/></svg></span>
+        <span class="marquee__item">¡Salud! <svg><use href="#i-cup"/></svg></span>
+      </div>
+    </div>
+
+    <!-- CONCEPT -->
+    <section class="section t-concept" id="concept">
+      <figure class="t-concept__media" style="margin:0">
+        <div data-clip style="height:100%;border-radius:1.6rem">
+          <img src="assets/img/daikanyama-door.jpg" alt="MIGO Daikanyama の入口。ガラスにレコード型のロゴ" loading="lazy">
+        </div>
+        <figcaption>THE FRONT DOOR — DAIKANYAMA</figcaption>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs><path id="stampc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+            <circle cx="50" cy="50" r="49" fill="#f3a51a"/>
+            <text font-family="DM Mono" font-size="8.2" letter-spacing="2.6" fill="#15120f"><textPath href="#stampc">HECHO EN DAIKANYAMA · TACOS · MÚSICA · </textPath></text>
+            <path d="M50 34 L54 46 L66 46 L56 53 L60 65 L50 58 L40 65 L44 53 L34 46 L46 46Z" fill="#d8432c"/>
+          </svg>
+        </div>
+      </figure>
+      <div>
+        <span class="kicker" data-fade>Side A — Concept</span>
+        <h2 class="h-display t-concept__title">
+          <span data-split style="display:block">Drop the</span>
+          <span data-split class="script" data-delay=".15" style="display:block">needle,</span>
+          <span data-split data-delay=".25" style="display:block">eat tacos.</span>
+        </h2>
+        <p data-fade>レコードに針を落とすみたいに、一枚のトルティーヤから始まる。ロサンゼルスの屋台で育ったメキシカン・アメリカンの味を、代官山の路地で。</p>
+        <p data-fade data-delay=".1">焼きたてのトルティーヤ、炭火のお肉、毎日仕込むサルサ。音楽とタコスで、ちょっと寄り道していく場所です。<span class="tbd">仮コピー</span></p>
+        <a class="btn" href="#menu" data-fade data-delay=".2" data-magnetic>See the menu
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
+      </div>
+    </section>
+
+    <!-- MENU (horizontal) -->
+    <section class="t-menu" id="menu">
+      <div class="t-menu__head">
+        <div>
+          <span class="kicker" data-fade>Menu — Tacos</span>
+          <h2 class="h-display t-menu__title"><span data-split>Los Tacos</span></h2>
+        </div>
+        <p class="t-menu__note" data-fade>メニュー内容・価格はすべて仮です。正式なメニューが決まり次第差し替えます。<span class="tbd">仮</span></p>
+      </div>
+      <div class="t-menu__track">
+        <article class="mcard" style="--c:#f3a51a" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A1</span><span>PORK</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#c8542b"><use href="#i-taco"/></svg></div>
+          <div><h3 class="mcard__name">Al Pastor</h3><p class="mcard__ja">パイナップルとマリネした豚肉</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#e8579a" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A2</span><span>PORK</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#8a4b2a"><use href="#i-taco"/></svg></div>
+          <div><h3 class="mcard__name">Carnitas</h3><p class="mcard__ja">じっくり煮込んだほろほろ豚</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#bfe0d1" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A3</span><span>CHICKEN</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#d9a05b"><use href="#i-taco"/></svg></div>
+          <div><h3 class="mcard__name">Pollo Asado</h3><p class="mcard__ja">柑橘でマリネしたグリルチキン</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#d8432c" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A4</span><span>BEEF</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#6e2a1c"><use href="#i-taco"/></svg></div>
+          <div><h3 class="mcard__name">Birria</h3><p class="mcard__ja">スープにひたして食べる牛煮込み</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#f8f1e1" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A5</span><span>FISH</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#e9d3a3"><use href="#i-taco"/></svg></div>
+          <div><h3 class="mcard__name">Baja Fish</h3><p class="mcard__ja">サクサクの白身魚フライ</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#2e7a59;color:#f8f1e1" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A6</span><span>VEGGIE</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#4f8a3c"><use href="#i-taco"/></svg></div>
+          <div><h3 class="mcard__name">Nopales</h3><p class="mcard__ja">サボテンと豆のベジタコス</p><div class="mcard__price" style="border-color:rgba(248,241,225,.35)"><span>TACO</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#f3a51a" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A7</span><span>SIDE</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 100 100"><use href="#i-corn"/></svg></div>
+          <div><h3 class="mcard__name">Elote</h3><p class="mcard__ja">チーズとチリのメキシカンコーン</p><div class="mcard__price"><span>SIDE</span><span>¥ ---</span></div></div>
+        </article>
+        <article class="mcard" style="--c:#e8579a" data-cursor="¡RICO!">
+          <div class="mcard__top"><span>A8</span><span>SWEET</span></div>
+          <div class="mcard__art"><svg viewBox="0 0 100 100"><use href="#i-churro"/></svg></div>
+          <div><h3 class="mcard__name">Churros</h3><p class="mcard__ja">シナモンシュガーのチュロス</p><div class="mcard__price"><span>SWEET</span><span>¥ ---</span></div></div>
+        </article>
+      </div>
+      <div class="t-menu__bar"><span></span></div>
+    </section>
+
+    <!-- SIDE B: drinks as a tracklist -->
+    <section class="section t-sideb" data-theme="dark" id="drinks">
+      <div class="t-sideb__inner">
+        <span class="kicker" data-fade>Side B — Drinks</span>
+        <h2 class="h-display t-sideb__title">
+          <span data-split style="display:block">Bebidas</span>
+          <span data-split class="script" data-delay=".15">&amp; Records</span>
+        </h2>
+        <ol class="tracks">
+          <li class="track" data-color="#f3a51a" data-icon="i-cup"><span class="track__no">B1</span><span class="track__name">Michelada<span class="track__ja">ライムとスパイスのビアカクテル</span></span><span class="track__time">¥ ---</span></li>
+          <li class="track" data-color="#bfe0d1" data-icon="i-cup"><span class="track__no">B2</span><span class="track__name">Margarita<span class="track__ja">テキーラ、ライム、ソルト</span></span><span class="track__time">¥ ---</span></li>
+          <li class="track" data-color="#e8579a" data-icon="i-cup"><span class="track__no">B3</span><span class="track__name">Agua Fresca<span class="track__ja">日替わりフルーツの自家製ドリンク</span></span><span class="track__time">¥ ---</span></li>
+          <li class="track" data-color="#f8f1e1" data-icon="i-cup"><span class="track__no">B4</span><span class="track__name">Horchata<span class="track__ja">シナモン香るライスミルク</span></span><span class="track__time">¥ ---</span></li>
+          <li class="track" data-color="#d8432c" data-icon="i-bottle"><span class="track__no">B5</span><span class="track__name">Mexican Beer<span class="track__ja">メキシコのボトルビール各種</span></span><span class="track__time">¥ ---</span></li>
+        </ol>
+        <p class="mono" style="margin-top:28px;opacity:.6" data-fade>* ドリンク・価格は仮です</p>
+      </div>
+    </section>
+    <div class="preview" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-cup"/></svg></div>
+
+    <!-- INFO -->
+    <section class="section t-info" id="info" data-theme="mint">
+      <div>
+        <span class="kicker" data-fade>Info</span>
+        <h2 class="h-display t-info__title"><span data-split style="display:block">Ven a</span><span data-split data-delay=".1" style="display:block">MIGO</span></h2>
+        <div class="t-info__map" data-fade aria-label="地図(仮)">
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#bfe0d1"/>
+            <g stroke="#f8f1e1" stroke-linecap="round" fill="none">
+              <path d="M-10 120 C80 100 160 140 330 90" stroke-width="10"/>
+              <path d="M60 -10 L120 190" stroke-width="7"/>
+              <path d="M200 -10 C190 60 220 120 210 190" stroke-width="6"/>
+              <path d="M-10 40 L330 60" stroke-width="4"/>
+              <path d="M150 0 L280 180" stroke-width="3"/>
+            </g>
+            <g fill="#a6d2c0"><rect x="20" y="58" width="30" height="40" rx="4"/><rect x="230" y="10" width="60" height="38" rx="4"/><rect x="132" y="134" width="50" height="30" rx="4"/></g>
+            <text x="16" y="170" font-family="DM Mono" font-size="9" fill="#15120f" opacity=".6">MAP — COMING SOON</text>
+          </svg>
+          <svg class="t-info__pin" viewBox="0 0 24 24"><path d="M12 23s8-7.6 8-13.5A8 8 0 0 0 4 9.5C4 15.4 12 23 12 23z" fill="#d8432c" stroke="#15120f" stroke-width="1.5"/><circle cx="12" cy="9.5" r="3" fill="#f8f1e1"/></svg>
+        </div>
+      </div>
+      <div style="align-self:end">
+        <dl data-fade>
+          <dt>ADDRESS</dt><dd>東京都渋谷区 代官山エリア<span class="tbd">詳細住所 準備中</span></dd>
+          <dt>OPEN</dt><dd>—:— 〜 —:— <span class="tbd">仮</span></dd>
+          <dt>CLOSED</dt><dd>— <span class="tbd">仮</span></dd>
+          <dt>ACCESS</dt><dd>東急東横線 代官山駅より徒歩圏 <span class="tbd">仮</span></dd>
+          <dt>TAKEOUT</dt><dd>OK <span class="tbd">仮</span></dd>
+          <dt>SNS</dt><dd>Instagram <span class="tbd">準備中</span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <a class="next" href="enoshima.html" data-cursor="NEXT">
+      <span class="next__fill" style="background:#0d6a85"></span>
+      <span class="next__label">NEXT — SIDE B</span>
+      <span class="next__title">Enoshima →</span>
+    </a>
+  </main>
+
+  <footer class="footer" data-theme="dark">
+    <p class="footer__big"><span data-split>¡Gracias!</span></p>
+    <div class="footer__grid">
+      <div><h3>01 / TACOS</h3><a href="daikanyama.html">MIGO Daikanyama</a></div>
+      <div><h3>02 / BEACH</h3><a href="enoshima.html">MIGO Beach Enoshima</a></div>
+      <div><h3>FOLLOW</h3><a href="#" aria-disabled="true">Instagram <span class="tbd">準備中</span></a></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 MIGO</span><span>DAIKANYAMA · TOKYO</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tacos.js"></script>
+</body>
+</html>

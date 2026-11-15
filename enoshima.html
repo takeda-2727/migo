@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIGO Beach Enoshima — 江ノ島の海の家</title>
+  <meta name="description" content="MIGO の江ノ島の海の家(準備中)。">
+  <script src="js/pt-head.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-beach">
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__disc" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#0c0b0b"/>
+        <g fill="none" stroke="rgba(255,255,255,.08)">
+          <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/>
+          <circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/>
+        </g>
+        <path d="M100 4 A96 96 0 0 1 180 48" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>
+        <circle cx="100" cy="100" r="34" fill="#0d6a85"/>
+        <text x="100" y="106" text-anchor="middle" font-family="Shrikhand" font-size="17" fill="#f8f1e1">MIGO</text>
+        <circle cx="100" cy="100" r="3" fill="#0c0b0b"/>
+      </svg>
+      <p class="loader__count"><span id="loader-num">0</span>%</p>
+      <p class="loader__label">CATCHING THE WAVE…</p>
+    </div>
+  </div>
+  <div class="pt" aria-hidden="true">
+    <div class="pt__layer"></div><div class="pt__layer"></div><div class="pt__layer"></div>
+    <div class="pt__label"><span class="pt__kicker"></span><span class="pt__title"></span></div>
+  </div>
+  <script>window.PT_ENTER && ptPaint(window.PT_ENTER)</script>
+
+  <header class="header">
+    <a href="index.html" class="header__logo" data-magnetic aria-label="MIGO トップ">MIGO</a>
+    <nav class="header__nav" aria-label="メイン">
+      <a href="daikanyama.html">Daikanyama</a>
+      <a href="enoshima.html" aria-current="page">Enoshima</a>
+    </nav>
+    <button class="header__menu" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <nav class="gnav" aria-label="グローバル">
+    <a href="index.html"><span>Home</span><small>00</small></a>
+    <a href="daikanyama.html"><span>Daikanyama</span><small>01 / TACOS</small></a>
+    <a href="enoshima.html"><span>Enoshima</span><small>02 / BEACH</small></a>
+  </nav>
+
+  <canvas id="gl-ocean" class="gl-bg" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="b-hero" aria-label="MIGO Beach Enoshima">
+      <div class="b-badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="badgec" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+          <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-width=".6"/>
+          <text font-family="DM Mono" font-size="8" letter-spacing="2.8" fill="currentColor"><textPath href="#badgec">SUMMER · ENOSHIMA · COMING SOON · </textPath></text>
+        </svg>
+        <b>¡Ola!</b>
+      </div>
+      <span class="kicker">Side B — Beach House <span class="tbd" style="margin-left:6px">名称 仮</span></span>
+      <h1 class="b-hero__title"><span data-wave style="display:block">Migo</span><span data-wave style="display:block">Beach</span></h1>
+      <div class="b-hero__sub">
+        <p>代官山のタコスを、潮風といっしょに。<br>江ノ島の海の家、ただいま準備中です。</p>
+        <span class="mono">ENOSHIMA, KANAGAWA</span>
+      </div>
+    </section>
+
+    <section class="b-section b-glass b-about">
+      <div>
+        <span class="kicker" data-fade>About</span>
+        <h2 class="h-display b-about__title">
+          <span data-split style="display:block">Tacos on</span>
+          <span data-split class="script" data-delay=".15" style="display:block">the shore</span>
+        </h2>
+        <p data-fade>波の音を聴きながら、タコスとよく冷えたドリンクを。代官山の MIGO が、夏のあいだだけ江ノ島の浜辺にやってきます。</p>
+        <p data-fade data-delay=".1">写真・メニュー・営業情報は、素材が届き次第この場所に入ります。<span class="tbd">仮コピー</span></p>
+      </div>
+      <div class="b-photos">
+        <div class="ph" data-speed=".25">PHOTO 01<br>COMING SOON</div>
+        <div class="ph" data-speed="-.2">PHOTO 02<br>COMING SOON</div>
+      </div>
+    </section>
+
+    <div class="marquee" data-reverse="1" aria-hidden="true" style="border-color:rgba(234,246,244,.25);color:var(--foam)">
+      <div class="marquee__track">
+        <span class="marquee__item">Sol <i>✶</i></span>
+        <span class="marquee__item">Mar <i>✶</i></span>
+        <span class="marquee__item">Tacos <i>✶</i></span>
+        <span class="marquee__item">Enoshima <i>✶</i></span>
+      </div>
+    </div>
+
+    <svg class="waves-divider" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0Z"/>
+    </svg>
+    <section class="b-section b-menu" data-theme="sand" style="background:var(--sand)">
+      <span class="kicker" data-fade>Food &amp; Drink</span>
+      <h2 class="h-display b-menu__title"><span data-split>Beach Menu</span></h2>
+      <ul class="b-menu__list" data-fade>
+        <li><b>Beach Tacos</b><span>¥ ---</span></li>
+        <li><b>Nachos</b><span>¥ ---</span></li>
+        <li><b>Elote</b><span>¥ ---</span></li>
+        <li><b>Michelada</b><span>¥ ---</span></li>
+        <li><b>Frozen Margarita</b><span>¥ ---</span></li>
+        <li><b>Agua Fresca</b><span>¥ ---</span></li>
+      </ul>
+      <p class="mono" style="margin-top:28px;opacity:.6" data-fade>* メニュー・価格はすべて仮です</p>
+    </section>
+    <svg class="waves-divider" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin:-1px 0 0">
+      <path fill="currentColor" d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0Z"/>
+    </svg>
+
+    <section class="b-section b-season">
+      <span class="kicker" data-fade>Season</span>
+      <h2 class="h-display b-season__title"><span data-split style="display:block">Summer</span><span data-split class="script" data-delay=".15">soon</span></h2>
+      <p data-fade>営業期間・時間は決まり次第お知らせします。<span class="tbd">仮</span></p>
+    </section>
+
+    <section class="b-section b-glass b-info">
+      <div>
+        <span class="kicker" data-fade>Info</span>
+        <h2 class="h-display" style="font-size:clamp(56px,9vw,150px);margin-top:20px"><span data-split>Access</span></h2>
+      </div>
+      <dl data-fade style="align-self:end">
+        <dt>PLACE</dt><dd>神奈川県藤沢市 江ノ島エリア <span class="tbd">詳細 準備中</span></dd>
+        <dt>SEASON</dt><dd>— <span class="tbd">仮</span></dd>
+        <dt>OPEN</dt><dd>—:— 〜 —:— <span class="tbd">仮</span></dd>
+        <dt>ACCESS</dt><dd>— <span class="tbd">仮</span></dd>
+      </dl>
+    </section>
+
+    <a class="next" href="daikanyama.html" data-cursor="NEXT">
+      <span class="next__fill" style="background:#d8432c"></span>
+      <span class="next__label">BACK TO — SIDE A</span>
+      <span class="next__title">Daikanyama →</span>
+    </a>
+  </main>
+
+  <footer class="footer b-glass" data-theme="sea">
+    <p class="footer__big"><span data-split>¡Hasta pronto!</span></p>
+    <div class="footer__grid">
+      <div><h3>01 / TACOS</h3><a href="daikanyama.html">MIGO Daikanyama</a></div>
+      <div><h3>02 / BEACH</h3><a href="enoshima.html">MIGO Beach Enoshima</a></div>
+      <div><h3>FOLLOW</h3><a href="#" aria-disabled="true">Instagram <span class="tbd">準備中</span></a></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 MIGO</span><span>ENOSHIMA · KANAGAWA</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shader-bg.js"></script>
+  <script src="js/beach.js"></script>
+</body>
+</html>
