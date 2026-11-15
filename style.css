@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+  color: #222;
+}
+header, main, footer { padding: 1.5rem; max-width: 960px; margin: 0 auto; }
+footer { color: #666; }
