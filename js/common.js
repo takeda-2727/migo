@@ -427,30 +427,24 @@
       Promise.all([fontsReady, loaded]).then(done);
       return;
     }
-    // first visit: loader with weighted progress (images 50 / fonts 30 / load 20)
-    const num = document.getElementById("loader-num");
-    const imgs = [...document.images];
-    let imgDone = 0, fontDone = 0, loadDone = 0;
-    const target = () => (imgs.length ? (imgDone / imgs.length) * 50 : 50) + fontDone * 30 + loadDone * 20;
-    imgs.forEach((im) => {
-      if (im.complete) imgDone++;
-      else ["load", "error"].forEach((ev) => im.addEventListener(ev, () => imgDone++, { once: true }));
+    // first visit: MIGO bounces in letter by letter, then the screen splits MI | GO
+    const letters = [0, 1, 2, 3].map((i) => loader.querySelectorAll(`.loader__logo span:nth-child(${i + 1})`));
+    const halves = loader.querySelectorAll(".loader__half");
+    gsap.set(halves, { backgroundColor: "#15120f" });
+    const intro = gsap.timeline({ delay: 0.15 });
+    letters.forEach((pair, i) => {
+      intro.fromTo(pair, { yPercent: -160, scaleY: 1.25, autoAlpha: 0 },
+        { yPercent: 0, scaleY: 1, autoAlpha: 1, duration: 0.75, ease: "bounce.out" }, i * 0.12);
     });
-    fontsReady.then(() => (fontDone = 1));
-    loaded.then(() => (loadDone = 1));
-    const shown = { v: 0 };
-    const tick = () => {
-      shown.v += (Math.min(target(), 96) - shown.v) * 0.08;
-      num.textContent = Math.round(shown.v);
-    };
-    gsap.ticker.add(tick);
-    Promise.all([fontsReady, loaded, new Promise((r) => setTimeout(r, 1400))]).then(() => {
-      gsap.ticker.remove(tick);
+    Promise.all([fontsReady, loaded, new Promise((r) => setTimeout(r, 1500))]).then(() => {
+      intro.progress(1);
       gsap.timeline()
-        .to(shown, { v: 100, duration: 0.45, ease: "power2.out", onUpdate: () => (num.textContent = Math.round(shown.v)) })
-        .to(".loader__inner", { yPercent: -30, autoAlpha: 0, duration: 0.7, ease: "power3.in" })
-        .to(loader, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut" }, "-=.15")
-        .add(done, "-=.65")
+        .to(loader.querySelectorAll(".loader__logo"), { scale: 1.06, duration: 0.18, ease: "power2.out" })
+        .to(halves[0], { backgroundColor: "#d8432c", duration: 0.25, ease: "none" }, "<")
+        .to(halves[1], { backgroundColor: "#0d6a85", duration: 0.25, ease: "none" }, "<")
+        .to(halves[0], { xPercent: -55, duration: 1.1, ease: "expo.inOut" }, "+=.2")
+        .to(halves[1], { xPercent: 55, duration: 1.1, ease: "expo.inOut" }, "<")
+        .add(done, "-=.7")
         .add(() => loader.remove());
     });
   }

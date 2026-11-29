@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MIGO Daikanyama — Mexican-American Tacos</title>
-  <meta name="description" content="代官山のメキシカン・アメリカン タコス、MIGO Daikanyama。">
+  <meta name="description" content="代官山のキャッスルストリートにある、10席だけのメキシカン「MIGO Daikanyama」。名物はスープに浸して食べるBIRRIA（ビリア）。貸切もOK。">
   <script src="js/pt-head.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Archivo+Black&family=Archivo:wdth,wght@62..125,400..900&family=Great+Vibes&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-tacos">
@@ -52,25 +52,30 @@
       <path d="M70 22 C88 30 84 60 60 78 C46 88 26 90 14 86 C34 80 48 66 54 50 C58 36 60 26 70 22Z" fill="#d8432c" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
       <path d="M70 22 C70 14 76 8 84 8" stroke="#2e7a59" stroke-width="6" stroke-linecap="round" fill="none"/>
     </symbol>
+    <!-- calavera de azúcar (sugar skull) -->
+    <symbol id="i-calavera" viewBox="0 0 100 100">
+      <path d="M50 6C27 6 12 22 12 44c0 13 6 22 14 27v13a6 6 0 0 0 6 6h36a6 6 0 0 0 6-6V71c8-5 14-14 14-27C88 22 73 6 50 6Z" fill="#f5ead6" stroke="#15120f" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#ff8c00" stroke="#15120f" stroke-width="2"><circle cx="34" cy="46" r="12"/><circle cx="66" cy="46" r="12"/></g>
+      <g fill="#15120f"><circle cx="34" cy="46" r="5.5"/><circle cx="66" cy="46" r="5.5"/></g>
+      <g fill="#e4007c"><circle cx="34" cy="31" r="2.6"/><circle cx="27" cy="34" r="2.2"/><circle cx="41" cy="34" r="2.2"/><circle cx="66" cy="31" r="2.6"/><circle cx="59" cy="34" r="2.2"/><circle cx="73" cy="34" r="2.2"/></g>
+      <path d="M50 58l-5 8h10z" fill="#5c2d91"/>
+      <path d="M50 14c-4 4-4 8 0 11 4-3 4-7 0-11Z" fill="#14b1a4"/>
+      <path d="M34 76h32M38 72v8M44 72v8M50 72v8M56 72v8M62 72v8" stroke="#15120f" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <!-- cempasúchil (marigold) -->
+    <symbol id="i-flor" viewBox="0 0 100 100">
+      <g fill="#ff8c00" stroke="#15120f" stroke-width="2.5">
+        <circle cx="50" cy="22" r="16"/><circle cx="76" cy="38" r="16"/><circle cx="68" cy="70" r="16"/><circle cx="32" cy="70" r="16"/><circle cx="24" cy="38" r="16"/>
+      </g>
+      <circle cx="50" cy="50" r="18" fill="#ffc93c" stroke="#15120f" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="6" fill="#e4007c"/>
+    </symbol>
   </svg>
 
   <!-- loader -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <svg class="loader__disc" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" fill="#0c0b0b"/>
-        <g fill="none" stroke="rgba(255,255,255,.08)">
-          <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/>
-          <circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/>
-        </g>
-        <path d="M100 4 A96 96 0 0 1 180 48" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>
-        <circle cx="100" cy="100" r="34" fill="#d8432c"/>
-        <text x="100" y="106" text-anchor="middle" font-family="Shrikhand" font-size="17" fill="#f8f1e1">MIGO</text>
-        <circle cx="100" cy="100" r="3" fill="#0c0b0b"/>
-      </svg>
-      <p class="loader__count"><span id="loader-num">0</span>%</p>
-      <p class="loader__label">DROPPING THE NEEDLE…</p>
-    </div>
+    <div class="loader__half loader__half--a"><p class="loader__logo"><span>M</span><span>I</span><span>G</span><span>O</span></p></div>
+    <div class="loader__half loader__half--b"><p class="loader__logo"><span>M</span><span>I</span><span>G</span><span>O</span></p></div>
   </div>
   <div class="pt" aria-hidden="true">
     <div class="pt__layer"></div><div class="pt__layer"></div><div class="pt__layer"></div>
@@ -79,7 +84,7 @@
   <script>window.PT_ENTER && ptPaint(window.PT_ENTER)</script>
 
   <header class="header">
-    <a href="index.html" class="header__logo" data-magnetic aria-label="MIGO トップ">MIGO</a>
+    <a href="index.html" class="header__logo" data-magnetic aria-label="MIGO トップ">MIGO Daikanyama</a>
     <nav class="header__nav" aria-label="メイン">
       <a href="daikanyama.html" aria-current="page">Daikanyama</a>
       <a href="enoshima.html">Enoshima</a>
@@ -96,13 +101,14 @@
 
   <main>
     <!-- HERO -->
-    <section class="t-hero" aria-label="MIGO Daikanyama">
+    <section class="t-hero" data-theme="noche" aria-label="MIGO Daikanyama">
       <div class="t-hero__bg" aria-hidden="true">
-        <div class="t-hero__rays"></div>
-        <div class="t-hero__sun"></div>
+        <video class="t-hero__video" src="assets/video/daikanyama-promo.mp4" poster="assets/video/daikanyama-promo.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <div class="t-hero__shade"></div>
+        <div class="t-hero__glow"></div>
       </div>
       <div class="papel" aria-hidden="true">
-        <div class="papel__string" style="color:#15120f"></div>
+        <div class="papel__string" style="color:#f5ead6"></div>
         <div class="papel__flags"></div>
       </div>
       <div class="t-hero__drag" data-cursor="DRAG" aria-hidden="true"></div>
@@ -112,19 +118,26 @@
           <small><span data-split data-delay=".35" data-stagger=".4">Tacos · Daikanyama</span></small>
         </h1>
         <div class="t-hero__foot">
-          <p class="t-hero__lead">トルティーヤの上で、メキシコとアメリカが混ざり合う。<br>代官山の路地にある、小さなタコス・スタンド。<span class="tbd">仮コピー</span></p>
-          <p class="t-hero__meta">MEXICAN-AMERICAN TACOS<br>DAIKANYAMA, TOKYO<br>SINCE —</p>
+          <p class="t-hero__lead">代官山のキャッスルストリートにある、<br>10席だけのメキシカン。</p>
+          <p class="t-hero__meta"><span class="t-hero__dia">✿ DÍA DE MUERTOS, TODOS LOS DÍAS</span><br><span class="m-hide">MEXICAN TACOS &amp; BIRRIA<br>CASTLE STREET, DAIKANYAMA<br></span>10 SEATS · PRIVATE OK</p>
         </div>
       </div>
     </section>
 
     <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span class="marquee__item">Al Pastor <svg><use href="#i-taco"/></svg></span>
-        <span class="marquee__item">Carnitas <i>y</i></span>
-        <span class="marquee__item">Birria <svg><use href="#i-chili"/></svg></span>
-        <span class="marquee__item">¡Salud! <svg><use href="#i-cup"/></svg></span>
+    <div class="tapes" aria-hidden="true">
+      <div class="marquee tape tape--a">
+        <div class="marquee__track">
+          <span class="marquee__item">Día de Muertos <svg><use href="#i-calavera"/></svg></span>
+          <span class="marquee__item">Birria <svg><use href="#i-flor"/></svg></span>
+          <span class="marquee__item">Tacos <i>y</i> Música <svg><use href="#i-calavera"/></svg></span>
+          <span class="marquee__item">¡Viva la vida! <svg><use href="#i-flor"/></svg></span>
+        </div>
+      </div>
+      <div class="marquee tape tape--b" data-reverse="1" data-speed=".8">
+        <div class="marquee__track">
+          <span class="marquee__item">Al Pastor ✿ Carnitas ✿ Birria ✿ ¡Salud! ✿</span>
+        </div>
       </div>
     </div>
 
@@ -138,9 +151,9 @@
         <div class="stamp" aria-hidden="true">
           <svg viewBox="0 0 100 100">
             <defs><path id="stampc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-            <circle cx="50" cy="50" r="49" fill="#f3a51a"/>
-            <text font-family="DM Mono" font-size="8.2" letter-spacing="2.6" fill="#15120f"><textPath href="#stampc">HECHO EN DAIKANYAMA · TACOS · MÚSICA · </textPath></text>
-            <path d="M50 34 L54 46 L66 46 L56 53 L60 65 L50 58 L40 65 L44 53 L34 46 L46 46Z" fill="#d8432c"/>
+            <circle cx="50" cy="50" r="49" fill="#ff8c00"/>
+            <text font-family="DM Mono" font-size="8.2" letter-spacing="2.6" fill="#15120f"><textPath href="#stampc">DÍA DE MUERTOS · DAIKANYAMA · </textPath></text>
+            <use href="#i-calavera" x="30" y="30" width="40" height="40"/>
           </svg>
         </div>
       </figure>
@@ -151,117 +164,248 @@
           <span data-split class="script" data-delay=".15" style="display:block">needle,</span>
           <span data-split data-delay=".25" style="display:block">eat tacos.</span>
         </h2>
-        <p data-fade>レコードに針を落とすみたいに、一枚のトルティーヤから始まる。ロサンゼルスの屋台で育ったメキシカン・アメリカンの味を、代官山の路地で。</p>
-        <p data-fade data-delay=".1">焼きたてのトルティーヤ、炭火のお肉、毎日仕込むサルサ。音楽とタコスで、ちょっと寄り道していく場所です。<span class="tbd">仮コピー</span></p>
-        <a class="btn" href="#menu" data-fade data-delay=".2" data-magnetic>See the menu
+        <p data-fade>代官山のキャッスルストリートにある、10席だけのメキシカン「MIGO Daikanyama」。</p>
+        <p data-fade data-delay=".1">名物は、スープに浸して食べるBIRRIA（ビリア）。とろけるチーズと濃厚なスープがクセになる、当店イチオシの一品です。</p>
+        <a class="btn" href="#table" data-fade data-delay=".2" data-magnetic>Taco time
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
       </div>
     </section>
 
-    <!-- MENU (horizontal) -->
-    <section class="t-menu" id="menu">
-      <div class="t-menu__head">
-        <div>
-          <span class="kicker" data-fade>Menu — Tacos</span>
-          <h2 class="h-display t-menu__title"><span data-split>Los Tacos</span></h2>
+    <!-- PRIVATE -->
+    <section class="section t-concept t-concept--rev" id="private">
+      <figure class="t-concept__media" style="margin:0">
+        <div data-clip style="height:100%;border-radius:1.6rem">
+          <img src="assets/img/daikanyama-taco.jpg" alt="コーントルティーヤにほろほろのお肉、サルサ、パクチー、ライムをのせたタコス" loading="lazy">
         </div>
-        <p class="t-menu__note" data-fade>メニュー内容・価格はすべて仮です。正式なメニューが決まり次第差し替えます。<span class="tbd">仮</span></p>
-      </div>
-      <div class="t-menu__track">
-        <article class="mcard" style="--c:#f3a51a" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A1</span><span>PORK</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#c8542b"><use href="#i-taco"/></svg></div>
-          <div><h3 class="mcard__name">Al Pastor</h3><p class="mcard__ja">パイナップルとマリネした豚肉</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#e8579a" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A2</span><span>PORK</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#8a4b2a"><use href="#i-taco"/></svg></div>
-          <div><h3 class="mcard__name">Carnitas</h3><p class="mcard__ja">じっくり煮込んだほろほろ豚</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#bfe0d1" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A3</span><span>CHICKEN</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#d9a05b"><use href="#i-taco"/></svg></div>
-          <div><h3 class="mcard__name">Pollo Asado</h3><p class="mcard__ja">柑橘でマリネしたグリルチキン</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#d8432c" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A4</span><span>BEEF</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#6e2a1c"><use href="#i-taco"/></svg></div>
-          <div><h3 class="mcard__name">Birria</h3><p class="mcard__ja">スープにひたして食べる牛煮込み</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#f8f1e1" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A5</span><span>FISH</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#e9d3a3"><use href="#i-taco"/></svg></div>
-          <div><h3 class="mcard__name">Baja Fish</h3><p class="mcard__ja">サクサクの白身魚フライ</p><div class="mcard__price"><span>TACO</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#2e7a59;color:#f8f1e1" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A6</span><span>VEGGIE</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 120 90" style="--meat:#4f8a3c"><use href="#i-taco"/></svg></div>
-          <div><h3 class="mcard__name">Nopales</h3><p class="mcard__ja">サボテンと豆のベジタコス</p><div class="mcard__price" style="border-color:rgba(248,241,225,.35)"><span>TACO</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#f3a51a" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A7</span><span>SIDE</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 100 100"><use href="#i-corn"/></svg></div>
-          <div><h3 class="mcard__name">Elote</h3><p class="mcard__ja">チーズとチリのメキシカンコーン</p><div class="mcard__price"><span>SIDE</span><span>¥ ---</span></div></div>
-        </article>
-        <article class="mcard" style="--c:#e8579a" data-cursor="¡RICO!">
-          <div class="mcard__top"><span>A8</span><span>SWEET</span></div>
-          <div class="mcard__art"><svg viewBox="0 0 100 100"><use href="#i-churro"/></svg></div>
-          <div><h3 class="mcard__name">Churros</h3><p class="mcard__ja">シナモンシュガーのチュロス</p><div class="mcard__price"><span>SWEET</span><span>¥ ---</span></div></div>
-        </article>
-      </div>
-      <div class="t-menu__bar"><span></span></div>
-    </section>
-
-    <!-- SIDE B: drinks as a tracklist -->
-    <section class="section t-sideb" data-theme="dark" id="drinks">
-      <div class="t-sideb__inner">
-        <span class="kicker" data-fade>Side B — Drinks</span>
-        <h2 class="h-display t-sideb__title">
-          <span data-split style="display:block">Bebidas</span>
-          <span data-split class="script" data-delay=".15">&amp; Records</span>
-        </h2>
-        <ol class="tracks">
-          <li class="track" data-color="#f3a51a" data-icon="i-cup"><span class="track__no">B1</span><span class="track__name">Michelada<span class="track__ja">ライムとスパイスのビアカクテル</span></span><span class="track__time">¥ ---</span></li>
-          <li class="track" data-color="#bfe0d1" data-icon="i-cup"><span class="track__no">B2</span><span class="track__name">Margarita<span class="track__ja">テキーラ、ライム、ソルト</span></span><span class="track__time">¥ ---</span></li>
-          <li class="track" data-color="#e8579a" data-icon="i-cup"><span class="track__no">B3</span><span class="track__name">Agua Fresca<span class="track__ja">日替わりフルーツの自家製ドリンク</span></span><span class="track__time">¥ ---</span></li>
-          <li class="track" data-color="#f8f1e1" data-icon="i-cup"><span class="track__no">B4</span><span class="track__name">Horchata<span class="track__ja">シナモン香るライスミルク</span></span><span class="track__time">¥ ---</span></li>
-          <li class="track" data-color="#d8432c" data-icon="i-bottle"><span class="track__no">B5</span><span class="track__name">Mexican Beer<span class="track__ja">メキシコのボトルビール各種</span></span><span class="track__time">¥ ---</span></li>
-        </ol>
-        <p class="mono" style="margin-top:28px;opacity:.6" data-fade>* ドリンク・価格は仮です</p>
-      </div>
-    </section>
-    <div class="preview" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-cup"/></svg></div>
-
-    <!-- INFO -->
-    <section class="section t-info" id="info" data-theme="mint">
+        <figcaption>TACOS &amp; DRINKS — PRIVATE OK</figcaption>
+      </figure>
       <div>
-        <span class="kicker" data-fade>Info</span>
-        <h2 class="h-display t-info__title"><span data-split style="display:block">Ven a</span><span data-split data-delay=".1" style="display:block">MIGO</span></h2>
-        <div class="t-info__map" data-fade aria-label="地図(仮)">
-          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="320" height="180" fill="#bfe0d1"/>
-            <g stroke="#f8f1e1" stroke-linecap="round" fill="none">
-              <path d="M-10 120 C80 100 160 140 330 90" stroke-width="10"/>
-              <path d="M60 -10 L120 190" stroke-width="7"/>
-              <path d="M200 -10 C190 60 220 120 210 190" stroke-width="6"/>
-              <path d="M-10 40 L330 60" stroke-width="4"/>
-              <path d="M150 0 L280 180" stroke-width="3"/>
-            </g>
-            <g fill="#a6d2c0"><rect x="20" y="58" width="30" height="40" rx="4"/><rect x="230" y="10" width="60" height="38" rx="4"/><rect x="132" y="134" width="50" height="30" rx="4"/></g>
-            <text x="16" y="170" font-family="DM Mono" font-size="9" fill="#15120f" opacity=".6">MAP — COMING SOON</text>
-          </svg>
-          <svg class="t-info__pin" viewBox="0 0 24 24"><path d="M12 23s8-7.6 8-13.5A8 8 0 0 0 4 9.5C4 15.4 12 23 12 23z" fill="#d8432c" stroke="#15120f" stroke-width="1.5"/><circle cx="12" cy="9.5" r="3" fill="#f8f1e1"/></svg>
+        <span class="kicker" data-fade>Private — 貸切</span>
+        <h2 class="h-display t-concept__title">
+          <span data-split style="display:block">Your room,</span>
+          <span data-split class="script" data-delay=".15" style="display:block">your</span>
+          <span data-split data-delay=".25" style="display:block">records.</span>
+        </h2>
+        <p data-fade>店内は貸切もOK。貸切なら好きな音楽を流して、誰にも邪魔されない自分たちだけの空間で、美味しいタコスとお酒を楽しめます。</p>
+        <p data-fade data-delay=".1">誕生日や打ち上げ、仲間内のパーティーにぜひ。</p>
+        <a class="btn" href="tel:07091623535" data-fade data-delay=".2" data-magnetic>Call 070-9162-3535
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ===== PROMO STORY — scenes from the MIGO promo, rebuilt as real sections ===== -->
+
+    <!-- INTRO — "Tacos, records, and a little space to make your own." -->
+    <section class="pr pr-scene pr-intro" id="intro" aria-label="Tacos, records, and a little space to make your own.">
+      <div class="pr-stage">
+        <span class="pr-intro__tacos" style="--x:41.7%;--y:4%">Tacos,</span>
+        <span class="pr-intro__spark" style="--x:57.6%;--y:18%" aria-hidden="true">✦</span>
+        <span class="pr-intro__w" style="--x:46.1%;--y:20.5%">RECORDS,</span>
+        <span class="pr-intro__w" style="--x:52.1%;--y:27.5%">AND</span>
+        <span class="pr-intro__w" style="--x:40.6%;--y:32.7%">A</span>
+        <span class="pr-intro__w" style="--x:41.5%;--y:38.3%">LITTLE</span>
+        <span class="pr-intro__w" style="--x:63.2%;--y:38.3%">SPACE</span>
+        <span class="pr-intro__w" style="--x:58.1%;--y:49.4%">TO</span>
+        <span class="pr-intro__w" style="--x:40.4%;--y:49.4%">MAKE</span>
+        <span class="pr-intro__w" style="--x:27.6%;--y:66.8%">YOUR</span>
+        <span class="pr-intro__w" style="--x:52.1%;--y:78.6%">OWN.</span>
+        <span class="pr-intro__logo" style="--x:21.2%;--y:30%" aria-hidden="true"><i></i>migo<small>TACOS</small></span>
+      </div>
+    </section>
+
+    <!-- 01 THE TABLE -->
+    <section class="pr pr-table" id="table">
+      <header class="pr-head"><span>MIGO / DAIKANYAMA</span><span>01&nbsp;&nbsp;&nbsp;THE TABLE</span></header>
+      <div class="pr-grid">
+        <figure class="pr-photo">
+          <div class="pr-torn" data-torn="11"><img src="assets/promo/table.jpg" alt="タコス、ナチョス、サラダ、ポテトが並ぶMIGOのテーブル" loading="lazy" data-pr-zoom></div>
+          <span class="pr-tape" style="left:38%;top:-18px;transform:rotate(-2deg)"></span>
+          <div class="pr-print pr-print--table" data-pr-drop="4"><img src="assets/promo/taco_pork.jpg" alt="ほぐしポークのタコス" loading="lazy"></div>
+        </figure>
+        <div class="pr-copy">
+          <p class="pr-label" data-fade>A LITTLE MEXICAN EVERYDAY</p>
+          <h2 class="pr-big pr-red"><span data-split style="display:block">TACO</span><span data-split data-delay=".1" style="display:block">TIME.</span></h2>
+          <p class="pr-script pr-green" data-fade data-delay=".2">Buen provecho</p>
+          <hr class="pr-rule" data-fade data-delay=".25">
+          <p class="pr-label pr-label--lg" data-fade data-delay=".3">A TABLE OF TACOS,<br>MADE FOR SHARING.</p>
         </div>
       </div>
-      <div style="align-self:end">
-        <dl data-fade>
-          <dt>ADDRESS</dt><dd>東京都渋谷区 代官山エリア<span class="tbd">詳細住所 準備中</span></dd>
-          <dt>OPEN</dt><dd>—:— 〜 —:— <span class="tbd">仮</span></dd>
-          <dt>CLOSED</dt><dd>— <span class="tbd">仮</span></dd>
-          <dt>ACCESS</dt><dd>東急東横線 代官山駅より徒歩圏 <span class="tbd">仮</span></dd>
-          <dt>TAKEOUT</dt><dd>OK <span class="tbd">仮</span></dd>
-          <dt>SNS</dt><dd>Instagram <span class="tbd">準備中</span></dd>
-        </dl>
+      <p class="pr-foot">FOOD&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;MUSIC&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;GOOD COMPANY</p>
+    </section>
+
+    <!-- RANSOM COLLAGE — MI GO TA COS -->
+    <section class="pr pr-ransom" id="collage" data-theme="noche" aria-label="MIGO TACOS DAIKANYAMA">
+      <div class="pr-ransom__bg" aria-hidden="true">
+        <span>DAIKANYAMA</span><span>TACOS</span><span>MIGO</span>
+      </div>
+      <div class="pr-ransom__prints" aria-hidden="true">
+        <div class="pr-print pr-print--sq" style="--x:6%;--y:60%;--r:-4deg" data-pr-fly="-30,40"><img src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy" style="filter:grayscale(1) contrast(1.3)"></div>
+        <div class="pr-print pr-print--sq" style="--x:34%;--y:58%;--r:-3deg" data-pr-fly="0,60"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+        <div class="pr-print pr-print--sq" style="--x:50%;--y:47%;--r:8deg" data-pr-fly="20,50"><img src="assets/promo/table.jpg" alt="" loading="lazy" style="filter:sepia(.35) saturate(1.2)"></div>
+        <div class="pr-print pr-print--sq pr-print--blue" style="--x:80%;--y:4%;--r:6deg" data-pr-fly="40,-40"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+        <div class="pr-print pr-print--sq" style="--x:79%;--y:52%;--r:-6deg" data-pr-fly="60,0"><img src="assets/promo/takeout.jpg" alt="" loading="lazy"></div>
+      </div>
+      <div class="pr-ransom__chips" aria-hidden="true">
+        <span style="--x:42%;--y:22%;--r:-3deg;--c:#6B2DA8">Mi</span><span style="--x:48%;--y:16%;--r:4deg;--c:#A0266E;--t:#F4F04E">GO</span>
+        <span style="--x:55%;--y:15%;--r:-5deg;--c:#2A8C8C">TA</span><span style="--x:61%;--y:23%;--r:3deg;--c:#5A2AA0;--t:#F4F04E">COS</span>
+      </div>
+      <div class="pr-note" data-torn="44" style="--x:64%;--y:39%;--r:2deg" aria-hidden="true">TACOS<br>&amp; RECO<br>RDS</div>
+      <h2 class="pr-ransom__letters" aria-label="MI GO TA COS">
+        <span class="rl rl--photo" style="--x:7%;--y:30%;--s:1.3;--r:-2deg"  data-from="-60,0">M</span>
+        <span class="rl rl--teal"  style="--x:20%;--y:22%;--s:.85;--r:0deg"  data-from="-40,-30">I</span>
+        <span class="rl rl--purp"  style="--x:28%;--y:50%;--s:.8;--r:-4deg"  data-from="-15,45">G</span>
+        <span class="rl rl--purp"  style="--x:36%;--y:28%;--s:1.3;--r:3deg"  data-from="0,-55">O</span>
+        <span class="rl rl--photo" style="--x:42%;--y:58%;--s:.95;--r:-6deg" data-from="20,45">T</span>
+        <span class="rl rl--blue"  style="--x:57%;--y:58%;--s:1.35;--r:4deg" data-from="40,35">A</span>
+        <span class="rl rl--tealp" style="--x:73%;--y:52%;--s:1.4;--r:-8deg" data-from="60,20">C</span>
+        <span class="rl rl--teal"  style="--x:79%;--y:28%;--s:1.1;--r:6deg"  data-from="45,-45">O</span>
+        <span class="rl rl--photo" style="--x:88%;--y:8%;--s:1.15;--r:8deg"  data-from="35,-45">S</span>
+      </h2>
+    </section>
+
+    <!-- 02 THE DETAILS -->
+    <section class="pr pr-detail" id="details" data-theme="noche">
+      <header class="pr-head"><span>MIGO / THE DETAILS</span><span>02&nbsp;&nbsp;&nbsp;TAKE A CLOSER LOOK</span></header>
+      <div class="pr-grid">
+        <figure class="pr-photo">
+          <div class="pr-torn pr-torn--sq" data-torn="21"><img src="assets/promo/quesadilla.jpg" alt="焼き目のついたケサディーヤとサルサ、ワカモレ" loading="lazy" data-pr-zoom style="object-position:30% 60%"></div>
+          <span class="pr-tape" style="left:62%;top:-16px;transform:rotate(3deg)"></span>
+          <div class="pr-print pr-print--detail" data-pr-drop="-2.5"><img src="assets/promo/taco_pork.jpg" alt="ライムを添えたタコス" loading="lazy"></div>
+        </figure>
+        <div class="pr-copy">
+          <p class="pr-label" data-fade>A CLOSER LOOK</p>
+          <h2 class="pr-big pr-cream"><span data-split style="display:block">FULL</span><span data-split data-delay=".08" style="display:block">OF</span><span data-split data-delay=".16" style="display:block">FLAVOR.</span></h2>
+          <p class="pr-script pr-gold" data-fade data-delay=".2">the good stuff</p>
+          <hr class="pr-rule" data-fade data-delay=".25">
+          <p class="pr-label pr-label--lg" data-fade data-delay=".3">WARM TORTILLAS.<br>FRESH LIME.<br>EVERY LAST BITE.</p>
+        </div>
+      </div>
+      <p class="pr-foot">TACOS&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;QUESADILLA&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;SALSA</p>
+    </section>
+
+    <!-- BLUE OVAL — TACOS -->
+    <section class="pr pr-blue" id="oval" data-theme="noche" aria-label="TACOS">
+      <div class="pr-blue__stage">
+        <div class="pr-blue__oval">
+          <div class="pr-blue__panel pr-blue__panel--a"><img src="assets/promo/table.jpg" alt="" loading="lazy"></div>
+          <div class="pr-blue__panel pr-blue__panel--b"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+          <div class="pr-blue__panel pr-blue__panel--c"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+        </div>
+        <h2 class="pr-blue__word" aria-label="TACOS"><span>T</span><span>A</span><span>C</span><span>O</span><span>S</span></h2>
+        <span class="pr-blue__script pr-blue__script--l" aria-hidden="true">TACOS</span>
+        <span class="pr-blue__script pr-blue__script--r" aria-hidden="true">DAILY</span>
+        <p class="pr-blue__line">A table full of color, something delicious and time to stay awhile.</p>
+        <div class="pr-blue__strip pr-blue__strip--top" aria-hidden="true"><img src="assets/promo/table.jpg" alt="" loading="lazy"><b>MEXICAN</b></div>
+        <div class="pr-blue__strip pr-blue__strip--bot" aria-hidden="true"><img src="assets/promo/table.jpg" alt="" loading="lazy"><b>RECORDS</b></div>
+        <div class="pr-print pr-blue__fly" aria-hidden="true"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- GRID BOARD → yellow prints → "take it easy" -->
+    <section class="pr pr-scene pr-board" id="board" aria-label="MIGO EDIT — take it easy">
+      <div class="pr-stage">
+        <div class="pr-board__sheet">
+          <div class="pr-print pr-bp" style="--x:19%;--y:19.8%;--w:28.6%;--ar:550/600"><img src="assets/promo/table.jpg" alt="" loading="lazy"></div>
+          <div class="pr-print pr-bp" style="--x:50.3%;--y:15.6%;--w:26.6%;--ar:510/460"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+          <span class="pr-board__tiny" style="--x:38%;--y:27.3%">DAIKANYAMA</span>
+          <div class="pr-print pr-bp pr-bp--thin" style="--x:46.9%;--y:35.8%;--w:19.8%;--ar:1"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy" style="object-position:20% 35%"></div>
+          <div class="pr-print pr-bp pr-bp--thin" style="--x:80.7%;--y:25%;--w:28%;--ar:1"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"></div>
+          <i class="pr-board__blk" style="--x:74%;--y:9.7%;--w:12.5%;--h:2.4%;background:#DCEB4A"></i>
+          <i class="pr-board__blk" style="--x:8.9%;--y:32.5%;--w:8.1%;--h:2.3%;background:#D4142C"></i>
+          <span class="pr-board__tiny" style="--x:5%;--y:33%">FOOD<br>MUSIC</span>
+          <span class="pr-board__tiny" style="--x:68.2%;--y:38.4%">MIGO<br>TACOS</span>
+          <div class="pr-board__chips"><b style="--x:33.3%;background:#2A3FC8">MI</b><b style="--x:39.2%;background:#D4142C">GO</b><b style="--x:45%;background:#1E9AA0">TA</b></div>
+          <div class="pr-print pr-yp pr-yp--a" style="--x:37.8%;--y:69%"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"><span>the</span></div>
+          <div class="pr-print pr-yp pr-yp--b" style="--x:75.8%;--y:69.4%"><img src="assets/promo/logo.jpg" alt="" loading="lazy"></div>
+        </div>
+        <div class="pr-board__tags" aria-hidden="true">
+          <div class="pr-tagset"><span class="pr-tag" style="--g:#14583A,#3E9E6A,#1C6B45"><b>MIGO</b><b>:</b></span><span class="pr-tag" style="--g:#4A1E78,#A048A8,#5A2486"><b></b><b>TACOS</b></span><span class="pr-tag" style="--g:#8E1238,#E04A72,#9C1840"><b>RECORD</b><b></b></span></div>
+          <div class="pr-tagset"><span class="pr-tag" style="--g:#2B3BC4,#7B3AB8,#3348C8"><b></b><b>MEXICO</b></span><span class="pr-tag" style="--g:#14583A,#3E9E6A,#1C6B45"><b></b><b>DAILY</b></span><span class="pr-tag" style="--g:#8E1A22,#D0505A,#901C26"><b>:</b><b>LIME</b></span></div>
+          <div class="pr-tagset"><span class="pr-tag" style="--g:#4A1E78,#A048A8,#5A2486"><b>RELAX</b><b></b></span></div>
+        </div>
+        <div class="pr-board__easy">
+          <div class="pr-board__bg"></div>
+          <i class="pr-board__bar"></i>
+          <div class="pr-print pr-yp pr-yp--a2"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"><span>the</span></div>
+          <div class="pr-print pr-yp pr-yp--b2"><img src="assets/promo/logo.jpg" alt="" loading="lazy"></div>
+          <span class="pr-board__edit">MIGO EDIT</span>
+          <span class="pr-board__dots"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy"></span>
+          <span class="pr-board__takeit">take it</span>
+          <span class="pr-board__vol">VOL.01</span>
+          <span class="pr-board__word">easy</span>
+          <span class="pr-board__cap">a little space to make your own.</span>
+          <i class="pr-board__flash"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 EVERYDAY MOMENTS -->
+    <section class="pr pr-every" id="moments">
+      <header class="pr-head"><span>MIGO / FOOD &amp; MUSIC</span><span>03&nbsp;&nbsp;&nbsp;EVERYDAY MOMENTS</span></header>
+      <div class="pr-grid pr-grid--rev">
+        <div class="pr-copy">
+          <p class="pr-label" data-fade>A PLACE TO UNWIND</p>
+          <h2 class="pr-big pr-red"><span data-split style="display:block">GOOD</span><span data-split data-delay=".06" style="display:block">FOOD.</span><span data-split data-delay=".12" style="display:block">GOOD</span><span data-split data-delay=".18" style="display:block">MOOD.</span></h2>
+          <p class="pr-script pr-teal" data-fade data-delay=".2">take it easy</p>
+          <hr class="pr-rule" data-fade data-delay=".25">
+          <p class="pr-label pr-label--lg" data-fade data-delay=".3">TACOS, RECORDS AND<br>TIME TO STAY AWHILE.</p>
+          <p class="pr-label" data-fade data-delay=".35">MEXICAN&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;STREET&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;RELAXED</p>
+        </div>
+        <figure class="pr-photo">
+          <div class="pr-torn" data-torn="31"><img src="assets/promo/taco_mushroom.jpg" alt="きのこのタコス" loading="lazy" data-pr-zoom style="object-position:50% 45%"></div>
+          <span class="pr-tape" style="left:40%;top:-18px;transform:rotate(-2deg)"></span>
+          <div class="pr-print pr-print--every" data-pr-drop="-6"><img src="assets/promo/takeout.jpg" alt="テイクアウトのタコスとコロナ" loading="lazy"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PINK page -->
+    <section class="pr pr-scene pr-pink" id="pink">
+      <div class="pr-stage">
+        <div class="pr-pink__side" aria-hidden="true"><span>TACOS</span></div>
+        <div class="pr-pink__card"><img src="assets/promo/table.jpg" alt="MIGOのテーブル" loading="lazy"></div>
+        <div class="pr-pink__labels" aria-hidden="true"><b>MIGO</b><b>TACOS</b><b>DAILY</b></div>
+        <div class="pr-pink__box">
+          <p>Good food, good music, and a little space to make your own.</p>
+          <div class="pr-pink__img"><img src="assets/promo/takeout.jpg" alt="テイクアウトのタコス" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RED COLLAGE II -->
+    <section class="pr pr-scene pr-red2" id="mexico" data-theme="noche" aria-label="MIGO MEXICO TACOS DAIKANYAMA">
+      <div class="pr-stage">
+        <div class="pr-red2__drift">
+          <span class="pr-cond pr-r2-migo1" style="--x:4.2%;--y:4.5%;--fs:8cqw">MIGO</span>
+          <div class="pr-r2-film"><img src="assets/promo/table.jpg" alt="" loading="lazy" class="tint-blue"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy" class="bw"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy"></div>
+          <div class="pr-print pr-r2-pork"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
+          <div class="pr-print pr-r2-table"><img src="assets/promo/table.jpg" alt="" loading="lazy"><i></i></div>
+          <span class="pr-r2-m">m</span>
+          <span class="pr-cond pr-r2-mexico" aria-label="MEXICO"><b>M</b><b>E</b><b>X</b><b>I</b><b>C</b><b>O</b></span>
+          <span class="pr-cond pr-r2-migo2" style="--x:85.9%;--y:9.6%;--fs:7.4cqw">MIGO</span>
+          <span class="pr-r2-big">MIGO</span>
+          <div class="pr-r2-band"><img src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy" class="bw"><span class="pr-r2-logo"><img src="assets/promo/logo.jpg" alt="" loading="lazy"></span></div>
+          <span class="pr-r2-tacos">TACOS</span>
+          <div class="pr-r2-corner"><i></i><img src="assets/promo/takeout.jpg" alt="" loading="lazy"></div>
+          <span class="pr-cond pr-r2-daik">DAIKANYAMA</span>
+          <div class="pr-r2-bars"><i style="background:#D4142C;--y:51.9%;--h:2.8%"></i><i style="background:#2A4FD0;--y:59.3%;--h:2.8%"></i><i style="background:#7A2FB0;--y:68.5%;--h:2.8%"></i><i style="background:#F4C8D6;--y:75.9%;--h:5.6%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- END CARD -->
+    <section class="pr pr-end" id="migo">
+      <div class="pr-end__ghost" aria-hidden="true"><span class="s">Migo</span><span class="b">TACOS</span></div>
+      <header class="pr-head"><span>MIGO / DAIKANYAMA</span><span>FOOD&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;MUSIC</span></header>
+      <div class="pr-end__grid">
+        <div class="pr-end__logo" data-pr-drop="0"><img src="assets/promo/logo.jpg" alt="MIGO Daikanyama のレコード型ロゴ" loading="lazy"></div>
+        <div>
+          <p class="pr-label pr-end__kicker" data-fade>TACOS&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;RECORDS</p>
+          <h2 class="pr-end__title"><span data-split>MIGO</span></h2>
+          <p class="pr-end__sub" data-fade data-delay=".15">DAIKANYAMA</p>
+          <p class="pr-end__jp" data-fade data-delay=".25">自分たちだけの空間</p>
+          <p class="pr-label pr-end__foot" data-fade data-delay=".35">MEXICAN IN EVERYDAY LIFE</p>
+        </div>
       </div>
     </section>
 
@@ -272,7 +416,7 @@
     </a>
   </main>
 
-  <footer class="footer" data-theme="dark">
+  <footer class="footer" data-theme="noche">
     <p class="footer__big"><span data-split>¡Gracias!</span></p>
     <div class="footer__grid">
       <div><h3>01 / TACOS</h3><a href="daikanyama.html">MIGO Daikanyama</a></div>
@@ -288,5 +432,6 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="js/common.js"></script>
   <script src="js/tacos.js"></script>
+  <script src="js/promo-sections.js"></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
    ========================================================= */
 (() => {
   const { reduce } = window.MIGO;
-  const PAL = ["#d8432c", "#f3a51a", "#e8579a", "#2e7a59", "#bfe0d1", "#f8f1e1"];
+  // Día de Muertos: cempasúchil, candle gold, rosa mexicano, mourning purple, turquoise, bone
+  const PAL = ["#ff8c00", "#ffc93c", "#e4007c", "#ff6a00", "#5c2d91", "#f5ead6"];
   const isMobile = () => innerWidth <= 768;
 
   /* ---------- papel picado (cut-paper flags) ---------- */
@@ -15,14 +16,22 @@
     d += "Z";
     const hole = (cx, cy, r, type) => {
       if (type === 0) return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+      if (type === 3) {
+        // calavera: skull silhouette cut out; eyes + nose inside it flip back to paper (even-odd)
+        const k = r / 10;
+        return `M${cx - 10 * k} ${cy + 2 * k}A${10 * k} ${10 * k} 0 1 1 ${cx + 10 * k} ${cy + 2 * k}V${cy + 7 * k}H${cx + 6 * k}V${cy + 12 * k}H${cx - 6 * k}V${cy + 7 * k}H${cx - 10 * k}Z` +
+          `M${cx - 7 * k} ${cy + 1 * k}a${3 * k} ${3 * k} 0 1 0 ${6 * k} 0a${3 * k} ${3 * k} 0 1 0 ${-6 * k} 0Z` +
+          `M${cx + 1 * k} ${cy + 1 * k}a${3 * k} ${3 * k} 0 1 0 ${6 * k} 0a${3 * k} ${3 * k} 0 1 0 ${-6 * k} 0Z` +
+          `M${cx} ${cy + 4.5 * k}L${cx + 1.6 * k} ${cy + 7 * k}H${cx - 1.6 * k}Z`;
+      }
       if (type === 1) return `M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}Z`;
       // petal / flower-ish: 4 small diamonds
       const s = r * 0.55;
       return [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => `M${cx + a * s} ${cy + b * s - s * 0.6}L${cx + a * s + s * 0.6} ${cy + b * s}L${cx + a * s} ${cy + b * s + s * 0.6}L${cx + a * s - s * 0.6} ${cy + b * s}Z`).join("");
     };
     // central motif
-    d += hole(w / 2, h * 0.42, w * 0.2, seed % 3);
-    d += hole(w / 2, h * 0.42, w * 0.07, (seed + 1) % 2);
+    if (seed % 2 === 0) d += hole(w / 2, h * 0.42, w * 0.26, 3); // every other flag: a calavera
+    else { d += hole(w / 2, h * 0.42, w * 0.2, seed % 3); d += hole(w / 2, h * 0.42, w * 0.07, (seed + 1) % 2); }
     // border dots + corner diamonds
     for (let i = 0; i < 5; i++) d += hole(w * (0.14 + i * 0.18), h * 0.1, 2.4, 0);
     d += hole(w * 0.18, h * 0.72, 5, 1) + hole(w * 0.82, h * 0.72, 5, 1);
@@ -35,7 +44,7 @@
     const n = isMobile() ? 6 : 11;
     let html = "";
     for (let i = 0; i < n; i++) {
-      const c = ["#f3a51a", "#e8579a", "#2e7a59", "#bfe0d1", "#f8f1e1"][i % 5];
+      const c = ["#e4007c", "#ff8c00", "#14b1a4", "#ffc93c", "#5c2d91", "#f5ead6"][i % 6];
       const sag = Math.sin((i / (n - 1)) * Math.PI) * 18; // string sags in the middle
       html += `<div class="papel__flag" style="--d:${(3 + (i % 4) * 0.45).toFixed(2)}s;--delay:${(-i * 0.37).toFixed(2)}s;--y:${sag.toFixed(1)}px">
         <svg viewBox="0 0 80 96"><path fill="${c}" fill-rule="evenodd" d="${papelPath(80, 96, i)}"/></svg></div>`;
@@ -58,6 +67,8 @@
     })
       .to(heroBg, { clipPath: "inset(6% 5% 22% 5% round 48px)", ease: "none" }, 0)
       .to(".t-hero__title", { yPercent: -30, ease: "none" }, 0)
+      // the bg clips in from the bottom, so the light-coloured foot text would end up on the cream page
+      .to(".t-hero__foot", { autoAlpha: 0, y: -40, ease: "none", duration: 0.15 }, 0)
       .to(".papel", { yPercent: -60, autoAlpha: 0, ease: "none" }, 0);
   });
   gsap.set(heroBg, { clipPath: "inset(0% 0% 0% 0% round 0px)" });
@@ -66,6 +77,7 @@
   const mm = gsap.matchMedia();
   mm.add("(min-width: 769px)", () => {
     const section = document.querySelector(".t-menu");
+    if (!section) return;
     const track = document.querySelector(".t-menu__track");
     const bar = document.querySelector(".t-menu__bar span");
     const dist = () => Math.max(0, track.scrollWidth - innerWidth);
@@ -94,27 +106,6 @@
     return () => gsap.set(cards, { clearProps: "all" });
   });
 
-  /* ---------- tracklist preview follower ---------- */
-  const preview = document.querySelector(".preview");
-  if (preview && window.MIGO.fine && !reduce) {
-    const pos = { x: 0, y: 0, vx: 0 };
-    const icon = preview.querySelector("use");
-    gsap.ticker.add(() => {
-      const nx = pos.x + (window.MIGO.mouse.x - pos.x) * 0.14;
-      pos.vx = nx - pos.x; pos.x = nx;
-      pos.y += (window.MIGO.mouse.y - pos.y) * 0.14;
-      preview.style.left = pos.x + "px"; preview.style.top = pos.y + "px";
-      preview.style.rotate = gsap.utils.clamp(-25, 25, pos.vx * 1.4) + "deg";
-    });
-    document.querySelectorAll(".track").forEach((t) => {
-      t.addEventListener("pointerenter", () => {
-        preview.style.background = t.dataset.color || "#e8579a";
-        if (icon) icon.setAttribute("href", "#" + (t.dataset.icon || "i-cup"));
-        gsap.to(preview, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" });
-      });
-      t.addEventListener("pointerleave", () => gsap.to(preview, { scale: 0, opacity: 0, duration: 0.5, ease: "expo.out" }));
-    });
-  }
 
   /* =========================================================
      WebGL — spinning 3D vinyl (amanation cube behaviour:
@@ -158,17 +149,17 @@
     g.fillStyle = "#efe2bd"; g.beginPath(); g.arc(cx, cx, lr, 0, 7); g.fill();
     // sunburst on label
     for (let i = 0; i < 36; i++) {
-      g.fillStyle = i % 2 ? "rgba(216,67,44,.10)" : "rgba(243,165,26,.12)";
+      g.fillStyle = i % 2 ? "rgba(228,0,124,.10)" : "rgba(255,140,0,.14)";
       g.beginPath(); g.moveTo(cx, cx); g.arc(cx, cx, lr, (i / 36) * Math.PI * 2, ((i + 1) / 36) * Math.PI * 2); g.fill();
     }
-    g.strokeStyle = "#d8432c"; g.lineWidth = 12; g.beginPath(); g.arc(cx, cx, lr - 14, 0, 7); g.stroke();
+    g.strokeStyle = "#e4007c"; g.lineWidth = 12; g.beginPath(); g.arc(cx, cx, lr - 14, 0, 7); g.stroke();
     g.strokeStyle = "#15120f"; g.lineWidth = 2; g.beginPath(); g.arc(cx, cx, lr - 26, 0, 7); g.stroke();
     g.fillStyle = "#15120f"; g.textAlign = "center"; g.textBaseline = "middle";
     g.font = '400 92px "Shrikhand", serif'; g.fillText("MIGO", cx, cx - 34);
     g.font = '400 30px "Anton", sans-serif'; g.fillText("TACOS · DAIKANYAMA", cx, cx + 46);
     g.font = '400 17px "DM Mono", monospace'; g.fillText("SIDE A   ·   33⅓ RPM", cx, cx + 86);
     // circular text
-    const txt = " ★ HECHO CON AMOR ★ TOKYO ★ MEXICAN-AMERICAN TACOS";
+    const txt = " ✿ DÍA DE MUERTOS ✿ HECHO CON AMOR ✿ TOKYO ✿ TACOS";
     g.font = '400 15px "DM Mono", monospace';
     for (let i = 0; i < txt.length; i++) {
       const a = (i / txt.length) * Math.PI * 2 - Math.PI / 2;
@@ -188,8 +179,8 @@
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.22));
   const key = new THREE.DirectionalLight(0xffffff, 0.6); key.position.set(4, 6, 8); scene.add(key);
-  const warm = new THREE.PointLight(0xffa04a, 1.1, 30); warm.position.set(-4, 2, 7); scene.add(warm);
-  const pink = new THREE.PointLight(0xe8579a, 0.9, 30); pink.position.set(5, -4, 4); scene.add(pink);
+  const warm = new THREE.PointLight(0xff8c00, 1.2, 30); warm.position.set(-4, 2, 7); scene.add(warm);
+  const pink = new THREE.PointLight(0xe4007c, 0.9, 30); pink.position.set(5, -4, 4); scene.add(pink);
 
   // confetti (papel colours) drifting around the record
   const CONF = isMobile() ? 40 : 90;
@@ -207,7 +198,7 @@
       vy: THREE.MathUtils.randFloat(0.15, 0.5), rx: Math.random() * 6, ry: Math.random() * 6,
       sx: THREE.MathUtils.randFloat(0.6, 2.2), sy: THREE.MathUtils.randFloat(0.6, 2.2), ph: Math.random() * 6,
     });
-    confetti.setColorAt(i, col.set(PAL[i % 5]));
+    confetti.setColorAt(i, col.set(PAL[i % PAL.length]));
   }
   scene.add(confetti);
 
@@ -232,8 +223,10 @@
   const keyB = () => isMobile()
     ? { x: -1.2, y: 4.5, tilt: -1.3, scale: 0.4, op: 0 }
     : { x: -4.6, y: 2.6, tilt: -1.3, scale: 0.45, op: 0 };
+  // mobile: the drink list is full-width, so the record would sit on top of the text
+  // (and pass over the menu cards while flying in) -> keep it hidden after the hero
   const keyC = () => isMobile()
-    ? { x: 1.2, y: -0.8, tilt: -0.25, scale: 0.85, op: 0.5 }
+    ? { x: 0, y: 4.5, tilt: -1.3, scale: 0.4, op: 0 }
     : { x: 3.2, y: 0.2, tilt: -0.52, scale: 1.2, op: 1 };
   const keyD = () => ({ ...keyC(), y: 4.5, op: 0 });
   const mix = (a, b, t) => { const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o; };
@@ -245,8 +238,13 @@
       gsap.fromTo(S, { introSpin: -Math.PI * 2.2 }, { introSpin: 0, duration: 2.1, ease: "power3.inOut", delay: 0.15 });
     }
     ScrollTrigger.create({ trigger: ".t-hero", start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (S.p1 = s.progress) });
-    ScrollTrigger.create({ trigger: ".t-sideb", start: "top 85%", end: "top 15%", scrub: true, onUpdate: (s) => (S.p2 = s.progress) });
-    ScrollTrigger.create({ trigger: ".t-sideb", start: "bottom 100%", end: "bottom 45%", scrub: true, onUpdate: (s) => (S.p3 = s.progress) });
+    if (document.querySelector(".t-sideb")) {
+      ScrollTrigger.create({ trigger: ".t-sideb", start: "top 85%", end: "top 15%", scrub: true, onUpdate: (s) => (S.p2 = s.progress) });
+      ScrollTrigger.create({ trigger: ".t-sideb", start: "bottom 100%", end: "bottom 45%", scrub: true, onUpdate: (s) => (S.p3 = s.progress) });
+    } else if (document.querySelector(".pr")) {
+      // the promo-story sections take over the page: drop the record out before they arrive
+      ScrollTrigger.create({ trigger: ".pr", start: "top 100%", end: "top 35%", scrub: true, onUpdate: (s) => (S.p3 = s.progress) });
+    }
   });
 
   // drag to scratch / rotate
@@ -320,4 +318,19 @@
 
     renderer.render(scene, camera);
   });
+})();
+
+
+/* ---------- HERO video: keep it playing on a seamless loop ---------- */
+(() => {
+  const v = document.querySelector(".t-hero__video");
+  if (!v) return;
+  v.muted = true; v.loop = true;
+  const kick = () => { if (v.paused && !document.hidden) v.play().catch(() => {}); };
+  ["loadeddata", "canplay", "pause", "ended", "stalled"].forEach((ev) => v.addEventListener(ev, () => setTimeout(kick, 120)));
+  document.addEventListener("visibilitychange", kick);
+  addEventListener("pageshow", kick);
+  ["pointerdown", "touchstart", "scroll", "keydown"].forEach((ev) => addEventListener(ev, kick, { passive: true }));
+  setInterval(kick, 2000);
+  kick();
 })();

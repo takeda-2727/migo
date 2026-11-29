@@ -10,7 +10,7 @@
       kicker: "TWO PLACES · ONE GROOVE", title: "MIGO", shape: "bulge", script: true,
     },
     daikanyama: {
-      colors: ["#f3a51a", "#e8579a", "#d8432c"], ink: "#f8f1e1",
+      colors: ["#ff8c00", "#e4007c", "#1d1030"], ink: "#f5ead6",
       kicker: "SIDE A — TACOS", title: "DAIKANYAMA", shape: "zigzag",
     },
     enoshima: {

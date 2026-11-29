@@ -73,19 +73,16 @@ void main(){
     s.addEventListener("blur", () => (target = 0.5));
   });
 
-  // intro: shoreline sweeps in from the edge
-  split = 1.05;
+  // intro: the loader splits MI | GO over the two sides, so the shoreline starts centred
   window.MIGO.onReady(() => {
-    gsap.to({ v: 1.05 }, { v: 0.5, duration: 2.2, ease: "expo.inOut", onUpdate() { split = this.targets()[0].v; }, onComplete: () => (introDone = true) });
-    gsap.from(".hub__side > *", { y: 40, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.08, delay: 1.1 });
-    gsap.from(".hub__tag, .hub__scroll", { autoAlpha: 0, duration: 1, delay: 1.6 });
+    gsap.from(".hub__side > *", { y: 40, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.08, delay: 0.35 });
+    gsap.from(".hub__tag, .hub__scroll", { autoAlpha: 0, duration: 1, delay: 0.8 });
     ScrollTrigger.create({ trigger: hub, start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (scrollDim = s.progress) });
     gsap.to(".hub__logo", { yPercent: -40, scale: 0.86, ease: "none", scrollTrigger: { trigger: hub, start: "top top", end: "bottom top", scrub: true } });
   });
-  let introDone = false;
 
   gsap.ticker.add(() => {
-    if (introDone) split += (target - split) * 0.06;
+    split += (target - split) * 0.06;
     hub.style.setProperty("--split", split);
     bg.uniforms.uSplit.value = split;
     bg.uniforms.uVert.value = vertical() ? 1 : 0;
