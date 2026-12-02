@@ -1,6 +1,6 @@
 /* =========================================================
    MIGO hub — two worlds split by a living shoreline
-   left: Daikanyama sunburst  /  right: Enoshima sea
+   left: Daikanyama Día de Muertos art  /  right: Enoshima (blue) art
    ========================================================= */
 (() => {
   const canvas = document.getElementById("gl-hub");
@@ -9,7 +9,8 @@
 
   const frag = `
 precision highp float;
-uniform float uTime, uSplit, uScroll, uVert;
+uniform float uTime, uSplit, uScroll, uVert, uReady, uImgAsp;
+uniform sampler2D uTexA, uTexB;
 uniform vec2 uRes, uMouse;
 varying vec2 vUv;
 ${window.GLSL_NOISE}
@@ -36,6 +37,16 @@ vec3 sea(vec2 uv, vec2 asp){
   col += caust * .38 * vec3(.85, 1., 1.);
   return col;
 }
+// "cover"-fit an illustration into its own half of the screen (mirrored past the edge, so the
+// strip uncovered when the shoreline slides over stays seamless)
+vec3 art(sampler2D tex, vec2 uv, vec2 rmin, vec2 rsize){
+  float rectAsp = (rsize.x * uRes.x) / (rsize.y * uRes.y);
+  vec2 p = (uv - rmin) / rsize;
+  vec2 sc = rectAsp > uImgAsp ? vec2(1., uImgAsp / rectAsp) : vec2(rectAsp / uImgAsp, 1.);
+  p = (p - .5) * sc + .5;
+  p = 1. - abs(1. - mod(p, 2.));
+  return texture2D(tex, p).rgb;
+}
 void main(){
   vec2 uv = vUv;
   vec2 asp = vec2(uRes.x / uRes.y, 1.);
@@ -45,7 +56,12 @@ void main(){
   float wave = sin(along*9. + t*1.3)*.012 + sin(along*23. - t*2.1)*.006 + (fbm(vec2(along*4., t*.35)) - .5)*.04;
   float edge = uSplit + wave;
   float m = smoothstep(edge - .0015, edge + .0015, across);
-  vec3 col = mix(warm(uv, asp), sea(uv, asp), m);
+  // side A = left half (top half on phones), side B = right half (bottom half on phones)
+  vec3 a = art(uTexA, uv, mix(vec2(0., 0.), vec2(0., .5), uVert), mix(vec2(.5, 1.), vec2(1., .5), uVert));
+  vec3 b = art(uTexB, uv, mix(vec2(.5, 0.), vec2(0., 0.), uVert), mix(vec2(.5, 1.), vec2(1., .5), uVert));
+  a = mix(warm(uv, asp), a * .55, uReady); // dimmed so the skulls and titles read; procedural sunburst / sea only until the art has loaded
+  b = mix(sea(uv, asp), b * .55, uReady);
+  vec3 col = mix(a, b, m);
   // foam line + spray
   float d = across - edge;
   float foam = smoothstep(.014, 0., abs(d));
@@ -61,10 +77,26 @@ void main(){
   const bg = window.createShaderBG(canvas, frag, {
     uSplit: { value: 0.5 },
     uVert: { value: 0 },
+    uReady: { value: 0 },
+    uImgAsp: { value: 1122 / 1402 },
+    uTexA: { value: null },
+    uTexB: { value: null },
+  });
+
+  // background art: warm (black ground) for Daikanyama, blue for Enoshima
+  const loader = new THREE.TextureLoader();
+  const load = (url) => new Promise((res) => loader.load(url, (t) => {
+    t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; res(t);
+  }, undefined, () => res(null)));
+  Promise.all([load("assets/img/hub-bg-daikanyama.jpg"), load("assets/img/hub-bg-enoshima.jpg")]).then(([a, b]) => {
+    if (!a || !b) return; // keep the procedural background if an image fails
+    bg.uniforms.uTexA.value = a; bg.uniforms.uTexB.value = b;
+    bg.uniforms.uImgAsp.value = a.image.width / a.image.height;
+    gsap.to(bg.uniforms.uReady, { value: 1, duration: 0.8, ease: "power2.out" });
   });
 
   let target = 0.5, split = 0.5, scrollDim = 0;
-  const vertical = () => innerWidth <= 768;
+  const vertical = () => false; // phones also split left / right, like PC
   const sides = document.querySelectorAll(".hub__side");
   sides.forEach((s, i) => {
     s.addEventListener("pointerenter", () => (target = i === 0 ? 0.62 : 0.38));
