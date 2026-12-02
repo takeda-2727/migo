@@ -218,7 +218,7 @@
     drag: 0, dragTilt: 0, spin: 0,
   };
   const keyA = () => isMobile()
-    ? { x: 0, y: 1.0, tilt: -0.55, scale: 0.78, op: 1 }
+    ? { x: 0, y: 1.0, tilt: -0.55, scale: 0.55, op: 1 }
     : { x: 2.35, y: -0.1, tilt: -0.5, scale: 1, op: 1 };
   const keyB = () => isMobile()
     ? { x: -1.2, y: 4.5, tilt: -1.3, scale: 0.4, op: 0 }
@@ -292,6 +292,7 @@
     S.drag *= 0.92;
     spinner.rotation.y = -(S.spin + S.introSpin);
 
+    holder.visible = false; // record removed from the hero on every screen (confetti stays)
     const sc = s.scale * S.intro;
     holder.scale.setScalar(Math.max(sc, 0.0001));
     holder.position.set(s.x + mouse.x * 0.25, s.y + Math.sin(t * 1.2) * 0.12 + mouse.y * 0.15, 0);
@@ -318,6 +319,22 @@
 
     renderer.render(scene, camera);
   });
+})();
+
+
+/* ---------- MENU (phones): the OTHERS card has its prices on the right, so start it scrolled there ---------- */
+(() => {
+  const toEnd = () => document.querySelectorAll(".pr-menu__card--end").forEach((c) => { c.scrollLeft = c.scrollWidth; });
+  document.querySelectorAll(".pr-menu__card--end img").forEach((img) => (img.complete ? toEnd() : img.addEventListener("load", toEnd, { once: true })));
+})();
+
+/* ---------- CONCEPT: key words grow with scroll ---------- */
+(() => {
+  const words = document.querySelectorAll("[data-grow]");
+  if (!words.length || !window.gsap || window.MIGO?.reduce) return;
+  // animate a 0→1 variable; the CSS turns it into 1em→1.6em, so the max always stays relative to the paragraph
+  words.forEach((w) => gsap.fromTo(w, { "--g": 0 }, { "--g": 1, ease: "none",
+    scrollTrigger: { trigger: w.closest("p"), start: "top 90%", end: "top 35%", scrub: 0.6 } }));
 })();
 
 
