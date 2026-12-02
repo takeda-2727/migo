@@ -14,7 +14,7 @@
       kicker: "SIDE A — TACOS", title: "DAIKANYAMA", shape: "zigzag",
     },
     enoshima: {
-      colors: ["#efe1c2", "#0d6a85", "#073b52"], ink: "#eaf6f4",
+      colors: ["#e9b840", "#3a3733", "#1f1e1c"], ink: "#e6cfa0",
       kicker: "SIDE B — BEACH", title: "ENOSHIMA", shape: "wave",
     },
   });
