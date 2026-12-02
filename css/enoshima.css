@@ -54,6 +54,8 @@
 .c-hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--chalk); }
 /* oversized + anchored bottom-right so the generator's "AI" badge (top-left corner of the clip) is cropped off */
 .c-hero__video { position: absolute; right: 0; bottom: 0; width: 108%; height: 110%; object-fit: cover; object-position: right bottom; }
+/* portrait screens: the sides are cropped heavily anyway (badge falls outside), so just center it */
+@media (max-aspect-ratio: 1/1) { .c-hero__video { width: 100%; height: 100%; object-position: 50% 50%; } }
 .c-hero__bg::after { content: ""; position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .35) 55%, rgba(0, 0, 0, .2) 100%),
   linear-gradient(0deg, var(--chalk) 0%, transparent 22%); }
@@ -132,6 +134,8 @@
   /* soft top edge: the chalkboard dissolves straight into the evening sky */
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%); mask-image: linear-gradient(180deg, transparent 0%, #000 16%); }
 .e-beach__photo img { position: absolute; left: 0; top: -4%; width: 100%; height: 108%; object-fit: cover; object-position: 55% 35%; filter: saturate(1.08); }
+/* portrait: shorter scene so less of the wide photo is cropped, centered on the plate + sunset */
+@media (max-aspect-ratio: 1/1) { .e-beach { --scene-h: clamp(340px, 100vw, 560px); } .e-beach__photo img { object-position: 50% 40%; } }
 .e-beach__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--dusk-1) 0%, var(--dusk-1) 3%, rgba(42, 31, 46, 0) 30%); }
 .e-beach .kicker { color: var(--ink); }
 .e-beach .kicker::before { background: var(--glow); }
