@@ -92,12 +92,15 @@ void main(){
   const load = (url) => new Promise((res) => loader.load(url, (t) => {
     t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; res(t);
   }, undefined, () => res(null)));
-  Promise.all([load("assets/img/hub-bg-daikanyama.jpg"), load("assets/img/hub-bg-enoshima.jpg")]).then(([a, b]) => {
-    if (!a || !b) { gsap.to(bg.uniforms.uFallback, { value: 1, duration: 0.8 }); return; } // image failed: show the procedural sunburst / sea
+  const art = Promise.all([load("assets/img/hub-bg-daikanyama.jpg"), load("assets/img/hub-bg-enoshima.jpg")]).then(([a, b]) => {
+    // before the page has faded in: switch instantly, so the art is simply there when it appears
+    const shown = document.documentElement.classList.contains("is-shown");
+    if (!a || !b) { shown ? gsap.to(bg.uniforms.uFallback, { value: 1, duration: 0.8 }) : (bg.uniforms.uFallback.value = 1); return; } // image failed: procedural sunburst / sea
     bg.uniforms.uTexA.value = a; bg.uniforms.uTexB.value = b;
     bg.uniforms.uImgAsp.value = a.image.width / a.image.height;
-    gsap.to(bg.uniforms.uReady, { value: 1, duration: 0.8, ease: "power2.out" });
+    shown ? gsap.to(bg.uniforms.uReady, { value: 1, duration: 0.8, ease: "power2.out" }) : (bg.uniforms.uReady.value = 1);
   });
+  window.MIGO.hold(art); // keep the top page hidden until the art is in (common.js caps the wait at 2.5s)
 
   let target = 0.5, split = 0.5, scrollDim = 0;
   const vertical = () => false; // phones also split left / right, like PC

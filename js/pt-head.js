@@ -19,6 +19,8 @@
     },
   });
   var d = document.documentElement, st = null;
+  // safety net: never leave the page hidden (style.css hides it until common.js adds .is-shown)
+  setTimeout(function () { d.classList.add("is-shown"); }, 4000);
   try {
     st = JSON.parse(sessionStorage.getItem("migo-pt") || "null");
     sessionStorage.removeItem("migo-pt");

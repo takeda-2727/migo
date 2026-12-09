@@ -12,6 +12,7 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const readyCbs = [];
+  const holds = [];
   let isReady = false;
   const MIGO = (window.MIGO = {
     reduce,
@@ -19,6 +20,7 @@
     velocity: 0, // smoothed scroll velocity (px / frame)
     mouse: { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0 },
     onReady(fn) { isReady ? fn() : readyCbs.push(fn); },
+    hold(promise) { holds.push(promise); }, // delay the first reveal until this settles (max 2.5s)
   });
 
   /* ---------- smooth scroll (box1: lerp .11 / amanation: expo) ---------- */
@@ -383,13 +385,20 @@
 
   /* ---------- boot: start motion once fonts + page are loaded (no loader screen) ---------- */
   function boot() {
-    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    // fonts.ready alone can resolve before the web fonts have even been requested: ask for them explicitly
+    const FAMILIES = ["Shrikhand", "Anton", "DM Mono", "Zen Kaku Gothic New", "Archivo Black", "Great Vibes", "Noto Sans JP"];
+    const fontsReady = document.fonts
+      ? Promise.all(FAMILIES.map((f) => document.fonts.load(`1em "${f}"`).catch(() => {}))).then(() => document.fonts.ready)
+      : Promise.resolve();
     const loaded = new Promise((r) => (document.readyState === "complete" ? r() : addEventListener("load", r)));
+    // pages can ask to stay hidden until something is ready (e.g. the top page's background art), capped
+    const held = () => Promise.race([Promise.all(holds), new Promise((r) => setTimeout(r, 2500))]);
     let started = false;
     const done = () => {
       if (started) return;
       started = true;
       isReady = true;
+      root.classList.add("is-shown"); // fades the page in (see .is-shown in style.css)
       lenis && lenis.start();
       root.classList.add("is-ready");
       initThemes(); initHeader(); initMarquee(); initCursor(); initMagnetic(); initTilt();
@@ -419,8 +428,8 @@
       loaded.then(() => started && ScrollTrigger.refresh());
       return;
     }
-    // direct visit / reload: no start-up animation, just show the page once fonts are in
-    Promise.all([fontsReady, loaded]).then(done);
+    // direct visit / reload: no loader screen; keep the page hidden until fonts (and any holds) are in, then fade it in
+    Promise.all([fontsReady, loaded]).then(held).then(done);
   }
 
   boot();
