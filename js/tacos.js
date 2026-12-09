@@ -337,17 +337,3 @@
     scrollTrigger: { trigger: w.closest("p"), start: "top 90%", end: "top 35%", scrub: 0.6 } }));
 })();
 
-
-/* ---------- HERO video: keep it playing on a seamless loop ---------- */
-(() => {
-  const v = document.querySelector(".t-hero__video");
-  if (!v) return;
-  v.muted = true; v.loop = true;
-  const kick = () => { if (v.paused && !document.hidden) v.play().catch(() => {}); };
-  ["loadeddata", "canplay", "pause", "ended", "stalled"].forEach((ev) => v.addEventListener(ev, () => setTimeout(kick, 120)));
-  document.addEventListener("visibilitychange", kick);
-  addEventListener("pageshow", kick);
-  ["pointerdown", "touchstart", "scroll", "keydown"].forEach((ev) => addEventListener(ev, kick, { passive: true }));
-  setInterval(kick, 2000);
-  kick();
-})();

@@ -451,3 +451,25 @@
 
   boot();
 })();
+
+
+/* ---------- autoplay videos: start immediately, keep looping ----------
+   iOS (esp. Low Power Mode) may refuse muted autoplay and show its own play button.
+   The button is hidden in CSS; we retry on load and on the first tap (touchend / click
+   count as a user gesture on iOS, touchstart / scroll do not). */
+(() => {
+  const vids = document.querySelectorAll("video[autoplay]");
+  if (!vids.length) return;
+  vids.forEach((v) => {
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.controls = false; v.disablePictureInPicture = true;
+    const kick = () => { if (v.paused && !document.hidden) v.play().catch(() => {}); };
+    ["loadedmetadata", "loadeddata", "canplay", "pause", "ended", "stalled", "suspend"].forEach((ev) => v.addEventListener(ev, () => setTimeout(kick, 120)));
+    document.addEventListener("visibilitychange", kick);
+    addEventListener("pageshow", kick);
+    ["touchend", "click", "pointerup", "pointerdown", "touchstart", "scroll", "keydown"].forEach((ev) => addEventListener(ev, kick, { passive: true, capture: true }));
+    setInterval(kick, 1500);
+    kick();
+  });
+})();
