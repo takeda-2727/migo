@@ -451,3 +451,20 @@
 
   boot();
 })();
+
+/* Background videos: force muted inline autoplay; if the browser blocks it
+   (e.g. iOS Low Power Mode), retry on the first touch/scroll. */
+(function () {
+  const vids = Array.from(document.querySelectorAll("video[autoplay]"));
+  if (!vids.length) return;
+  const tryPlay = () => vids.forEach((v) => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.removeAttribute("controls");
+    if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  });
+  tryPlay();
+  const kick = () => { tryPlay(); ["touchstart", "pointerdown", "scroll"].forEach((e) => window.removeEventListener(e, kick)); };
+  ["touchstart", "pointerdown", "scroll"].forEach((e) => window.addEventListener(e, kick, { passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+})();

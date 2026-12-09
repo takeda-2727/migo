@@ -778,3 +778,10 @@ img.bw { filter: grayscale(1) contrast(1.3); }
   .pr-blue__strip b { font-size: 6vw; }
   .pr-end__ghost .s { font-size: 40vw; } .pr-end__ghost .b { font-size: 16vw; }
 }
+
+/* Hide iOS Safari's native play overlay on background videos */
+video[autoplay]::-webkit-media-controls,
+video[autoplay]::-webkit-media-controls-panel,
+video[autoplay]::-webkit-media-controls-overlay-play-button,
+video[autoplay]::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+video[autoplay] { pointer-events: none; }
