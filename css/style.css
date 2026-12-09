@@ -341,9 +341,6 @@ main, .footer { position: relative; z-index: 1; }
 .t-hero__inner a, .t-hero__inner button { pointer-events: auto; }
 .t-hero__title { font-family: var(--f-script); font-weight: 400; font-size: clamp(110px, 24vw, 400px); line-height: .82; margin: 0; align-self: center; letter-spacing: -.01em; text-shadow: 0 .04em 0 var(--ink); }
 .t-hero__title small { display: block; font-family: var(--f-display); font-size: .2em; letter-spacing: .04em; text-shadow: none; margin-top: .34em; line-height: 1; }
-.t-hero__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-.t-hero__lead { max-width: 24em; font-size: 15px; margin: 0; }
-.t-hero__meta { font-family: var(--f-mono); font-size: 11px; letter-spacing: .18em; text-align: right; line-height: 2; }
 .t-hero__drag { position: absolute; z-index: 4; right: calc(38% - 40px); top: 50%; width: min(40vw, 480px); aspect-ratio: 1; transform: translate(50%, -50%); border-radius: 50%; cursor: grab; touch-action: pan-y; }
 .t-hero__drag:active { cursor: grabbing; }
 
@@ -458,7 +455,6 @@ main, .footer { position: relative; z-index: 1; }
   .places { grid-template-columns: 1fr; }
   .t-hero__title { align-self: start; margin-top: 36vh; }
   .t-hero__drag { right: 50%; top: 34%; width: 70vw; }
-  .t-hero__meta { text-align: left; }
   .papel { height: 80px; }
   .t-concept, .t-info { grid-template-columns: 1fr; }
   .stamp { right: -8px; top: -40px; width: 104px; height: 104px; }
@@ -512,7 +508,6 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .t-hero__glow { position: absolute; inset: auto 0 0 0; height: 55%; background: radial-gradient(60% 80% at 50% 100%, rgba(255, 140, 0, .28), transparent 70%); pointer-events: none; }
 .page-tacos .t-hero__title { color: var(--hueso); text-shadow: 0 .03em 0 var(--rosa-mx), 0 .06em 0 #0b0612; }
 .page-tacos .t-hero__title small { color: var(--vela); }
-.t-hero__dia { color: var(--vela); }
 
 /* crossing tapes (two tilted marquees) */
 .tapes { position: relative; height: clamp(150px, 20vw, 260px); overflow-x: clip; overflow-y: visible; display: grid; place-items: center; margin: clamp(20px, 4vh, 48px) 0; }
@@ -560,10 +555,6 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   .page-tacos .t-hero__inner { padding-bottom: 24px; }
   .page-tacos .t-hero__title { align-self: end; margin: 0 0 18px; font-size: clamp(88px, 27vw, 150px); }
   .page-tacos .t-hero__title small { font-size: .24em; margin-top: .3em; }
-  .page-tacos .t-hero__foot { gap: 10px; }
-  .page-tacos .t-hero__lead { font-size: 13px; line-height: 1.7; }
-  .page-tacos .t-hero__meta { font-size: 10px; letter-spacing: .12em; line-height: 1.8; margin: 0; }
-  .page-tacos .t-hero__meta .m-hide { display: none; }
 
   /* menu: swipe row without a desktop-style scrollbar */
   .t-menu__track { scrollbar-width: none; scroll-padding: 0 var(--gutter); }

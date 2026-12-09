@@ -61,14 +61,11 @@
   window.MIGO.onReady(() => {
     if (reduce) return;
     gsap.from(".papel__flag", { yPercent: -120, rotate: () => gsap.utils.random(-30, 30), duration: 1.6, ease: "elastic.out(1, .5)", stagger: { each: 0.05, from: "center" } });
-    gsap.from(".t-hero__foot > *", { y: 30, autoAlpha: 0, duration: 1.2, ease: "expo.out", delay: 0.6, stagger: 0.1 });
     gsap.timeline({
       scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 },
     })
       .to(heroBg, { clipPath: "inset(6% 5% 22% 5% round 48px)", ease: "none" }, 0)
       .to(".t-hero__title", { yPercent: -30, ease: "none" }, 0)
-      // the bg clips in from the bottom, so the light-coloured foot text would end up on the cream page
-      .to(".t-hero__foot", { autoAlpha: 0, y: -40, ease: "none", duration: 0.15 }, 0)
       .to(".papel", { yPercent: -60, autoAlpha: 0, ease: "none" }, 0);
   });
   gsap.set(heroBg, { clipPath: "inset(0% 0% 0% 0% round 0px)" });
