@@ -602,6 +602,10 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 /* Daikanyama: longer header logo text */
 .page-tacos .header__logo { white-space: nowrap; }
+/* Daikanyama: header is a solid top bar that always stays visible (no hide-on-scroll, no colour changes per section) */
+.page-tacos .header { background: var(--noche); color: var(--hueso); box-shadow: 0 1px 0 rgba(245, 234, 214, .12); }
+.page-tacos .header.is-hidden { transform: none; }
+.page-tacos .header__menu { border-color: rgba(245, 234, 214, .35); }
 @media (max-width: 768px) { .page-tacos .header__logo { font-size: 22px; } }
 
 /* =========================================================
