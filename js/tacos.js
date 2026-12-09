@@ -260,7 +260,9 @@
     camera.updateProjectionMatrix();
   }
   resize();
-  addEventListener("resize", resize);
+  // ignore height-only resizes (phone address bar) so the canvas isn't reallocated mid-scroll
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW || !matchMedia("(pointer: coarse)").matches) { lastW = innerWidth; resize(); } });
 
   gsap.ticker.add(() => {
     const dt = Math.min(clock.getDelta(), 0.05);

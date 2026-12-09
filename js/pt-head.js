@@ -20,7 +20,6 @@
   });
   var d = document.documentElement, st = null;
   try {
-    if (sessionStorage.getItem("migo-visited") === "1") d.classList.add("is-visited");
     st = JSON.parse(sessionStorage.getItem("migo-pt") || "null");
     sessionStorage.removeItem("migo-pt");
   } catch (e) {}
