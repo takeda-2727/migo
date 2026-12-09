@@ -9,7 +9,7 @@
 
   const frag = `
 precision highp float;
-uniform float uTime, uSplit, uScroll, uVert, uReady, uImgAsp;
+uniform float uTime, uSplit, uScroll, uVert, uReady, uImgAsp, uFallback;
 uniform sampler2D uTexA, uTexB;
 uniform vec2 uRes, uMouse;
 varying vec2 vUv;
@@ -59,8 +59,11 @@ void main(){
   // side A = left half (top half on phones), side B = right half (bottom half on phones)
   vec3 a = art(uTexA, uv, mix(vec2(0., 0.), vec2(0., .5), uVert), mix(vec2(.5, 1.), vec2(1., .5), uVert));
   vec3 b = art(uTexB, uv, mix(vec2(.5, 0.), vec2(0., 0.), uVert), mix(vec2(.5, 1.), vec2(1., .5), uVert));
-  a = mix(warm(uv, asp), a * .55, uReady); // dimmed so the skulls and titles read; procedural sunburst / sea only until the art has loaded
-  b = mix(sea(uv, asp), b * .55, uReady);
+  // dimmed so the skulls and titles read; plain dark ground until the art has loaded, then it fades in
+  // (warm() / sea() stay as the fallback if an image fails to load: uFallback = 1)
+  vec3 ink = vec3(.08,.07,.06);
+  a = mix(mix(ink, warm(uv, asp), uFallback), a * .55, uReady);
+  b = mix(mix(ink, sea(uv, asp), uFallback), b * .55, uReady);
   vec3 col = mix(a, b, m);
   // foam line + spray
   float d = across - edge;
@@ -78,6 +81,7 @@ void main(){
     uSplit: { value: 0.5 },
     uVert: { value: 0 },
     uReady: { value: 0 },
+    uFallback: { value: 0 },
     uImgAsp: { value: 1122 / 1402 },
     uTexA: { value: null },
     uTexB: { value: null },
@@ -89,7 +93,7 @@ void main(){
     t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; res(t);
   }, undefined, () => res(null)));
   Promise.all([load("assets/img/hub-bg-daikanyama.jpg"), load("assets/img/hub-bg-enoshima.jpg")]).then(([a, b]) => {
-    if (!a || !b) return; // keep the procedural background if an image fails
+    if (!a || !b) { gsap.to(bg.uniforms.uFallback, { value: 1, duration: 0.8 }); return; } // image failed: show the procedural sunburst / sea
     bg.uniforms.uTexA.value = a; bg.uniforms.uTexB.value = b;
     bg.uniforms.uImgAsp.value = a.image.width / a.image.height;
     gsap.to(bg.uniforms.uReady, { value: 1, duration: 0.8, ease: "power2.out" });
