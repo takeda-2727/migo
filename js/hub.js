@@ -108,7 +108,7 @@ void main(){
   // intro: the loader splits MI | GO over the two sides, so the shoreline starts centred
   window.MIGO.onReady(() => {
     gsap.from(".hub__side > *", { y: 40, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.08, delay: 0.35 });
-    gsap.from(".hub__tag, .hub__scroll", { autoAlpha: 0, duration: 1, delay: 0.8 });
+    gsap.from(".hub__tag", { autoAlpha: 0, duration: 1, delay: 0.8 });
     ScrollTrigger.create({ trigger: hub, start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (scrollDim = s.progress) });
     gsap.to(".hub__logo", { yPercent: -40, scale: 0.86, ease: "none", scrollTrigger: { trigger: hub, start: "top top", end: "bottom top", scrub: true } });
   });
