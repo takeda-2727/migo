@@ -452,11 +452,21 @@
   boot();
 })();
 
-/* Background videos: force muted inline autoplay; if the browser blocks it
-   (e.g. iOS Low Power Mode), retry on the first touch/scroll. */
+/* Background videos: force muted inline autoplay. Until a video is actually
+   playing, its poster is shown as a plain <img> laid over it, so iOS never
+   shows its play button (e.g. in Low Power Mode, where autoplay is blocked). */
 (function () {
   const vids = Array.from(document.querySelectorAll("video[autoplay]"));
   if (!vids.length) return;
+  vids.forEach((v) => {
+    const poster = v.getAttribute("poster");
+    if (!poster) return;
+    const img = document.createElement("img");
+    img.src = poster; img.alt = ""; img.setAttribute("aria-hidden", "true");
+    img.className = v.className + " bg-video-cover";
+    v.after(img);
+    v.addEventListener("playing", () => img.classList.add("is-off"));
+  });
   const tryPlay = () => vids.forEach((v) => {
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");

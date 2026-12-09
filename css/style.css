@@ -785,3 +785,5 @@ video[autoplay]::-webkit-media-controls-panel,
 video[autoplay]::-webkit-media-controls-overlay-play-button,
 video[autoplay]::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
 video[autoplay] { pointer-events: none; }
+.bg-video-cover { pointer-events: none; transition: opacity .6s ease; }
+.bg-video-cover.is-off { opacity: 0; }
