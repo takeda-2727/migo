@@ -95,8 +95,11 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
 
 /* ---------- split text ---------- */
 [data-split] .word { display: inline-block; white-space: nowrap; }
-[data-split] .char { display: inline-block; vertical-align: top; clip-path: inset(-60% -40% -22% -40%); }
-[data-split] .char-inner { display: inline-block; will-change: transform; }
+/* side margins of the reveal mask in em (not % of the glyph width): narrow italic glyphs like "!" / "i"
+   overhang far more than 40% of their own width and got cut */
+[data-split] .char { display: inline-block; vertical-align: top; clip-path: inset(-60% -.4em -22% -.4em); }
+/* Safari clips a transformed letter to its box: pad the box sideways, cancel with negative margins (spacing unchanged) */
+[data-split] .char-inner { display: inline-block; will-change: transform; padding: 0 .15em; margin: 0 -.15em; }
 [data-words] .w { transition: none; }
 
 /* ---------- loader (first visit per session) ---------- */
@@ -159,8 +162,8 @@ html.pt-leaving body::after { transition: opacity .3s ease; }
 }
 .pt__title.is-script { font-family: var(--f-script); text-transform: none; font-size: clamp(90px, 20vw, 320px); line-height: 1; }
 .pt__title .word { display: inline-block; white-space: nowrap; }
-.pt__title .char { display: inline-block; vertical-align: top; clip-path: inset(-4% -40% -8% -40%); }
-.pt__title .char-inner { display: inline-block; will-change: transform; }
+.pt__title .char { display: inline-block; vertical-align: top; clip-path: inset(-4% -.4em -8% -.4em); }
+.pt__title .char-inner { display: inline-block; will-change: transform; padding: 0 .15em; margin: 0 -.15em; }
 
 /* ---------- cursor ---------- */
 .cursor {
