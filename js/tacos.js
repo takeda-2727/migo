@@ -322,12 +322,6 @@
 })();
 
 
-/* ---------- MENU (phones): the OTHERS card has its prices on the right, so start it scrolled there ---------- */
-(() => {
-  const toEnd = () => document.querySelectorAll(".pr-menu__card--end").forEach((c) => { c.scrollLeft = c.scrollWidth; });
-  document.querySelectorAll(".pr-menu__card--end img").forEach((img) => (img.complete ? toEnd() : img.addEventListener("load", toEnd, { once: true })));
-})();
-
 /* ---------- CONCEPT: key words grow with scroll ---------- */
 (() => {
   const words = document.querySelectorAll("[data-grow]");
