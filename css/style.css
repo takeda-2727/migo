@@ -695,14 +695,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 /* =========================================================
    Daikanyama — PROMO STORY part 2
-   Remaining promo scenes on a 16:9 "stage" (positions = promo px / 1920x1080,
-   sizes in cqw so the layout scales with the stage)
    ========================================================= */
-.pr-scene { height: 100svh; padding: 0; }
-.pr-stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; container-type: inline-size; }
-.pr-stage > *, .pr-red2__drift > * { position: absolute; }
-.pr-cond { font-family: var(--f-arc); font-weight: 800; font-stretch: 62.5%; line-height: .85; font-size: var(--fs, 8cqw); left: var(--x); top: var(--y); color: var(--pr-ink); }
 
 /* film look on every promo section: vignette + warm / pink light leaks (promo "film()") */
 .pr { isolation: isolate; }
@@ -741,39 +734,13 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .pr-map__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 768px) { .pr-map__grid { grid-template-columns: 1fr; } .pr-map__frame { aspect-ratio: 4 / 5; } }
 
-/* ---------- RED COLLAGE II ---------- */
-.pr-red2 { background-color: #C91D26; color: var(--pr-ink); }
-.pr-red2__drift { position: absolute; inset: 0; }
-.pr-r2-film { left: 23.4%; top: 3.7%; width: 62%; height: 17.6%; background: #ECE7E0; display: flex; align-items: center; justify-content: space-around; padding: 0 3%; box-sizing: border-box; }
-.pr-r2-film img { height: 89%; width: 21%; object-fit: cover; }
-.pr-r2-film img:last-child { width: 15%; object-position: 20% 40%; }
-img.tint-blue { filter: grayscale(1) contrast(1.2) sepia(1) hue-rotate(185deg) saturate(3) brightness(.9); }
-img.bw { filter: grayscale(1) contrast(1.3); }
-.pr-r2-pork { left: 32.3%; top: 37%; width: 20%; padding: .63cqw .63cqw 3.1cqw; transform: translate(-50%, -50%); z-index: 2; }
-.pr-r2-pork img { aspect-ratio: 360 / 330; height: auto; }
-.pr-r2-table { left: 58.1%; top: 50%; width: 24.7%; padding: .63cqw .63cqw 8.3cqw; transform: translate(-50%, -50%); }
-.pr-r2-table img { aspect-ratio: 450 / 440; height: auto; filter: saturate(.9) hue-rotate(-8deg) brightness(1.05); }
-.pr-r2-table i { position: absolute; left: .63cqw; right: .63cqw; bottom: .63cqw; height: 7.7cqw; background: linear-gradient(#E9A0A8, #F3C9C9); }
-.pr-r2-mexico { left: 71.9%; top: 45.8%; font-size: 9cqw; }
-.pr-r2-mexico b { font-weight: inherit; }
-.pr-r2-big { left: 8.9%; top: 60%; font: 400 9.7cqw/1 var(--f-blk); color: var(--pr-ink); }
-.pr-r2-band { left: 4.2%; top: 76.9%; width: 45.3%; height: 15.7%; background: #ECE7E0; z-index: 2; }
-.pr-r2-band > img { position: absolute; left: 12.6%; top: 5.9%; width: 20.7%; height: 88%; object-fit: cover; }
-.pr-r2-logo { position: absolute; left: 65.5%; top: 5.9%; width: 17.2%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
-.pr-r2-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); filter: grayscale(1) contrast(1.4); }
-.pr-r2-tacos { left: 20.3%; top: 84%; font: 400 16.3cqw/1 var(--f-blk); color: #EFE9E1; z-index: 3; }
-.pr-r2-corner { left: 0; top: 0; width: 9.4%; height: 38.9%; transform-origin: left center; }
-.pr-r2-corner img { position: absolute; left: 0; top: 43%; width: 100%; height: 57%; object-fit: cover; filter: grayscale(1) contrast(1.3) sepia(1) hue-rotate(-30deg) saturate(4) brightness(.8); }
-.pr-r2-daik { left: 10.4%; top: 28.2%; font-size: 3.8cqw; }
-
 /* ---------- END: Migo / TACOS overlay ---------- */
 .pr-end__ghost { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2vw; pointer-events: none; opacity: 0; color: #3A3634; }
 .pr-end__ghost .s { font: 33vw/1 var(--f-scr); }
 .pr-end__ghost .b { font: 400 13vw/1 var(--f-blk); }
 
-/* ---------- mobile: stage crops the sides instead of shrinking to a strip ---------- */
+/* ---------- mobile ---------- */
 @media (max-width: 768px) {
-  .pr-stage { width: min(170vw, calc(100svh * 16 / 9)); }
   .pr-blue__strip b { font-size: 6vw; }
   .pr-end__ghost .s { font-size: 40vw; } .pr-end__ghost .b { font-size: 16vw; }
 }

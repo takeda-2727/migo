@@ -3,7 +3,7 @@
    Scroll motion for the scenes rebuilt from the 30s promo
    (MIGO_promo/index.html). Built in page order so pins stack correctly:
    blue oval → 01 table → 02 details → menu →
-   03 moments → red collage II → access map
+   03 moments → access map
    ========================================================= */
 (() => {
   if (!document.querySelector(".pr") || !window.gsap) return;
@@ -54,30 +54,6 @@
       .from(".pr-blue__strip--top", { y: () => -vh(40), ease: "power3.out", duration: 0.25 }, 0.75)
       .from(".pr-blue__strip--bot", { y: () => vh(40), ease: "power3.out", duration: 0.25 }, 0.75)
       .to({}, { duration: 0.37 });
-  }
-
-  /* ---------- RED COLLAGE II ---------- */
-  const red2 = $(".pr-red2");
-  if (red2) {
-    const st = $(".pr-stage", red2);
-    const W = () => st.offsetWidth, H = () => st.offsetHeight;
-    centre(".pr-r2-pork, .pr-r2-table");
-    const letters = $$(".pr-r2-mexico b", red2);
-    gsap.set(letters, { autoAlpha: 0 });
-    const tl = pinTL(red2, 1.6);
-    tl.fromTo(".pr-red2__drift", { x: 0 }, { x: () => -W() * 0.021, ease: "none", duration: 1.5 }, 0)
-      .from(".pr-r2-migo1", { autoAlpha: 0, filter: "blur(6px)", duration: 0.12 }, 0)
-      .fromTo(".pr-r2-pork", { x: () => -W() * 0.193, y: () => H() * 0.13, rotation: -14, autoAlpha: 0.7 }, { x: 0, y: 0, rotation: 0, autoAlpha: 1, ease: "power3.out", duration: 0.55 }, 0.05)
-      .fromTo(".pr-r2-table", { x: () => W() * 0.047, y: () => H() * 0.014 }, { x: 0, y: 0, ease: "power3.out", duration: 0.45 }, 0.1);
-    letters.forEach((b, i) => tl.to(b, { autoAlpha: 1, duration: 0.001 }, 0.5 + i * 0.07));
-    tl.from(".pr-r2-film", { yPercent: -150, ease: "power3.out", duration: 0.3 }, 0.7)
-      .from(".pr-r2-big", { autoAlpha: 0, duration: 0.1 }, 0.9)
-      .from(".pr-r2-migo2", { autoAlpha: 0, filter: "blur(6px)", duration: 0.1 }, 0.95)
-      .from(".pr-r2-band", { x: () => -W() * 0.52, ease: "power3.out", duration: 0.3 }, 0.95)
-      .from(".pr-r2-tacos", { y: () => H() * 0.1, autoAlpha: 0, ease: "power3.out", duration: 0.3 }, 1.0)
-      .from(".pr-r2-corner", { scaleX: 0, ease: "power3.out", duration: 0.25 }, 1.35)
-      .from(".pr-r2-daik", { autoAlpha: 0, filter: "blur(6px)", duration: 0.2 }, 1.35)
-      .to({}, { duration: 0.2 });
   }
 
   /* ---------- END card: script "Migo / TACOS" overlay dissolves in ---------- */
