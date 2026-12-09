@@ -428,8 +428,10 @@
       loaded.then(() => started && ScrollTrigger.refresh());
       return;
     }
-    // direct visit / reload: no loader screen; keep the page hidden until fonts (and any holds) are in, then fade it in
-    Promise.all([fontsReady, loaded]).then(held).then(done);
+    // direct visit / reload: no loader screen; keep the page hidden until fonts (and any holds) are in, then fade it in.
+    // Don't wait for window "load" (big videos / images would keep the page hidden): just re-measure once it fires.
+    Promise.race([Promise.all([fontsReady, held()]), new Promise((r) => setTimeout(r, 2500))]).then(done);
+    loaded.then(() => started && ScrollTrigger.refresh());
   }
 
   boot();
