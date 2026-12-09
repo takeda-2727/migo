@@ -55,20 +55,11 @@
       `<svg viewBox="0 0 100 10" preserveAspectRatio="none" width="100%" height="40"><path d="M0 1 Q50 ${isMobile() ? 6 : 9} 100 1" fill="none" stroke="currentColor" stroke-width=".25" vector-effect="non-scaling-stroke"/></svg>`;
   });
 
-  /* ---------- hero intro + bg collapse (blue-yard movieBg clip) ---------- */
-  const hero = document.querySelector(".t-hero");
-  const heroBg = document.querySelector(".t-hero__bg");
+  /* ---------- hero intro: flags drop in (no scroll effect on the hero) ---------- */
   window.MIGO.onReady(() => {
     if (reduce) return;
     gsap.from(".papel__flag", { yPercent: -120, rotate: () => gsap.utils.random(-30, 30), duration: 1.6, ease: "elastic.out(1, .5)", stagger: { each: 0.05, from: "center" } });
-    gsap.timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 },
-    })
-      .to(heroBg, { clipPath: "inset(6% 5% 22% 5% round 48px)", ease: "none" }, 0)
-      .to(".t-hero__title", { yPercent: -30, ease: "none" }, 0)
-      .to(".papel", { yPercent: -60, autoAlpha: 0, ease: "none" }, 0);
   });
-  gsap.set(heroBg, { clipPath: "inset(0% 0% 0% 0% round 0px)" });
 
   /* ---------- horizontal menu (pinned on desktop) ---------- */
   const mm = gsap.matchMedia();
