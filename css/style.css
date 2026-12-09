@@ -48,8 +48,8 @@ html.lenis, html.lenis body { height: auto; }
 /* first paint: keep the page hidden until fonts / background art are in (common.js adds .is-shown),
    then fade it in, so half-loaded states (fallback fonts, blank background) never show.
    "backwards" only: once the fade ends it leaves no opacity behind for scripts to fight with. */
-html:not(.is-shown) body > :not(.pt) { opacity: 0; }
-html.is-shown body > :not(.pt) { animation: pageIn .6s ease backwards; }
+html:not(.is-shown) body > :not(.pt):not(.loader) { opacity: 0; }
+html.is-shown body > :not(.pt):not(.loader) { animation: pageIn .6s ease backwards; }
 @keyframes pageIn { from { opacity: 0; } }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -98,6 +98,22 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
 [data-split] .char { display: inline-block; vertical-align: top; clip-path: inset(-60% -40% -22% -40%); }
 [data-split] .char-inner { display: inline-block; will-change: transform; }
 [data-words] .w { transition: none; }
+
+/* ---------- loader (first visit per session) ---------- */
+.loader { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+/* two halves share one centred logo; each clips its own side so the split cuts MI | GO */
+.loader__half {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: var(--ink); color: var(--cream); will-change: transform;
+}
+.loader__half--a { clip-path: inset(0 50% 0 0); }
+.loader__half--b { clip-path: inset(0 0 0 50%); }
+.loader__logo {
+  margin: 0; font-family: var(--f-script); font-size: clamp(72px, 22vw, 340px);
+  line-height: 1; white-space: nowrap; display: flex;
+}
+.loader__logo span { display: inline-block; will-change: transform; }
+html.is-visited .loader, html.pt-enter .loader { display: none; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 

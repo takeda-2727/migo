@@ -22,6 +22,7 @@
   // safety net: never leave the page hidden (style.css hides it until common.js adds .is-shown)
   setTimeout(function () { d.classList.add("is-shown"); }, 4000);
   try {
+    if (sessionStorage.getItem("migo-visited") === "1") d.classList.add("is-visited"); // loader only on the first visit
     st = JSON.parse(sessionStorage.getItem("migo-pt") || "null");
     sessionStorage.removeItem("migo-pt");
   } catch (e) {}

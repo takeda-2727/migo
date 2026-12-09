@@ -21,6 +21,10 @@
 .page-chalk .kicker::before { background: var(--gold-ink); }
 .page-chalk .cursor { background: var(--gold-ink); }
 .page-chalk .tbd { border-color: rgba(230, 207, 160, .5); color: var(--chalk-ink); }
+/* header: solid chalkboard top bar that always stays visible (no hide-on-scroll, no colour changes per section) */
+.page-chalk .header { background: var(--chalk); color: #f4ecdc; box-shadow: 0 1px 0 rgba(230, 207, 160, .18); }
+.page-chalk .header.is-hidden { transform: none; }
+.page-chalk .header__menu { border-color: rgba(230, 207, 160, .4); }
 
 /* worn / stamped print look */
 .c-distress {

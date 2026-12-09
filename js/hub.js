@@ -112,7 +112,7 @@ void main(){
     s.addEventListener("blur", () => (target = 0.5));
   });
 
-  // intro: both sides fade up; the shoreline starts centred
+  // intro: the loader splits MI | GO over the two sides, so the shoreline starts centred
   window.MIGO.onReady(() => {
     gsap.from(".hub__side > *", { y: 40, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.08, delay: 0.35 });
     gsap.from(".hub__tag", { autoAlpha: 0, duration: 1, delay: 0.8 });

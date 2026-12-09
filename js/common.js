@@ -1,6 +1,6 @@
 /* =========================================================
    MIGO — shared motion engine
-   Lenis smooth scroll + GSAP ScrollTrigger + page
+   Lenis smooth scroll + GSAP ScrollTrigger + loader / page
    transitions / split text / reveals / cursor / marquee
    ========================================================= */
 (() => {
@@ -383,8 +383,10 @@
     });
   }
 
-  /* ---------- boot: start motion once fonts + page are loaded (no loader screen) ---------- */
+  /* ---------- boot: loader on the first visit, fade-in afterwards ---------- */
   function boot() {
+    const loader = document.getElementById("loader");
+    const visited = sessionStorage.getItem("migo-visited") === "1";
     // fonts.ready alone can resolve before the web fonts have even been requested: ask for them explicitly
     const FAMILIES = ["Shrikhand", "Anton", "DM Mono", "Zen Kaku Gothic New", "Archivo Black", "Great Vibes", "Noto Sans JP"];
     const fontsReady = document.fonts
@@ -407,9 +409,11 @@
       ScrollTrigger.refresh();
     };
     initLinks();
+    try { sessionStorage.setItem("migo-visited", "1"); } catch (e) {}
 
     // arrived through a transition: the closed curtain is already painted
     if (window.PT_ENTER && pt) {
+      if (loader) loader.remove();
       // open once fonts + scripts/WebGL setup are in and the main thread has settled,
       // so the curtain never animates through the page's heavy start-up work (cap 1600ms)
       const settled = () => new Promise((r) => {
@@ -428,10 +432,36 @@
       loaded.then(() => started && ScrollTrigger.refresh());
       return;
     }
-    // direct visit / reload: no loader screen; keep the page hidden until fonts (and any holds) are in, then fade it in.
-    // Don't wait for window "load" (big videos / images would keep the page hidden): just re-measure once it fires.
-    Promise.race([Promise.all([fontsReady, held()]), new Promise((r) => setTimeout(r, 2500))]).then(done);
+    // Don't wait for window "load" (big videos / images would hold things up): just re-measure once it fires.
+    const ready = () => Promise.race([Promise.all([fontsReady, held()]), new Promise((r) => setTimeout(r, 2500))]);
     loaded.then(() => started && ScrollTrigger.refresh());
+
+    // reload / later visits in the same session: no loader; keep the page hidden until ready, then fade it in
+    if (visited || !loader || reduce) {
+      if (loader) loader.remove();
+      ready().then(done);
+      return;
+    }
+    // first visit: MIGO bounces in letter by letter, then the screen splits MI | GO (red | blue) to reveal the page
+    const letters = [0, 1, 2, 3].map((i) => loader.querySelectorAll(`.loader__logo span:nth-child(${i + 1})`));
+    const halves = loader.querySelectorAll(".loader__half");
+    gsap.set(halves, { backgroundColor: "#15120f" });
+    const intro = gsap.timeline({ delay: 0.15 });
+    letters.forEach((pair, i) => {
+      intro.fromTo(pair, { yPercent: -160, scaleY: 1.25, autoAlpha: 0 },
+        { yPercent: 0, scaleY: 1, autoAlpha: 1, duration: 0.75, ease: "bounce.out" }, i * 0.12);
+    });
+    Promise.all([ready(), new Promise((r) => setTimeout(r, 1500))]).then(() => {
+      intro.progress(1);
+      gsap.timeline()
+        .to(loader.querySelectorAll(".loader__logo"), { scale: 1.06, duration: 0.18, ease: "power2.out" })
+        .to(halves[0], { backgroundColor: "#d8432c", duration: 0.25, ease: "none" }, "<")
+        .to(halves[1], { backgroundColor: "#0d6a85", duration: 0.25, ease: "none" }, "<")
+        .to(halves[0], { xPercent: -55, duration: 1.1, ease: "expo.inOut" }, "+=.2")
+        .to(halves[1], { xPercent: 55, duration: 1.1, ease: "expo.inOut" }, "<")
+        .add(done, "-=.7")
+        .add(() => loader.remove());
+    });
   }
 
   boot();
