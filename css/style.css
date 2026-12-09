@@ -113,6 +113,9 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
   line-height: 1; white-space: nowrap; display: flex;
 }
 .loader__logo span { display: inline-block; will-change: transform; }
+/* keep MIGO hidden until its font (Shrikhand) is in, so it never flashes in a fallback serif; common.js adds .is-go */
+.loader__logo { opacity: 0; }
+.loader.is-go .loader__logo { opacity: 1; }
 html.is-visited .loader, html.pt-enter .loader { display: none; }
 
 @keyframes spin { to { transform: rotate(360deg); } }

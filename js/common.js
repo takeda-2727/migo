@@ -446,12 +446,18 @@
     const letters = [0, 1, 2, 3].map((i) => loader.querySelectorAll(`.loader__logo span:nth-child(${i + 1})`));
     const halves = loader.querySelectorAll(".loader__half");
     gsap.set(halves, { backgroundColor: "#15120f" });
-    const intro = gsap.timeline({ delay: 0.15 });
+    // start the bounce only once the logo font is in (capped), so MIGO never shows in a fallback serif
+    const logoFont = document.fonts
+      ? Promise.race([document.fonts.load('1em "Shrikhand"', "MIGO").catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
+      : Promise.resolve();
+    const intro = gsap.timeline({ paused: true, delay: 0.05 });
     letters.forEach((pair, i) => {
       intro.fromTo(pair, { yPercent: -160, scaleY: 1.25, autoAlpha: 0 },
         { yPercent: 0, scaleY: 1, autoAlpha: 1, duration: 0.75, ease: "bounce.out" }, i * 0.12);
     });
-    Promise.all([ready(), new Promise((r) => setTimeout(r, 1500))]).then(() => {
+    logoFont.then(() => { loader.classList.add("is-go"); intro.play(); });
+    // split once the page is ready and the bounce has had time to land (1.5s after the logo appears)
+    Promise.all([ready(), logoFont.then(() => new Promise((r) => setTimeout(r, 1500)))]).then(() => {
       intro.progress(1);
       gsap.timeline()
         .to(loader.querySelectorAll(".loader__logo"), { scale: 1.06, duration: 0.18, ease: "power2.out" })
