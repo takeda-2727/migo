@@ -112,7 +112,9 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
   margin: 0; font-family: var(--f-script); font-size: clamp(72px, 22vw, 340px);
   line-height: 1; white-space: nowrap; display: flex;
 }
-.loader__logo span { display: inline-block; will-change: transform; }
+/* the italic glyphs overhang their box (esp. the last O); Safari clips a transformed letter to its box,
+   so pad each letter's box sideways and cancel it with negative margins (spacing unchanged) */
+.loader__logo span { display: inline-block; will-change: transform; padding: 0 .12em; margin: 0 -.12em; }
 /* keep MIGO hidden until its font (Shrikhand) is in, so it never flashes in a fallback serif; common.js adds .is-go */
 .loader__logo { opacity: 0; }
 .loader.is-go .loader__logo { opacity: 1; }
