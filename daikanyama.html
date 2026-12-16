@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Archivo+Black&family=Archivo:wdth,wght@62..125,400..900&family=Great+Vibes&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=202612091801">
 </head>
-<body class="page-tacos">
+<body class="page-tacos" data-theme="noche">
 
   <!-- icon set -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -103,15 +103,10 @@
     <!-- HERO -->
     <section class="t-hero" data-theme="noche" aria-label="MIGO Daikanyama">
       <div class="t-hero__bg" aria-hidden="true">
-        <video class="t-hero__video" src="assets/video/daikanyama-promo.mp4" poster="assets/video/daikanyama-promo.jpg" autoplay muted loop playsinline preload="auto"></video>
-        <!-- phones only: photos sliding above / below the full-width video (each set listed twice for a seamless loop) -->
-        <div class="t-hero__slides t-hero__slides--top"><div class="t-hero__slides-track">
+        <!-- phones only: one photo strip filling the hero (the set is listed twice for a seamless loop) -->
+        <div class="t-hero__slides"><div class="t-hero__slides-track">
           <img src="assets/promo/table.jpg" alt="" loading="lazy"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy"><img src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy"><img src="assets/promo/jalapeno_poppers.jpg" alt="" loading="lazy"><img src="assets/promo/takeout.jpg" alt="" loading="lazy"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"><img src="assets/img/daikanyama-taco.jpg" alt="" loading="lazy">
           <img src="assets/promo/table.jpg" alt="" loading="lazy"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy"><img src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy"><img src="assets/promo/jalapeno_poppers.jpg" alt="" loading="lazy"><img src="assets/promo/takeout.jpg" alt="" loading="lazy"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"><img src="assets/img/daikanyama-taco.jpg" alt="" loading="lazy">
-        </div></div>
-        <div class="t-hero__slides t-hero__slides--bot"><div class="t-hero__slides-track">
-          <img src="assets/img/daikanyama-taco.jpg" alt="" loading="lazy"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"><img src="assets/promo/takeout.jpg" alt="" loading="lazy"><img src="assets/promo/jalapeno_poppers.jpg" alt="" loading="lazy"><img src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"><img src="assets/promo/table.jpg" alt="" loading="lazy">
-          <img src="assets/img/daikanyama-taco.jpg" alt="" loading="lazy"><img src="assets/promo/table_top.jpg" alt="" loading="lazy"><img src="assets/promo/takeout.jpg" alt="" loading="lazy"><img src="assets/promo/jalapeno_poppers.jpg" alt="" loading="lazy"><img src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy"><img src="assets/promo/quesadilla.jpg" alt="" loading="lazy"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"><img src="assets/promo/table.jpg" alt="" loading="lazy">
         </div></div>
         <div class="t-hero__shade"></div>
         <div class="t-hero__glow"></div>
@@ -128,36 +123,18 @@
       </div>
     </section>
 
-    <!-- BLUE OVAL — TACOS -->
-    <section class="pr pr-blue" id="oval" data-theme="noche" aria-label="TACOS">
-      <div class="pr-blue__stage">
-        <div class="pr-blue__oval">
-          <div class="pr-blue__panel pr-blue__panel--a"><img src="assets/promo/table.jpg" alt="" loading="lazy"></div>
-          <div class="pr-blue__panel pr-blue__panel--b"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
-          <div class="pr-blue__panel pr-blue__panel--c"><img src="assets/promo/taco_pork.jpg" alt="" loading="lazy"></div>
-        </div>
-        <h2 class="pr-blue__word" aria-label="TACOS"><span>T</span><span>A</span><span>C</span><span>O</span><span>S</span></h2>
-        <span class="pr-blue__script pr-blue__script--l" aria-hidden="true">TACOS</span>
-        <span class="pr-blue__script pr-blue__script--r" aria-hidden="true">DAILY</span>
-        <p class="pr-blue__line">A table full of color, something delicious and time to stay awhile.</p>
-        <div class="pr-blue__strip pr-blue__strip--top" aria-hidden="true"><img src="assets/promo/table.jpg" alt="" loading="lazy"><b>MEXICAN</b></div>
-        <div class="pr-blue__strip pr-blue__strip--bot" aria-hidden="true"><img src="assets/promo/table.jpg" alt="" loading="lazy"><b>RECORDS</b></div>
-      </div>
-    </section>
-
     <!-- MARQUEE -->
     <div class="tapes" aria-hidden="true">
       <div class="marquee tape tape--a">
         <div class="marquee__track">
-          <span class="marquee__item">Día de Muertos <svg><use href="#i-calavera"/></svg></span>
-          <span class="marquee__item">Birria <svg><use href="#i-flor"/></svg></span>
-          <span class="marquee__item">Tacos <i>y</i> Música <svg><use href="#i-calavera"/></svg></span>
-          <span class="marquee__item">¡Viva la vida! <svg><use href="#i-flor"/></svg></span>
+          <span class="marquee__item">Tacos <svg><use href="#i-calavera"/></svg></span>
+          <span class="marquee__item">MIGO Daikanyama <svg><use href="#i-flor"/></svg></span>
+          <span class="marquee__item">Music <svg><use href="#i-calavera"/></svg></span>
         </div>
       </div>
       <div class="marquee tape tape--b" data-reverse="1" data-speed=".8">
         <div class="marquee__track">
-          <span class="marquee__item">Al Pastor ✿ Carnitas ✿ Birria ✿ ¡Salud! ✿</span>
+          <span class="marquee__item">Tacos ✿ MIGO Daikanyama ✿ Music ✿</span>
         </div>
       </div>
     </div>
@@ -174,17 +151,15 @@
           <div class="pr-print pr-print--table" data-pr-drop="4"><img src="assets/promo/taco_pork.jpg" alt="ほぐしポークのタコス" loading="lazy"></div>
         </figure>
         <div class="pr-copy">
-          <p class="pr-label" data-fade>A LITTLE MEXICAN EVERYDAY</p>
           <h2 class="pr-big pr-big--intro pr-red"><span data-split style="display:block">Introduction</span><span data-split data-delay=".1" style="display:block">to MIGO</span></h2>
           <p class="pr-script pr-green" data-fade data-delay=".2">Buen provecho</p>
           <hr class="pr-rule" data-fade data-delay=".25">
-          <div class="pr-intro-text">
-            <p data-fade data-delay=".28"><span class="grow-word grow-word--ink" data-grow>代官山</span>のキャッスルストリートにある、10席だけのメキシカン「MIGO Daikanyama」。</p>
-            <p data-fade data-delay=".32">名物は、スープに浸して食べる<br class="sp-br"><span class="grow-word grow-word--ink" data-grow>BIRRIA（ビリア）</span>。<br><span style="white-space:nowrap">とろけるチーズ</span>と濃厚なスープがクセになる、当店イチオシの一品です。</p>
+          <div class="pr-intro-text pr-intro-text--plain">
+            <p>代官山のキャッスルストリートにある、10席だけのメキシカン「MIGO Daikanyama」。</p>
+            <p>名物は、スープに浸して食べる<br class="sp-br">BIRRIA（ビリア）。<br><span style="white-space:nowrap">とろけるチーズ</span>と濃厚なスープがクセになる、当店イチオシの一品です。</p>
           </div>
         </div>
       </div>
-      <p class="pr-foot">FOOD&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;MUSIC&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;GOOD COMPANY</p>
     </section>
 
     <!-- 02 THE DETAILS -->
@@ -204,13 +179,12 @@
           <div class="pr-print pr-print--detail" data-pr-drop="-2.5"><img src="assets/promo/jalapeno_poppers.jpg" alt="ライムを添えたハラペーニョポッパー" loading="lazy"></div>
         </figure>
         <div class="pr-copy">
-          <p class="pr-label" data-fade>A CLOSER LOOK</p>
           <h2 class="pr-big pr-big--sm pr-cream"><span data-split style="display:block">Your own space,</span><span data-split data-delay=".1" style="display:block">your own music</span></h2>
           <p class="pr-script pr-gold" data-fade data-delay=".2">the good stuff</p>
           <hr class="pr-rule" data-fade data-delay=".25">
-          <div class="pr-intro-text">
-            <p data-fade data-delay=".28">店内は<span class="grow-word grow-word--plain" data-grow>貸切</span>もOK。貸切なら好きな音楽を流して、誰にも邪魔されない自分たちだけの空間で、美味しいタコスとお酒を楽しめます。</p>
-            <p data-fade data-delay=".32">誕生日や打ち上げ、仲間内のパーティーにぜひ。</p>
+          <div class="pr-intro-text pr-intro-text--plain">
+            <p>店内は貸切もOK。貸切なら好きな音楽を流して、誰にも邪魔されない自分たちだけの空間で、美味しいタコスとお酒を楽しめます。</p>
+            <p>誕生日や打ち上げ、仲間内のパーティーにぜひ。</p>
           </div>
           <div class="btn-row">
             <a class="btn btn--rosa" href="tel:07091623535" data-fade data-delay=".36" data-magnetic>Call 070-9162-3535
@@ -220,7 +194,6 @@
           </div>
         </div>
       </div>
-      <p class="pr-foot">TACOS&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;QUESADILLA&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;SALSA</p>
     </section>
 
     <!-- MENU -->
@@ -230,26 +203,6 @@
         <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_1_tacos.jpg" alt="MENU — TACOS：Suadero（ビーフ）700円、Carnitas（ポーク）500円、Chicken（チキン）500円、Ajillo（アヒージョ）600円、Birria（ビリア・2pc）1,400円、Daily Special（日替わり）700円" loading="lazy" width="2480" height="1446"></figure>
         <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_2_others.jpg" alt="OTHERS：Burrito（ブリトー）1,100円、Quesadilla（ケサディーヤ）900円（チーズのみ900円／トッピング：ハラペーニョ+300円・メープルシロップ+200円）、Taco Rice（タコライス）1,200円、Birria Noodles（ビリアラーメン）800円、Dorilocos（ドリロコス）900円" loading="lazy" width="2480" height="947"></figure>
         <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_3_appetizers.jpg" alt="APPETIZERS：Jalapeno Poppers（1pc）600円、Chicken Wings（10pc）1,000円、Fried Potatoes 600円（BBQ Spices +100円）、Nachos 500円（Special Nachos +500円）、Caesar Salad 800円。トッピング：ハラペーニョ+300円、チーズ+200円、パクチー+200円" loading="lazy" width="2480" height="1115"></figure>
-      </div>
-    </section>
-
-    <!-- 03 EVERYDAY MOMENTS -->
-    <section class="pr pr-every" id="moments">
-      <header class="pr-head"><span>MIGO / FOOD &amp; MUSIC</span><span>03&nbsp;&nbsp;&nbsp;EVERYDAY MOMENTS</span></header>
-      <div class="pr-grid pr-grid--rev">
-        <div class="pr-copy">
-          <p class="pr-label" data-fade>A PLACE TO UNWIND</p>
-          <h2 class="pr-big pr-red"><span data-split style="display:block">GOOD</span><span data-split data-delay=".06" style="display:block">FOOD.</span><span data-split data-delay=".12" style="display:block">GOOD</span><span data-split data-delay=".18" style="display:block">MOOD.</span></h2>
-          <p class="pr-script pr-teal" data-fade data-delay=".2">take it easy</p>
-          <hr class="pr-rule" data-fade data-delay=".25">
-          <p class="pr-label pr-label--lg" data-fade data-delay=".3">TACOS, RECORDS AND<br>TIME TO STAY AWHILE.</p>
-          <p class="pr-label" data-fade data-delay=".35">MEXICAN&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;STREET&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;RELAXED</p>
-        </div>
-        <figure class="pr-photo">
-          <div class="pr-torn" data-torn="31"><img src="assets/promo/taco_mushroom.jpg" alt="きのこのタコス" loading="lazy" data-pr-zoom style="object-position:50% 45%"></div>
-          <span class="pr-tape" style="left:40%;top:-18px;transform:rotate(-2deg)"></span>
-          <div class="pr-print pr-print--every" data-pr-drop="-6"><img src="assets/promo/takeout.jpg" alt="テイクアウトのタコスとコロナ" loading="lazy"></div>
-        </figure>
       </div>
     </section>
 

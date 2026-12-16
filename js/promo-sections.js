@@ -2,8 +2,7 @@
    MIGO Daikanyama — PROMO STORY sections
    Scroll motion for the scenes rebuilt from the 30s promo
    (MIGO_promo/index.html). Built in page order so pins stack correctly:
-   blue oval → 01 table → 02 details → menu →
-   03 moments → access map
+   01 table → 02 details → menu → access map
    ========================================================= */
 (() => {
   if (!document.querySelector(".pr") || !window.gsap) return;
@@ -25,11 +24,6 @@
   $$("[data-torn]").forEach((el) => { const c = tornClip(+el.dataset.torn || 1, el.classList.contains("pr-note") ? 3 : 7); el.style.clipPath = c; el.style.webkitClipPath = c; });
 
   if (reduce) return;
-  const vw = (v) => (v * innerWidth) / 100, vh = (v) => (v * innerHeight) / 100;
-  const pinTL = (trigger, len) => gsap.timeline({ scrollTrigger: { trigger, start: "top top", end: () => "+=" + Math.round(innerHeight * len), pin: true, scrub: 0.8, anticipatePin: 1 } });
-  // centred elements: hand the centring to GSAP so x/y tweens don't fight the CSS translate(-50%,-50%)
-  const centre = (els, extra = {}) => gsap.set(els, { xPercent: -50, yPercent: -50, x: 0, y: 0, ...extra });
-
   /* ---------- shared: slow push-in on big torn photos, polaroids landing ---------- */
   $$("[data-pr-zoom]").forEach((img) => gsap.fromTo(img, { scale: 1.16 }, { scale: 1, ease: "none",
     scrollTrigger: { trigger: img.closest(".pr"), start: "top bottom", end: "bottom top", scrub: true } }));
@@ -39,23 +33,6 @@
       scrollTrigger: { trigger: el, start: "top 88%", once: true } });
   });
 
-  /* ---------- BLUE oval: opens, panels slide in, letters drop, strips close in ---------- */
-  const blue = $(".pr-blue");
-  if (blue) {
-    pinTL(blue, 1.6)
-      .from(".pr-blue__line", { autoAlpha: 0, duration: 0.15 }, 0.05)
-      .from(".pr-blue__oval", { scaleX: 0.04, scaleY: 0.04, ease: "power3.inOut", duration: 0.35 }, 0)
-      .from(".pr-blue__panel--a", { xPercent: -120, ease: "power3.out", duration: 0.3 }, 0.18)
-      .from(".pr-blue__panel--b", { yPercent: -120, ease: "power3.out", duration: 0.3 }, 0.24)
-      .from(".pr-blue__panel--c", { xPercent: 120, ease: "power3.out", duration: 0.3 }, 0.3)
-      .from(".pr-blue__word span", { yPercent: -170, autoAlpha: 0, ease: "back.out(1.6)", stagger: 0.07, duration: 0.3 }, 0.32)
-      .from(".pr-blue__script", { autoAlpha: 0, y: 30, duration: 0.2 }, 0.55)
-      .to(".pr-blue__line", { autoAlpha: 0, duration: 0.1 }, 0.6)
-      .from(".pr-blue__strip--top", { y: () => -vh(40), ease: "power3.out", duration: 0.25 }, 0.75)
-      .from(".pr-blue__strip--bot", { y: () => vh(40), ease: "power3.out", duration: 0.25 }, 0.75)
-      .to({}, { duration: 0.37 });
-  }
-
   /* ---------- END card: script "Migo / TACOS" overlay dissolves in ---------- */
   const end = $(".pr-end");
   if (end) {
@@ -64,6 +41,6 @@
       .to(".pr-end__ghost", { autoAlpha: 0, ease: "none", duration: 0.5 });
   }
 
-  ScrollTrigger.sort(); // the blue pin now sits above triggers created earlier — order by position
+  ScrollTrigger.sort(); // order triggers by their position on the page
   ScrollTrigger.refresh();
 })();
