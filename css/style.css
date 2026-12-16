@@ -506,19 +506,20 @@ main, .footer { position: relative; z-index: 1; }
   --noche: #1d1030; --noche-2: #2a1745; --morado: #5c2d91;
   --rosa-mx: #e4007c; --cempa: #ff8c00; --vela: #ffc93c; --turquesa: #14b1a4; --hueso: #f5ead6;
   --cream: var(--hueso); --paper: var(--hueso);
-  --crema: #f3ead6; /* hero / header / page ground */
+  --crema: #f3ead6; /* card + photo-frame cream */
+  --hero-main: #ffc93c; /* marigold: hero / header / page ground (sub colour still to be decided) */
   --chili: var(--rosa-mx); --marigold: var(--cempa); --rosa: var(--rosa-mx);
   --bg: #fff;
   --line: color-mix(in srgb, var(--fg) 22%, transparent);
 }
 body.page-tacos[data-theme="noche"] { --bg: var(--noche); --fg: var(--hueso); }
 body.page-tacos[data-theme="cempa"] { --bg: var(--cempa); --fg: var(--ink); }
-body.page-tacos[data-theme="crema"] { --bg: var(--crema); --fg: var(--noche); }
+body.page-tacos[data-theme="crema"] { --bg: var(--hero-main); --fg: var(--noche); }
 body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .page-tacos ::selection { background: var(--rosa-mx); color: var(--hueso); }
 
 /* hero: candle-lit night, marigold sun */
-.page-tacos .t-hero__bg { background: var(--crema); }
+.page-tacos .t-hero__bg { background: var(--hero-main); }
 .page-tacos .t-hero__rays { background: repeating-conic-gradient(from 0deg, var(--noche) 0deg 7deg, var(--noche-2) 7deg 14deg); }
 .page-tacos .t-hero__sun {
   background:
@@ -642,7 +643,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 /* Daikanyama: longer header logo text */
 .page-tacos .header__logo { white-space: nowrap; }
 /* Daikanyama: header is a solid top bar that always stays visible (no hide-on-scroll, no colour changes per section) */
-.page-tacos .header { background-color: var(--crema); color: var(--noche); box-shadow: none; }
+.page-tacos .header { background-color: var(--hero-main); color: var(--noche); box-shadow: none; }
 .page-tacos .header.is-hidden { transform: none; }
 .page-tacos .header__menu { border-color: rgba(29, 16, 48, .35); }
 /* phones: no header logo (the door-sticker logo in the hero links home) and no menu button —
