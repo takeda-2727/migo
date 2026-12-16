@@ -312,6 +312,27 @@
 })();
 
 
+/* ---------- HERO (phones): photos slide in one at a time ---------- */
+(() => {
+  const slides = [...document.querySelectorAll(".t-hero__slide")];
+  if (slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const cur = slides[i];
+    i = (i + 1) % slides.length;
+    const next = slides[i];
+    // park the incoming photo on the right without animating it there
+    next.style.transition = "none";
+    next.classList.remove("is-out");
+    void next.offsetWidth;
+    next.style.transition = "";
+    cur.classList.replace("is-on", "is-out");
+    next.classList.add("is-on");
+  }, 3000);
+})();
+
+
 /* ---------- CONCEPT: key words grow with scroll ---------- */
 (() => {
   const words = document.querySelectorAll("[data-grow]");

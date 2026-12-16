@@ -128,13 +128,20 @@ html.is-visited .loader, html.pt-enter .loader { display: none; }
 /* ---------- page transition curtain ---------- */
 .pt { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; }
 .pt.is-active, html.pt-enter .pt { visibility: visible; pointer-events: auto; }
-.pt__layer { position: absolute; inset: 0; background: currentColor; will-change: transform; contain: layout style; }
-.pt__edge { position: absolute; left: 0; width: 100%; height: 12vh; display: block; fill: currentColor; }
-.pt__edge--top { bottom: calc(100% - 1px); }
-.pt__edge--bot { top: calc(100% - 1px); }
+/* skull iris: a square field (the destination's dark colour) with a skull-shaped hole of width --sk in its middle.
+   Only its transform is animated (compositor): scale(1) = hole the size of the sugar skull, which then sits on it;
+   scaled up (see js/common.js) the hole outgrows the screen. The field is big enough to cover the screen at scale(1). */
+.pt { --sk: min(44vw, 30vh); --cy: 44%; }
+.pt__iris {
+  position: absolute; left: 50%; top: var(--cy); width: max(calc(var(--sk) * 10), 170vmax); aspect-ratio: 1;
+  translate: -50% -50%; background: currentColor; will-change: transform;
+  -webkit-mask: var(--pt-skull) center / var(--sk) auto no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: var(--pt-skull) center / var(--sk) auto no-repeat exclude, linear-gradient(#000 0 0);
+}
+.pt__skull { position: absolute; left: 50%; top: var(--cy); width: var(--sk); height: auto; translate: -50% -50%; will-change: transform, opacity; }
 .pt__label {
-  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
-  text-align: center; padding: 0 var(--gutter);
+  position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--sk) * .69 + 3vh);
+  display: grid; justify-items: center; gap: 10px; text-align: center; padding: 0 var(--gutter);
 }
 html.pt-fonts .pt__label { opacity: 0; }
 /* arriving page: label lifts out on the compositor (see js/pt-head.js) */
@@ -158,9 +165,9 @@ html.pt-leaving body::after { transition: opacity .3s ease; }
 .pt__kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: .3em; }
 .pt__title {
   font-family: var(--f-display); text-transform: uppercase; line-height: .9;
-  font-size: clamp(64px, 15vw, 240px); letter-spacing: .01em;
+  font-size: clamp(44px, 11vw, 96px); letter-spacing: .01em;
 }
-.pt__title.is-script { font-family: var(--f-script); text-transform: none; font-size: clamp(90px, 20vw, 320px); line-height: 1; }
+.pt__title.is-script { font-family: var(--f-script); text-transform: none; font-size: clamp(52px, 13vw, 110px); line-height: 1; }
 .pt__title .word { display: inline-block; white-space: nowrap; }
 .pt__title .char { display: inline-block; vertical-align: top; clip-path: inset(-4% -.4em -8% -.4em); }
 .pt__title .char-inner { display: inline-block; will-change: transform; padding: 0 .15em; margin: 0 -.15em; }
@@ -499,17 +506,19 @@ main, .footer { position: relative; z-index: 1; }
   --noche: #1d1030; --noche-2: #2a1745; --morado: #5c2d91;
   --rosa-mx: #e4007c; --cempa: #ff8c00; --vela: #ffc93c; --turquesa: #14b1a4; --hueso: #f5ead6;
   --cream: var(--hueso); --paper: var(--hueso);
+  --crema: #f3ead6; /* hero / header / page ground */
   --chili: var(--rosa-mx); --marigold: var(--cempa); --rosa: var(--rosa-mx);
   --bg: #fff;
   --line: color-mix(in srgb, var(--fg) 22%, transparent);
 }
 body.page-tacos[data-theme="noche"] { --bg: var(--noche); --fg: var(--hueso); }
 body.page-tacos[data-theme="cempa"] { --bg: var(--cempa); --fg: var(--ink); }
+body.page-tacos[data-theme="crema"] { --bg: var(--crema); --fg: var(--noche); }
 body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .page-tacos ::selection { background: var(--rosa-mx); color: var(--hueso); }
 
 /* hero: candle-lit night, marigold sun */
-.page-tacos .t-hero__bg { background: var(--noche); }
+.page-tacos .t-hero__bg { background: var(--crema); }
 .page-tacos .t-hero__rays { background: repeating-conic-gradient(from 0deg, var(--noche) 0deg 7deg, var(--noche-2) 7deg 14deg); }
 .page-tacos .t-hero__sun {
   background:
@@ -567,13 +576,30 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   .page-tacos .t-hero__sun { width: 92vw; }
   .page-tacos .t-hero__drag { top: 36%; }
   .page-tacos .t-hero__inner { padding-bottom: 24px; }
-  /* phones: one photo strip filling the whole hero, sliding right to left */
-  .page-tacos .t-hero__bg { background: #1d1030; }
+  /* phones: one photo at a time across the middle of the hero */
   .page-tacos .t-hero__glow { display: none; }
-  .page-tacos .t-hero__shade { z-index: 2; }
-  .page-tacos .t-hero__slides { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-  .t-hero__slides-track { display: flex; gap: 6px; height: 100%; width: max-content; animation: heroSlide 80s linear infinite; }
-  .t-hero__slides img { display: block; height: 100%; width: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  /* slideshow top: low enough that the whole skeleton (hat included) fits under the header —
+     skeleton above the edge = 46vw wide × 724/800 tall × 89% ≈ 37.1vw */
+  .page-tacos .t-hero { --slides-top: max(32%, calc(var(--header-h) + 37.1vw + 24px)); }
+  /* faint diagonal hatching behind the framed slideshow, carried up through the header (both start at y = 0, so the lines meet) */
+  .page-tacos .t-hero__bg, .page-tacos .header { background-image: repeating-linear-gradient(-45deg, rgba(29, 16, 48, .07) 0 1px, transparent 1px 9px); }
+  /* framed slideshow: thin line, cream gap, thin line */
+  .page-tacos .t-hero__slides { display: block; position: absolute; left: 16px; right: 16px; top: var(--slides-top); height: 44%; z-index: 0; overflow: hidden;
+    border: 1.5px solid var(--noche); box-shadow: 0 0 0 5px var(--crema), 0 0 0 6.5px var(--noche); }
+  /* papel picado hangs just below the framed slideshow instead of under the header */
+  .page-tacos .t-hero .papel { top: calc(var(--slides-top) + 44% + 20px); }
+  /* door-sticker logo: from the top of the screen down to just above the card, left side (the skeleton has the right).
+     Sits above the fixed header (z 120): on phones the header only has the two page links, on the right. */
+  .page-tacos .t-hero__logo { display: block; position: absolute; z-index: 121; left: 18px; top: 8px;
+    height: calc(var(--slides-top) - 32px - 22px); width: auto; }
+  /* card from the left edge, straddling the frame's top: thin line, cream gap, thin line (like the frame) */
+  .page-tacos .t-hero__card { display: flex; flex-direction: column; justify-content: center; position: absolute; z-index: 4; left: 0;
+    top: calc(var(--slides-top) - 32px); height: 62px; padding: 0 30px 0 18px; background: var(--crema); color: var(--noche); pointer-events: none;
+    border: 1.5px solid var(--noche); border-left: 0; border-radius: 0 32px 32px 0; box-shadow: 0 0 0 4px var(--crema), 0 0 0 5.5px var(--noche); }
+  /* the header logo, set in the card (same Shrikhand face) on two lines so the card stays clear of the skeleton */
+  .page-tacos .t-hero__card b { font: 400 20px/1.05 var(--f-script); white-space: nowrap; }
+  /* skeleton peeking over the slideshow: the poncho hem (89% down the image) sits on the slideshow top, the hands hang over it */
+  .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 5; right: 2%; top: var(--slides-top); transform: translateY(-89%); width: 46%; height: auto; pointer-events: none; }
   .page-tacos .t-hero__title { align-self: end; margin: 0 0 18px; font-size: clamp(88px, 27vw, 150px); }
   .page-tacos .t-hero__title small { font-size: .24em; margin-top: .3em; }
 
@@ -594,19 +620,15 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 
 /* ---------- Daikanyama — hero photo strips (phones only, see the 768px block) ---------- */
-.t-hero__slides { display: none; }
-/* each track holds the photo set twice, so sliding by half loops seamlessly */
-@keyframes heroSlide { to { transform: translateX(calc(-50% - 3px)); } }
-@media (prefers-reduced-motion: reduce) { .t-hero__slides-track { animation: none; } }
+.t-hero__slides, .t-hero__peek, .t-hero__card, .t-hero__logo { display: none; }
+/* stacked photos: the current one sits in place, the next waits on the right, the old one leaves to the left */
+.t-hero__slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
+.t-hero__slide.is-on { transform: none; }
+.t-hero__slide.is-out { transform: translateX(-100%); }
 
 /* ---------- Daikanyama — hero background ---------- */
-/* night tint so the title / record / flags stay readable */
-.t-hero__shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(29, 16, 48, .3) 0%, rgba(29, 16, 48, 0) 30%, rgba(29, 16, 48, .05) 60%, rgba(29, 16, 48, .6) 100%),
-    transparent;
-}
+/* cream ground: no night tint over the hero */
+.t-hero__shade { display: none; }
 /* papel picado over the brighter footage: tone the flags down a touch and give them a real shadow so they sit in the scene */
 .page-tacos .t-hero .papel__flag svg { filter: saturate(.9) brightness(1.06) drop-shadow(0 10px 12px rgba(29, 16, 48, .28)); }
 .page-tacos .t-hero .papel__string { opacity: .85; }
@@ -620,10 +642,16 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 /* Daikanyama: longer header logo text */
 .page-tacos .header__logo { white-space: nowrap; }
 /* Daikanyama: header is a solid top bar that always stays visible (no hide-on-scroll, no colour changes per section) */
-.page-tacos .header { background: var(--noche); color: var(--hueso); box-shadow: 0 1px 0 rgba(245, 234, 214, .12); }
+.page-tacos .header { background-color: var(--crema); color: var(--noche); box-shadow: none; }
 .page-tacos .header.is-hidden { transform: none; }
-.page-tacos .header__menu { border-color: rgba(245, 234, 214, .35); }
-@media (max-width: 768px) { .page-tacos .header__logo { font-size: 22px; } }
+.page-tacos .header__menu { border-color: rgba(29, 16, 48, .35); }
+/* phones: no header logo (the door-sticker logo in the hero links home) and no menu button —
+   the two page links sit on the right of the header from the start */
+@media (max-width: 768px) {
+  .page-tacos .header__logo, .page-tacos .header__menu { display: none; }
+  .page-tacos .header__nav { display: flex; margin-left: auto; gap: 16px; }
+  .page-tacos .header__nav a { font-size: 11px; }
+}
 
 /* =========================================================
    Daikanyama — PROMO STORY sections

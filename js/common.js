@@ -256,28 +256,33 @@
   }
 
   /* =========================================================
-     page transitions — themed curtain per destination
-     leave : 3 layers wash in (edge = zigzag / wave / bulge),
-             destination name rises, page sinks away
-     enter : next document paints the same closed curtain
-             (js/pt-head.js), name lifts out, layers pull up
-     The layers are plain composited <div>s moved only with
-     transform via the Web Animations API, so the compositor
-     runs them at full frame rate even while the page's
-     WebGL / scripts keep the main thread or GPU busy.
+     page transitions — skull iris
+     leave : a skull-shaped window closes on the page, down to the
+             size of a sugar skull, which pops in over it; the
+             destination name rises under it
+     enter : next document paints the same closed state
+             (js/pt-head.js); the skull lets go and the window
+             opens up through the screen
+     The iris is one composited element moved only with transform
+     via the Web Animations API, so the compositor runs it at full
+     frame rate even while the page's WebGL / scripts are busy.
      ========================================================= */
   const pt = document.querySelector(".pt");
-  const ptLayers = pt ? [...pt.querySelectorAll(".pt__layer")] : [];
+  const ptIris = pt && pt.querySelector(".pt__iris");
+  const ptSkull = pt && pt.querySelector(".pt__skull");
   const ptTitle = pt && pt.querySelector(".pt__title");
   const ptKicker = pt && pt.querySelector(".pt__kicker");
-  const EDGE = "12vh"; // matches .pt__edge height
-  const OFF_BELOW = `translate3d(0, calc(100% + ${EDGE}), 0)`;
-  const OFF_ABOVE = `translate3d(0, calc(-100% - ${EDGE}), 0)`;
-  const COVER = "translate3d(0, 0, 0)";
-  const CURTAIN_EASE = "cubic-bezier(.65, 0, .35, 1)"; // ≈ power3.inOut
+  const IRIS_EASE = "cubic-bezier(.45, 0, .55, 1)";   // ≈ power2.inOut
+  const OPEN_EASE = "cubic-bezier(.55, .085, .68, .53)"; // ≈ quad.in
   let ptBusy = false;
-  const easeCurtain = "power3.inOut";
-  const clearLayers = () => ptLayers.forEach((l) => l.getAnimations().forEach((a) => a.cancel()));
+  // scale at which the skull-shaped hole clears every corner of the screen
+  const openScale = () => {
+    const sk = ptSkull ? ptSkull.getBoundingClientRect().width || Math.min(innerWidth * .44, innerHeight * .3) : 200;
+    return Math.max(innerWidth * 2.6, innerHeight * 2.4) / sk;
+  };
+  const clearIris = () => [ptIris, ptSkull].forEach((e) => e && e.getAnimations().forEach((x) => x.cancel()));
+  // warm the skull images so they are decoded before a transition needs them
+  const warmSkulls = () => ["daikanyama", "enoshima"].forEach((k) => { const i = new Image(); i.src = `assets/img/pt-skull-${k}.webp`; });
 
   function ptLeave(href, key) {
     if (ptBusy) return;
@@ -287,7 +292,7 @@
     root.classList.add("pt-leaving");
     lenis && lenis.stop();
     window.ptPaint(key);
-    clearLayers();
+    clearIris();
     const go = () => location.assign(href);
 
     if (reduce) {
@@ -298,40 +303,43 @@
     const chars = splitChars(ptTitle);
     gsap.set(chars, { yPercent: 140 });
     gsap.set(ptKicker, { autoAlpha: 0, y: 14 });
-    // park the layers below the screen before the curtain becomes visible
-    ptLayers.forEach((l, i) =>
-      l.animate([{ transform: OFF_BELOW }, { transform: COVER }],
-        { duration: 950, delay: i * 110, easing: CURTAIN_EASE, fill: "both" }));
+    const CLOSE = 950;
+    // the window closes on the page …
+    ptIris.animate([{ transform: `scale(${openScale()})` }, { transform: "scale(1)" }],
+      { duration: CLOSE, easing: IRIS_EASE, fill: "both" });
+    // … and the sugar skull pops in over the hole the moment it is skull-sized
+    ptSkull.animate([{ opacity: 0, transform: "scale(1)" }, { opacity: 1, transform: "scale(1)", offset: .01 },
+      { transform: "scale(1.14)", offset: .45 }, { opacity: 1, transform: "scale(1)" }],
+      { duration: 420, delay: CLOSE - 20, easing: "ease-out", fill: "both" });
     pt.classList.add("is-active");
 
     const tl = gsap.timeline({ onComplete: go });
-    // the page sinks while the curtain washes over it
-    tl.to("main, .footer", { y: -innerHeight * 0.12, duration: 1.05, ease: easeCurtain }, 0);
     tl.to(".header", { yPercent: -100, duration: 0.6, ease: "power3.in" }, 0);
-    tl.to(ptKicker, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.62);
-    tl.to(chars, { yPercent: 0, duration: 0.85, ease: "expo.out", stagger: 0.035 }, 0.58);
-    tl.to({}, { duration: 0.12 }); // a beat on the name before leaving
+    tl.to(ptKicker, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out" }, CLOSE / 1000 + 0.05);
+    tl.to(chars, { yPercent: 0, duration: 0.6, ease: "expo.out", stagger: 0.03 }, CLOSE / 1000);
+    tl.to({}, { duration: 0.15 }); // a beat on the name before leaving
   }
 
   function ptEnter(onReveal) {
-    const finish = () => { pt.classList.remove("is-active"); root.classList.remove("pt-enter", "pt-out"); clearLayers(); ptBusy = false; };
+    const finish = () => { pt.classList.remove("is-active"); root.classList.remove("pt-enter", "pt-out"); clearIris(); ptBusy = false; };
     pt.classList.add("is-active");
     if (reduce) {
       onReveal();
       gsap.to(pt, { opacity: 0, duration: 0.3, onComplete: () => { finish(); gsap.set(pt, { clearProps: "opacity" }); } });
       return;
     }
-    // the label lifts out with a CSS animation; the curtain follows .46s behind
+    // the label lifts out (CSS, see .pt-out); then the skull lets go and the window opens through the screen
     root.classList.add("pt-out");
-    const lead = 460, n = ptLayers.length;
-    const anims = ptLayers.map((l, i) =>
-      l.animate([{ transform: COVER }, { transform: OFF_ABOVE }],
-        { duration: 1000, delay: lead + (n - 1 - i) * 100, easing: CURTAIN_EASE, fill: "both" })); // front layer leaves first
-    setTimeout(onReveal, lead + 470);
-    Promise.all(anims.map((a) => a.finished)).then(finish, finish);
+    const lead = 380;
+    ptSkull.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: lead, fill: "both" });
+    const open = ptIris.animate([{ transform: "scale(1)" }, { transform: `scale(${openScale()})` }],
+      { duration: 800, delay: lead, easing: OPEN_EASE, fill: "both" });
+    setTimeout(onReveal, lead + 120);
+    open.finished.then(finish, finish);
   }
 
   function initLinks() {
+    if (pt) (window.requestIdleCallback || setTimeout)(warmSkulls);
     const isPage = (url) => /\.html$|\/$/.test(url.pathname);
     const prefetched = new Set();
     const prefetch = (a) => {
@@ -377,7 +385,7 @@
       ptBusy = false;
       root.classList.remove("pt-leaving");
       if (pt) pt.classList.remove("is-active");
-      clearLayers();
+      clearIris();
       gsap.set("main, .footer, .header", { clearProps: "transform" });
       lenis && lenis.start();
     });
