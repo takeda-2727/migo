@@ -55,6 +55,41 @@
       `<svg viewBox="0 0 100 10" preserveAspectRatio="none" width="100%" height="40"><path d="M0 1 Q50 ${isMobile() ? 6 : 9} 100 1" fill="none" stroke="currentColor" stroke-width=".25" vector-effect="non-scaling-stroke"/></svg>`;
   });
 
+  /* ---------- skeleton puppets hanging from the papel string (bone, rosa, marigold) ---------- */
+  const skeleton = (c) => `<svg viewBox="0 0 50 104" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M25 26v34M17 60h16"/><path d="M16 32h18M15 37h20M16 42h18M18 47h14" stroke-width="2.2"/>
+    <g class="skp-al"><path d="M17 31l-8 14l-2 14"/></g><g class="skp-ar"><path d="M33 31l8 14l2 14"/></g>
+    <g class="skp-ll"><path d="M20 60l-3 20l1 20M18 100h-5"/></g><g class="skp-lr"><path d="M30 60l3 20l-1 20M32 100h5"/></g>
+    <svg x="11" y="0" width="28" height="32" viewBox="0 0 40 46" stroke="none"><path fill="${c}" fill-rule="evenodd" d="M20 2C9 2 3 9.5 3 18c0 5.5 2.6 9.6 6 12v6c0 2 1.5 3.5 3.5 3.5h15c2 0 3.5-1.5 3.5-3.5v-6c3.4-2.4 6-6.5 6-12C37 9.5 31 2 20 2ZM8.5 19a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM21.5 19a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM20 25.5l-2.6 4.3h5.2Z"/><path d="M15 33.5v6M20 33.5v6M25 33.5v6M11.5 33.5h17" stroke="#1d1030" stroke-width="1.4" stroke-linecap="round"/><circle cx="13.5" cy="19" r="1.6" fill="${c}"/><circle cx="26.5" cy="19" r="1.6" fill="${c}"/></svg></svg>`;
+  document.querySelectorAll(".t-hero .papel").forEach((p) => {
+    // colour, extra thread beyond the flag height (px); the third is marigold on the turquoise phone ground, turquoise on the marigold PC one
+    const PUPS = [["#f5ead6", -14], ["#e4007c", 12], [isMobile() ? "#ffc93c" : "#14b1a4", 0]];
+    const els = PUPS.map(([c], i) => {
+      const e = document.createElement("div");
+      e.className = "papel__pup";
+      e.style.cssText = `--d:${(2.9 + i * 0.45).toFixed(2)}s;--delay:${(-i * 0.9).toFixed(2)}s`;
+      e.innerHTML = `<i></i>${skeleton(c)}`;
+      p.append(e);
+      return e;
+    });
+    const place = () => {
+      const flags = [...p.querySelectorAll(".papel__flag")], W = p.clientWidth, peak = isMobile() ? 6 : 9;
+      if (flags.length < 2) return;
+      const cx = (f) => f.parentNode.offsetLeft + f.offsetLeft + f.offsetWidth / 2;
+      const gaps = flags.slice(1).map((f, i) => (cx(flags[i]) + cx(f)) / 2);
+      const pick = [0, Math.floor((gaps.length - 1) / 2), gaps.length - 1].map((g) => gaps[g]);
+      els.forEach((e, i) => {
+        const x = pick[i], t = (x + 0.02 * W) / (1.04 * W);
+        const y = (40 / 10) * (1 + 2 * (peak - 1) * t * (1 - t)); // on the string curve (svg 0..10 drawn 40px tall)
+        e.style.setProperty("--x", (x - e.offsetWidth / 2).toFixed(1) + "px");
+        e.style.setProperty("--y", (y - 1).toFixed(1) + "px");
+        e.firstChild.style.height = Math.max(24, flags[0].offsetHeight + PUPS[i][1]) + "px"; // hang clear of the flags
+      });
+    };
+    place();
+    addEventListener("resize", place);
+  });
+
   /* ---------- hero intro: flags drop in (no scroll effect on the hero) ---------- */
   window.MIGO.onReady(() => {
     if (reduce) return;
