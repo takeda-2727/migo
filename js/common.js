@@ -282,14 +282,18 @@
   };
   const clearIris = () => [ptIris, ptSkull].forEach((e) => e && e.getAnimations().forEach((x) => x.cancel()));
   // warm the skull images so they are decoded before a transition needs them
-  const warmSkulls = () => ["daikanyama", "enoshima"].forEach((k) => { const i = new Image(); i.src = `assets/img/pt-skull-${k}.webp`; });
+  const warmSkulls = () => {
+    ["daikanyama", "enoshima"].forEach((k) => { const i = new Image(); i.src = `assets/img/pt-skull-${k}.webp`; });
+    ["index", "daikanyama", "enoshima"].forEach((k) => { const i = new Image(); i.src = `assets/img/pt-hole-${k}.webp`; i.decode && i.decode().catch(() => {}); });
+  };
 
   function ptLeave(href, key) {
     if (ptBusy) return;
     ptBusy = true;
     try { sessionStorage.setItem("migo-pt", JSON.stringify({ to: key, t: Date.now() })); } catch (e) {}
     root.classList.remove("menu-open");
-    root.classList.add("pt-leaving");
+    // freezing the page's loops restyles every element: do it two frames in, once the iris is already running on the compositor
+    requestAnimationFrame(() => requestAnimationFrame(() => ptBusy && root.classList.add("pt-leaving")));
     lenis && lenis.stop();
     window.ptPaint(key);
     clearIris();

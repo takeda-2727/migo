@@ -143,12 +143,18 @@ html.is-visited .loader, html.pt-enter .loader { display: none; }
    Only its transform is animated (compositor): scale(1) = hole the size of the sugar skull, which then sits on it;
    scaled up (see js/common.js) the hole outgrows the screen. The field is big enough to cover the screen at scale(1). */
 .pt { --sk: min(44vw, 30vh); --cy: 44%; }
-.pt__iris {
-  position: absolute; left: 50%; top: var(--cy); width: max(calc(var(--sk) * 10), 170vmax); aspect-ratio: 1;
-  translate: -50% -50%; background: currentColor; will-change: transform;
-  -webkit-mask: var(--pt-skull) center / var(--sk) auto no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: var(--pt-skull) center / var(--sk) auto no-repeat exclude, linear-gradient(#000 0 0);
-}
+.pt__iris { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; will-change: transform; }
+/* built from cheap pieces instead of one huge masked layer (that one had to be redrawn at up to ~12x on phones):
+   a picture of the field with the skull-shaped hole (3x the skull, own layer: the GPU just scales the texture)
+   and four plain colour slabs around it (solid layers need no drawing). The slabs tuck 6px under the picture. */
+.pt__hole { position: absolute; width: calc(var(--sk) * 3); height: calc(var(--sk) * 3 * 580 / 420); max-width: none;
+  left: calc(var(--sk) * -1.5); top: calc(var(--sk) * -1.5 * 580 / 420); will-change: transform; }
+.pt__fill { --F: max(calc(var(--sk) * 5), 85vmax); --hw: calc(var(--sk) * 1.5); --hh: calc(var(--sk) * 1.5 * 580 / 420);
+  position: absolute; background: currentColor; will-change: transform; }
+.pt__fill--t { left: calc(var(--F) * -1); width: calc(var(--F) * 2); top: calc(var(--F) * -1); height: calc(var(--F) - var(--hh) + 6px); }
+.pt__fill--b { left: calc(var(--F) * -1); width: calc(var(--F) * 2); top: calc(var(--hh) - 6px); height: calc(var(--F) - var(--hh) + 6px); }
+.pt__fill--l { left: calc(var(--F) * -1); width: calc(var(--F) - var(--hw) + 6px); top: calc(var(--hh) * -1); height: calc(var(--hh) * 2); }
+.pt__fill--r { left: calc(var(--hw) - 6px); width: calc(var(--F) - var(--hw) + 6px); top: calc(var(--hh) * -1); height: calc(var(--hh) * 2); }
 .pt__skull { position: absolute; left: 50%; top: var(--cy); width: var(--sk); height: auto; translate: -50% -50%; will-change: transform, opacity; }
 .pt__label {
   position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--sk) * .69 + 3vh);
@@ -782,7 +788,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .pr-seam__skull svg * { vector-effect: non-scaling-stroke; }
 .pr-seam__skull--a { left: 4%; top: 16px; }
 .pr-seam__skull--b { right: 4%; top: calc(252px - var(--w) * 1.15); animation-delay: -3.5s; }
-@media (min-width: 769px) { .pr-seam__skull { --w: clamp(130px, 10vw, 170px); } .pr-seam__skull--a { top: -40px; } .pr-seam__skull--b { top: 150px; } }
+@media (min-width: 769px) { .pr-seam__skull { --w: clamp(130px, 10vw, 170px); } .pr-seam__skull--a { top: 12px; } .page-eno .pr-seam__skull--a { top: 56px; } .pr-seam__skull--b { top: 150px; } } /* the top skull stays inside the band (it was cut off at the top; on Enoshima the snorkel needs more room) */
 @keyframes pr-seam-bob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
 @keyframes pr-seam-flow { to { transform: translateX(-50%); } }
 @keyframes pr-seam-back { from { transform: translateX(-50%); } to { transform: none; } }
@@ -987,3 +993,7 @@ html.film-open, html.film-open body { overflow: hidden; overscroll-behavior: non
 @keyframes pr-gulls { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(14px, -8px); } }
 @media (min-width: 769px) { .pr-star { width: 70px; left: -24px; top: -28px; } .pr-gulls { top: -90px; width: 46%; } }
 @media (prefers-reduced-motion: reduce) { .stamp--ring .stamp__spin, .pr-gulls { animation: none; } }
+
+/* shop pages: switch the body theme instantly. Every section paints its own ground here, so the fade was not visible,
+   but transitioning body color/background repainted the whole page for ~1s each time a section boundary was crossed (the PC scroll stutter) */
+body.page-tacos { transition: none; }

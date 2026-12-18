@@ -41,6 +41,8 @@
     el.style.color = th.colors[2];
     // absolute URL: a relative one inside a custom property would resolve against css/style.css
     el.style.setProperty("--pt-skull", 'url("' + new URL(src, document.baseURI).href + '")');
+    var hole = el.querySelector(".pt__hole"), holeSrc = "assets/img/pt-hole-" + key + ".webp";
+    if (hole && hole.getAttribute("src") !== holeSrc) hole.setAttribute("src", holeSrc); // the field + hole, in this destination's colour
     var sk = el.querySelector(".pt__skull");
     if (sk && sk.getAttribute("src") !== src) sk.setAttribute("src", src);
     el.querySelector(".pt__label").style.color = th.ink;
