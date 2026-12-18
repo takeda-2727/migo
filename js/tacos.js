@@ -255,8 +255,9 @@
   const canvas = document.getElementById("gl-record");
   if (!canvas || !window.THREE) return;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // full-screen MSAA canvas: cap fill cost
+  // full-screen canvas for a little confetti: no MSAA and 1x pixels (it was the main GPU cost on PC)
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(1);
   renderer.outputEncoding = THREE.sRGBEncoding;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
@@ -427,6 +428,7 @@
     s = mix(s, keyC(), ease(S.p2));
     s = mix(s, keyD(), ease(S.p3));
     canvas.style.opacity = s.op.toFixed(3);
+    canvas.style.visibility = s.op < 0.01 ? "hidden" : ""; // a hidden full-screen layer costs nothing to composite
     if (s.op < 0.01) return; // skip rendering when invisible
 
     // spin: base 33⅓ feel + scroll velocity + drag inertia

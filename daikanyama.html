@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Zen+Antique&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612182350">
+  <link rel="stylesheet" href="css/style.css?v=202612190300">
 </head>
 <body class="page-tacos" data-theme="crema">
 
@@ -90,13 +90,7 @@
       <a href="enoshima.html">Enoshima</a>
       <a class="header__ig" href="https://www.instagram.com/migo_daikanyama/" target="_blank" rel="noopener" aria-label="Instagram（@migo_daikanyama）"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg></a>
     </nav>
-    <button class="header__menu" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
   </header>
-  <nav class="gnav" aria-label="グローバル">
-    <a href="index.html"><span>Home</span><small>00</small></a>
-    <a href="daikanyama.html"><span>Daikanyama</span><small>01 / TACOS</small></a>
-    <a href="enoshima.html"><span>Enoshima</span><small>02 / BEACH</small></a>
-  </nav>
 
   <canvas id="gl-record" class="gl-bg" aria-hidden="true"></canvas>
 
@@ -104,16 +98,22 @@
     <!-- HERO -->
     <section class="t-hero" data-theme="crema" aria-label="MIGO Daikanyama">
       <div class="t-hero__bg" aria-hidden="true">
+        <!-- PC only: sun rays behind the logo, a huge outlined word behind the frame, a vertical line in the right margin -->
+        <div class="t-hero__deco">
+          <i class="t-hero__sun"></i>
+          <b class="t-hero__word">TACOS</b>
+          <p class="t-hero__tate">代官山で、タコスを。</p>
+        </div>
         <!-- phones only: photos across the middle, one at a time (js/tacos.js slides the next one in) -->
         <div class="t-hero__slides">
-          <img class="t-hero__slide is-on" src="assets/promo/table.jpg" alt="">
-          <img class="t-hero__slide" src="assets/promo/taco_pork.jpg" alt="" loading="lazy">
-          <img class="t-hero__slide" src="assets/promo/quesadilla.jpg" alt="" loading="lazy">
-          <img class="t-hero__slide" src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy">
-          <img class="t-hero__slide" src="assets/promo/jalapeno_poppers.jpg" alt="" loading="lazy">
-          <img class="t-hero__slide" src="assets/promo/takeout.jpg" alt="" loading="lazy">
-          <img class="t-hero__slide" src="assets/promo/table_top.jpg" alt="" loading="lazy">
-          <img class="t-hero__slide" src="assets/img/daikanyama-taco.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide is-on" src="assets/promo/table.jpg" alt="">
+          <img decoding="async" class="t-hero__slide" src="assets/promo/taco_pork.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide" src="assets/promo/quesadilla.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide" src="assets/promo/taco_mushroom.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide" src="assets/promo/jalapeno_poppers.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide" src="assets/promo/takeout.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide" src="assets/promo/table_top.jpg" alt="" loading="lazy">
+          <img decoding="async" class="t-hero__slide" src="assets/img/daikanyama-taco.jpg" alt="" loading="lazy">
         </div>
         <div class="t-hero__shade"></div>
         <div class="t-hero__glow"></div>
@@ -129,9 +129,9 @@
         </h1>
       </div>
       <!-- phones only: skeleton peeking over the top edge of the photo slideshow, hands on the edge -->
-      <img class="t-hero__peek" src="assets/img/hero-skeleton.webp" width="800" height="724" alt="">
+      <img decoding="async" class="t-hero__peek" src="assets/img/hero-skeleton.webp" width="800" height="724" alt="">
       <!-- phones only: door-sticker logo (record) in the space above the card; links home like the header logo does on PC -->
-      <a href="index.html" aria-label="MIGO トップ"><span class="t-hero__logo"><img class="t-hero__logo-disc" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="MIGO Daikanyama"><img class="t-hero__logo-still" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="" aria-hidden="true"></span></a>
+      <a href="index.html" aria-label="MIGO トップ"><span class="t-hero__logo"><img decoding="async" class="t-hero__logo-disc" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="MIGO Daikanyama"><img decoding="async" class="t-hero__logo-still" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="" aria-hidden="true"></span></a>
       <!-- phones only: cream card from the left edge straddling the frame's top -->
       <span class="t-hero__card" aria-hidden="true"><b>MIGO<br> Daikanyama</b></span>
     </section>
@@ -142,16 +142,16 @@
     <section class="pr pr-table" id="table">
       <div class="pr-grid">
         <figure class="pr-photo">
-          <div class="pr-torn" data-torn="11"><img src="assets/promo/table.jpg" alt="タコス、ナチョス、サラダ、ポテトが並ぶMIGOのテーブル" loading="lazy" data-pr-zoom></div>
+          <div class="pr-torn" data-torn="11"><img decoding="async" src="assets/promo/table.jpg" alt="タコス、ナチョス、サラダ、ポテトが並ぶMIGOのテーブル" loading="lazy" data-pr-zoom></div>
           <span class="pr-tape" style="left:38%;top:-18px;transform:rotate(-2deg)"></span>
-          <div class="pr-print pr-print--table" data-pr-drop="4"><img src="assets/promo/taco_pork.jpg" alt="ほぐしポークのタコス" loading="lazy"></div>
+          <div class="pr-print pr-print--table" data-pr-drop="4"><img decoding="async" src="assets/promo/taco_pork.jpg" alt="ほぐしポークのタコス" loading="lazy"></div>
         </figure>
         <div class="pr-copy">
           <h2 class="pr-big pr-big--intro pr-red"><span data-split style="display:block">Introduction</span><span data-split data-delay=".1" style="display:block">to MIGO</span></h2>
           <hr class="pr-rule" data-fade data-delay=".25">
           <div class="pr-intro-text pr-intro-text--plain">
-            <p>代官山のキャッスルストリートにある、10席だけのメキシカン「MIGO Daikanyama」。</p>
-            <p>名物は、スープに浸して食べる<br class="sp-br">BIRRIA（ビリア）。<br><span style="white-space:nowrap">とろけるチーズ</span>と濃厚なスープがクセになる、当店イチオシの一品です。</p>
+            <p>代官山のキャッスルストリートにある、<br class="sp-br">10席だけのメキシカン<br class="sp-br">「<span style="white-space:nowrap">MIGO Daikanyama</span>」。</p>
+            <p>名物は、スープに浸して食べる<br class="sp-br">BIRRIA（ビリア）。<br>とろけるチーズと濃厚なスープが<br class="sp-br">クセになる、当店イチオシの一品です。</p>
           </div>
         </div>
       </div>
@@ -169,7 +169,7 @@
     <section class="pr pr-detail" id="details" data-theme="noche">
       <div class="pr-grid">
         <figure class="pr-photo">
-          <div class="pr-torn pr-torn--sq" data-torn="21"><img src="assets/promo/door_logo.jpg" alt="MIGO Daikanyama の入口。ガラス扉にレコード型のロゴ" loading="lazy" data-pr-zoom style="object-position:50% 35%"></div>
+          <div class="pr-torn pr-torn--sq" data-torn="21"><img decoding="async" src="assets/promo/door_logo.jpg" alt="MIGO Daikanyama の入口。ガラス扉にレコード型のロゴ" loading="lazy" data-pr-zoom style="object-position:50% 35%"></div>
           <div class="stamp stamp--detail" aria-hidden="true">
             <svg viewBox="0 0 100 100">
               <defs><path id="stampc2" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
@@ -178,14 +178,14 @@
               <use href="#i-calavera" x="30" y="30" width="40" height="40"/>
             </svg>
           </div>
-          <div class="pr-print pr-print--detail" data-pr-drop="-2.5"><img src="assets/promo/jalapeno_poppers.jpg" alt="ライムを添えたハラペーニョポッパー" loading="lazy"></div>
+          <div class="pr-print pr-print--detail" data-pr-drop="-2.5"><img decoding="async" src="assets/promo/jalapeno_poppers.jpg" alt="ライムを添えたハラペーニョポッパー" loading="lazy"></div>
         </figure>
         <div class="pr-copy">
           <h2 class="pr-big pr-big--sm pr-cream"><span data-split style="display:block">Your own space,</span><span data-split data-delay=".1" style="display:block">your own music</span></h2>
           <hr class="pr-rule" data-fade data-delay=".25">
           <div class="pr-intro-text pr-intro-text--plain">
-            <p>店内は貸切もOK。貸切なら好きな音楽を流して、誰にも邪魔されない自分たちだけの空間で、美味しいタコスとお酒を楽しめます。</p>
-            <p>誕生日や打ち上げ、仲間内のパーティーにぜひ。</p>
+            <p>店内は貸切もOK。<br class="sp-br">貸切なら好きな音楽を流して、<br class="sp-br">誰にも邪魔されない<br class="sp-br">自分たちだけの空間で、<br class="sp-br">美味しいタコスとお酒を楽しめます。</p>
+            <p>誕生日や打ち上げ、<br class="sp-br">仲間内のパーティーにぜひ。</p>
           </div>
           <div class="btn-row">
             <a class="btn btn--rosa" href="tel:07091623535" data-fade data-delay=".36" data-magnetic>電話する　070-9162-3535
@@ -200,9 +200,9 @@
     <!-- MENU -->
     <section class="pr pr-menu" id="menu" data-theme="noche" aria-label="Menu">
       <div class="pr-menu__list">
-        <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_1_tacos.jpg" alt="MENU — TACOS：Suadero（ビーフ）700円、Carnitas（ポーク）500円、Chicken（チキン）500円、Ajillo（アヒージョ）600円、Birria（ビリア・2pc）1,400円、Daily Special（日替わり）700円" loading="lazy" width="2480" height="1446"></figure>
-        <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_2_others.jpg" alt="OTHERS：Burrito（ブリトー）1,100円、Quesadilla（ケサディーヤ）900円（チーズのみ900円／トッピング：ハラペーニョ+300円・メープルシロップ+200円）、Taco Rice（タコライス）1,200円、Birria Noodles（ビリアラーメン）800円、Dorilocos（ドリロコス）900円" loading="lazy" width="2480" height="947"></figure>
-        <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_3_appetizers.jpg" alt="APPETIZERS：Jalapeno Poppers（1pc）600円、Chicken Wings（10pc）1,000円、Fried Potatoes 600円（BBQ Spices +100円）、Nachos 500円（Special Nachos +500円）、Caesar Salad 800円。トッピング：ハラペーニョ+300円、チーズ+200円、パクチー+200円" loading="lazy" width="2480" height="1115"></figure>
+        <figure class="pr-menu__card" data-fade><img decoding="async" src="assets/promo/menu_1_tacos.jpg" alt="MENU — TACOS：Suadero（ビーフ）700円、Carnitas（ポーク）500円、Chicken（チキン）500円、Ajillo（アヒージョ）600円、Birria（ビリア・2pc）1,400円、Daily Special（日替わり）700円" loading="lazy" width="2480" height="1446"></figure>
+        <figure class="pr-menu__card" data-fade><img decoding="async" src="assets/promo/menu_2_others.jpg" alt="OTHERS：Burrito（ブリトー）1,100円、Quesadilla（ケサディーヤ）900円（チーズのみ900円／トッピング：ハラペーニョ+300円・メープルシロップ+200円）、Taco Rice（タコライス）1,200円、Birria Noodles（ビリアラーメン）800円、Dorilocos（ドリロコス）900円" loading="lazy" width="2480" height="947"></figure>
+        <figure class="pr-menu__card" data-fade><img decoding="async" src="assets/promo/menu_3_appetizers.jpg" alt="APPETIZERS：Jalapeno Poppers（1pc）600円、Chicken Wings（10pc）1,000円、Fried Potatoes 600円（BBQ Spices +100円）、Nachos 500円（Special Nachos +500円）、Caesar Salad 800円。トッピング：ハラペーニョ+300円、チーズ+200円、パクチー+200円" loading="lazy" width="2480" height="1115"></figure>
       </div>
     </section>
 
@@ -239,7 +239,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="js/common.js?v=202612182150"></script>
-  <script src="js/tacos.js?v=202612182310"></script>
+  <script src="js/tacos.js?v=202612190050"></script>
   <script src="js/promo-sections.js?v=202612161640"></script>
 </body>
 </html>

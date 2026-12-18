@@ -394,7 +394,7 @@ main, .footer { position: relative; z-index: 1; }
 .papel__pup { position: absolute; left: 0; top: 0; z-index: 0; width: clamp(46px, 4.4vw, 64px); transform-origin: 50% 0;
   transform: translate(var(--x, 0), var(--y, 0)); animation: pupSway var(--d, 3s) ease-in-out var(--delay, 0s) infinite alternate; }
 .papel__pup i { display: block; width: 1.2px; margin: 0 auto; background: #1d1030; opacity: .75; }
-.papel__pup > svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 6px 6px rgba(29, 16, 48, .3)); }
+.papel__pup > svg { display: block; width: 100%; overflow: visible; } /* no filter: the limbs move inside, so a shadow would re-render every frame */
 .papel__pup .skp-al { transform-origin: 17px 31px; } .papel__pup .skp-ar { transform-origin: 33px 31px; }
 .papel__pup .skp-ll { transform-origin: 20px 60px; } .papel__pup .skp-lr { transform-origin: 30px 60px; }
 .papel__pup g { animation: pupLimb 1.3s ease-in-out infinite alternate; }
@@ -660,16 +660,22 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
    the turning record logo on the left, the framed photo slideshow on the right with the skeleton peeking over it
    and the cream card on its top-left corner; the papel string (with its puppets) runs above everything */
 @media (min-width: 769px) {
-  .page-tacos .t-hero { --pc-top: 44vh; --pc-left: 36%; }
-  .page-tacos .t-hero__slides { display: block; position: absolute; z-index: 0; left: var(--pc-left); right: 4%; top: var(--pc-top); bottom: 7vh; overflow: hidden;
+  /* like the phone: the frame fills the first screen (skeleton peeking over its top), the papel string with its puppets hangs below it */
+  .page-tacos .t-hero { --pc-top: calc(var(--header-h) + min(13vw, 25vh) - 6px); --pc-h: calc(100svh - var(--pc-top) - 7vh);
+    /* 3:2 frame; the logo and the frame sit together in the middle of the screen */
+    --pc-w: calc(var(--pc-h) * 3 / 2); --pc-lh: min(var(--pc-h) * 1.15, 31vw); --pc-lw: calc(var(--pc-lh) * 560 / 688); --pc-gap: 2.5vw;
+    --pc-left: calc(50% + (var(--pc-lw) + var(--pc-gap) - var(--pc-w)) / 2);
+    height: calc(100svh + 230px); }
+  .page-tacos .t-hero .papel { top: calc(var(--pc-top) + var(--pc-h) + 34px); }
+  .page-tacos .t-hero__slides { display: block; position: absolute; z-index: 0; left: var(--pc-left); width: var(--pc-w); top: var(--pc-top); height: var(--pc-h); overflow: hidden;
     border: 1.5px solid var(--noche); box-shadow: 0 0 0 6px var(--crema), 0 0 0 7.5px var(--noche), 0 18px 40px rgba(29, 16, 48, .25); }
-  .page-tacos .t-hero__logo { display: block; position: absolute; z-index: 3; left: 6%; top: calc(var(--pc-top) + 1vh); height: min(48vh, 27vw); aspect-ratio: 560 / 688; }
+  .page-tacos .t-hero__logo { display: block; position: absolute; z-index: 3; left: calc((var(--pc-left) - var(--pc-lw)) / 2); top: calc(var(--pc-top) + (var(--pc-h) - var(--pc-lh)) / 2); height: var(--pc-lh); aspect-ratio: 560 / 688; }
   .page-tacos .t-hero__logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .page-tacos .t-hero__logo-disc { clip-path: ellipse(49.6% 40.4% at 50% 50.9%); transform-origin: 50% 50.9%; animation: spin 14s linear infinite; }
   .page-tacos .t-hero__logo-still { -webkit-mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%);
     mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%); }
-  .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 3; left: calc(var(--pc-left) + (96% - var(--pc-left)) * .56); top: var(--pc-top);
-    width: min(15vw, 30vh); height: auto; transform: translateY(-89%); pointer-events: none; }
+  .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 3; left: calc(var(--pc-left) + var(--pc-w) * .56); top: var(--pc-top);
+    width: min(13vw, 25vh); height: auto; transform: translateY(-89%); pointer-events: none; }
   .page-tacos .t-hero__card { display: flex; flex-direction: column; justify-content: center; position: absolute; z-index: 4;
     left: calc(var(--pc-left) - 26px); top: calc(var(--pc-top) - 38px); height: 76px; padding: 0 34px; background: var(--crema); color: var(--noche);
     border: 1.5px solid var(--noche); border-radius: 40px; box-shadow: 0 0 0 5px var(--crema), 0 0 0 6.5px var(--noche); pointer-events: none; }
@@ -677,6 +683,28 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   .page-tacos .t-hero__card b br { display: none; }
 }
 @media (min-width: 769px) and (prefers-reduced-motion: reduce) { .page-tacos .t-hero__logo-disc { animation: none; } }
+/* PC: like the phone, the top bar is see-through over the hero and scrolls away with it instead of staying pinned */
+@media (min-width: 769px) { html .page-tacos .header { position: absolute; background: none; } }
+/* PC hero extras in the empty ground (all still, so they cost nothing while scrolling) */
+.t-hero__deco { display: none; }
+@media (min-width: 769px) {
+  .page-tacos .t-hero__deco { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  /* white rays fanning out from behind the logo */
+  .page-tacos .t-hero__sun { position: absolute; width: 56vw; aspect-ratio: 1; border-radius: 50%;
+    left: calc(var(--pc-left) / 2 - 28vw); top: calc(var(--pc-top) + var(--pc-h) / 2 - 28vw);
+    background: repeating-conic-gradient(rgba(255, 255, 255, .24) 0 6deg, transparent 6deg 12deg);
+    -webkit-mask: radial-gradient(circle, #000 28%, transparent 70%); mask: radial-gradient(circle, #000 28%, transparent 70%); }
+  /* huge outlined word across the top, behind the frame */
+  .page-tacos .t-hero__word { position: absolute; left: -1vw; right: -1vw; top: calc(var(--header-h) - 2vw); text-align: center; white-space: nowrap;
+    font: 400 22vw/1 var(--f-display); color: transparent; -webkit-text-stroke: 2.5px rgba(29, 16, 48, .3); }
+  /* vertical catch line, centred in the margin right of the frame */
+  .page-tacos .t-hero__tate { position: absolute; margin: 0; writing-mode: vertical-rl; color: var(--noche);
+    font: 400 clamp(26px, 2.6vw, 44px)/1.25 var(--f-body);
+    left: calc(var(--pc-left) + var(--pc-w) + (100% - var(--pc-left) - var(--pc-w)) / 2); top: calc(var(--pc-top) + var(--pc-h) / 2);
+    transform: translate(-50%, -50%); white-space: nowrap; }
+}
+/* PC hero ground: a faint Talavera tile (a still 120px svg tile: no filter, no motion, so it costs nothing to scroll) */
+@media (min-width: 769px) { .page-tacos .t-hero__bg { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%3E%3Cg%20fill%3D'none'%20stroke%3D'rgba(29%2C16%2C48%2C.09)'%20stroke-width%3D'3'%3E%3Crect%20x%3D'1.5'%20y%3D'1.5'%20width%3D'117'%20height%3D'117'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'26'%2F%3E%3Cpath%20d%3D'M60%206v22M60%2092v22M6%2060h22M92%2060h22'%2F%3E%3Cpath%20d%3D'M0%200l22%2022M120%200l-22%2022M0%20120l22-22M120%20120l-22-22'%2F%3E%3C%2Fg%3E%3Cpath%20d%3D'M60.0%2046.0L63.8%2056.2L74.0%2060.0L63.8%2063.8L60.0%2074.0L56.2%2063.8L46.0%2060.0L56.2%2056.2Z'%20fill%3D'rgba(29%2C16%2C48%2C.09)'%2F%3E%3C%2Fsvg%3E"); background-size: 120px 120px; background-repeat: repeat; } }
 /* stacked photos: the current one sits in place, the next waits on the right, the old one leaves to the left */
 .t-hero__slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
 .t-hero__slide.is-on { transform: none; }
@@ -827,7 +855,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 /* torn-paper top edge where the colour changes (01 cream under the hero, 02 red, menu black, access cream): the section overlaps the one above by the tear */
 .pr-table, .pr-detail, .pr-menu, .pr-map { --tear: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040%20L12.9%2020.3%20L20.5%2013.4%20L32.7%2019.1%20L39.8%2027.3%20L54.0%2017.0%20L64.0%2025.2%20L79.2%209.7%20L92.2%2013.2%20L107.6%2011.5%20L121.5%2018.7%20L129.9%209.1%20L149.1%2029.3%20L156.8%2017.8%20L176.1%2012.2%20L188.0%2020.1%20L203.4%2014.2%20L211.8%2029.7%20L224.0%2013.1%20L237.7%2015.3%20L245.9%2025.0%20L256.8%2015.7%20L263.9%2028.4%20L273.2%2027.5%20L285.8%2013.2%20L300.3%2016.8%20L316.9%2022.4%20L324.8%2012.9%20L337.1%2010.0%20L343.8%2017.1%20L359.3%2022.2%20L378.7%2015.1%20L390.8%2018.9%20L402.9%2026.4%20L400%2040Z%22%2F%3E%3C%2Fsvg%3E"); margin-top: -30px; padding-top: calc(clamp(28px, 4vw, 64px) + 30px);
-  filter: drop-shadow(0 -3px 0 rgba(0, 0, 0, .12));
+  /* no drop-shadow on the whole section: a filter over the section re-renders it on every scroll frame (heavy on PC) */
   -webkit-mask: var(--tear) 0 0 / 100% 32px repeat-x, linear-gradient(#000 0 0) 0 31px / 100% 100% no-repeat;
   mask: var(--tear) 0 0 / 100% 32px repeat-x, linear-gradient(#000 0 0) 0 31px / 100% 100% no-repeat; }
 
@@ -872,3 +900,37 @@ video::-webkit-media-controls { display: none !important; -webkit-appearance: no
    both come in one weight only, so everything is set at 400 with natural spacing */
 body, body *:not(svg):not(svg *) { font-weight: 400 !important; letter-spacing: normal !important; }
 svg text, svg textPath { font-family: "Zen Antique", serif !important; font-weight: 400 !important; }
+
+/* =========================================================
+   Enoshima — same build as Daikanyama (body.page-tacos.page-eno); only what differs lives here
+   ========================================================= */
+/* hero logo: the MIGO Beach taco drawing, inked in the hero's night colour, bobbing gently (no record to turn) */
+.page-eno .t-hero__logo--eno { aspect-ratio: 414 / 599 !important; }
+@media (min-width: 769px) { .page-eno .t-hero { --pc-lw: calc(var(--pc-lh) * 414 / 599); } }
+.page-eno .t-hero__logo--eno i { position: absolute; inset: 0; display: block; background: var(--noche);
+  -webkit-mask: url("../assets/img/enoshima-logo.png") center / contain no-repeat; mask: url("../assets/img/enoshima-logo.png") center / contain no-repeat;
+  transform-origin: 50% 90%; animation: eno-logo-bob 4.8s ease-in-out infinite; }
+@keyframes eno-logo-bob { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .page-eno .t-hero__logo--eno i { animation: none; } }
+
+/* menu: three beach photos, then the menu as text in three columns (no price boards for the beach) */
+.pr-menu__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.6vw, 24px); max-width: 1180px; margin: clamp(36px, 5vw, 80px) auto 0; }
+.pr-menu__photo { margin: 0; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .7); }
+.pr-menu__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pr-menu__title { margin: clamp(36px, 5vw, 72px) 0 0; text-align: center; font: 400 clamp(64px, 9vw, 140px)/1 var(--f-blk); color: #F3D36B; }
+.pr-menu__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); max-width: 1180px; margin: clamp(24px, 3vw, 48px) auto clamp(20px, 3vw, 40px); }
+.pr-menu__block h3 { margin: 0 0 .5em; font: 400 clamp(28px, 2.6vw, 40px)/1 var(--f-blk); color: #F0892E; }
+.pr-menu__block ul { margin: 0; padding: 0; list-style: none; }
+.pr-menu__block li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: .7em 0; border-bottom: 1px dashed rgba(233, 220, 192, .3); font-size: clamp(16px, 1.3vw, 19px); }
+.pr-menu__block li small { font-size: .72em; opacity: .7; }
+@media (max-width: 768px) {
+  .pr-menu__gallery { grid-template-columns: 1fr 1fr; }
+  .pr-menu__gallery .pr-menu__photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .pr-menu__cols { grid-template-columns: 1fr; gap: 32px; }
+}
+/* Enoshima colours: ⑦ deep ocean — sky blue up top, deep navy sea below, pale sea-mist 01, navy 02 */
+.page-eno { --hero-main: #7cc7e8; --hero-sub: #0b3d6b; }
+.page-eno .pr-table { background-color: #e6f3fa; --seam2: #2a7fb8; }
+.page-eno .pr-detail { --seam2: #2a7fb8; --pr-dred: #0a2a4a; background-color: #0a2a4a; }
+.page-eno .pr-menu, .page-eno .footer { background-color: #061a2e; }
+.page-eno .pr-map { background-color: #eef3f5; }
