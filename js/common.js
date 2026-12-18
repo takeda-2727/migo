@@ -303,21 +303,20 @@
     const chars = splitChars(ptTitle);
     gsap.set(chars, { yPercent: 140 });
     gsap.set(ptKicker, { autoAlpha: 0, y: 14 });
-    const CLOSE = 950;
+    const CLOSE = 780;
     // the window closes on the page …
     ptIris.animate([{ transform: `scale(${openScale()})` }, { transform: "scale(1)" }],
       { duration: CLOSE, easing: IRIS_EASE, fill: "both" });
     // … and the sugar skull pops in over the hole the moment it is skull-sized
     ptSkull.animate([{ opacity: 0, transform: "scale(1)" }, { opacity: 1, transform: "scale(1)", offset: .01 },
       { transform: "scale(1.14)", offset: .45 }, { opacity: 1, transform: "scale(1)" }],
-      { duration: 420, delay: CLOSE - 20, easing: "ease-out", fill: "both" });
+      { duration: 360, delay: CLOSE - 20, easing: "ease-out", fill: "both" });
     pt.classList.add("is-active");
 
     const tl = gsap.timeline({ onComplete: go });
-    tl.to(".header", { yPercent: -100, duration: 0.6, ease: "power3.in" }, 0);
-    tl.to(ptKicker, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out" }, CLOSE / 1000 + 0.05);
-    tl.to(chars, { yPercent: 0, duration: 0.6, ease: "expo.out", stagger: 0.03 }, CLOSE / 1000);
-    tl.to({}, { duration: 0.15 }); // a beat on the name before leaving
+    tl.to(".header", { yPercent: -100, duration: 0.5, ease: "power3.in" }, 0);
+    tl.to(ptKicker, { autoAlpha: 1, y: 0, duration: 0.4, ease: "expo.out" }, CLOSE / 1000 - 0.1);
+    tl.to(chars, { yPercent: 0, duration: 0.45, ease: "expo.out", stagger: 0.02 }, CLOSE / 1000 - 0.15);
   }
 
   function ptEnter(onReveal) {
@@ -330,11 +329,11 @@
     }
     // the label lifts out (CSS, see .pt-out); then the skull lets go and the window opens through the screen
     root.classList.add("pt-out");
-    const lead = 380;
+    const lead = 240;
     ptSkull.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: lead, fill: "both" });
     const open = ptIris.animate([{ transform: "scale(1)" }, { transform: `scale(${openScale()})` }],
-      { duration: 800, delay: lead, easing: OPEN_EASE, fill: "both" });
-    setTimeout(onReveal, lead + 120);
+      { duration: 680, delay: lead, easing: OPEN_EASE, fill: "both" });
+    setTimeout(onReveal, lead + 100);
     open.finished.then(finish, finish);
   }
 
@@ -423,7 +422,8 @@
     if (window.PT_ENTER && pt) {
       if (loader) loader.remove();
       // open once fonts + scripts/WebGL setup are in and the main thread has settled,
-      // so the curtain never animates through the page's heavy start-up work (cap 1600ms)
+      // so the curtain never animates through the page's heavy start-up work (cap 900ms;
+      // images are not waited for: on a phone network that alone held the curtain shut)
       const settled = () => new Promise((r) => {
         let calm = 0, last = performance.now();
         const t = (now) => {
@@ -434,8 +434,8 @@
         requestAnimationFrame(t);
       });
       Promise.race([
-        Promise.all([fontsReady, loaded]).then(settled),
-        new Promise((r) => setTimeout(r, 1600)),
+        fontsReady.then(settled),
+        new Promise((r) => setTimeout(r, 900)),
       ]).then(() => ptEnter(done));
       loaded.then(() => started && ScrollTrigger.refresh());
       return;

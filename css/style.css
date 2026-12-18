@@ -160,10 +160,10 @@ html.pt-fonts .pt__label { opacity: 0; }
 @keyframes pt-kicker-out { to { opacity: 0; transform: translateY(-12px); } }
 @media (prefers-reduced-motion: no-preference) {
   html.pt-out:not(.pt-fonts) .pt__title .char-inner {
-    animation: pt-char-out .6s cubic-bezier(.55, .055, .675, .19) calc(.08s + var(--i, 0) * .03s) both;
+    animation: pt-char-out .45s cubic-bezier(.55, .055, .675, .19) calc(.04s + var(--i, 0) * .02s) both;
   }
   html.pt-out:not(.pt-fonts) .pt__kicker {
-    animation: pt-kicker-out .45s cubic-bezier(.55, .055, .675, .19) .13s both;
+    animation: pt-kicker-out .35s cubic-bezier(.55, .055, .675, .19) .08s both;
   }
 }
 /* while a curtain is moving, give the GPU to it: freeze the page's decorative
