@@ -39,7 +39,22 @@
     for (let i = 0; i < 4; i++) d += hole(w * (0.26 + i * 0.16), h * 0.8, 3, (i + seed) % 2);
     return d;
   }
-  document.querySelectorAll(".papel").forEach((p) => {
+  // Enoshima: the cut-outs are sea motifs (fish skeleton, waves, shell, starfish, anchor), drawn black into a mask so they cut the paper
+  const ENO = document.body.classList.contains("page-eno");
+  const SEA_MOTIF = {
+    fish: '<g fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42h38"/><path d="M22 34v16M29 32v20M36 31v22M43 32v20"/><path d="M52 42c4-9 10-11 16-11 0 7-2 11-6 11 4 0 6 4 6 11-6 0-12-2-16-11z"/><path d="M14 42L6 34v16z"/></g><circle cx="61" cy="38" r="2.4" fill="#000"/>',
+    wave: '<g fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"><path d="M10 34q7.5-9 15 0t15 0 15 0 15 0"/><path d="M10 46q7.5-9 15 0t15 0 15 0 15 0"/></g><circle cx="40" cy="60" r="4" fill="#000"/>',
+    shell: '<path d="M40 58c-13 0-21-10-21-21 0 0 8-14 21-14s21 14 21 14c0 11-8 21-21 21z" fill="#000"/><g stroke="#fff" stroke-width="2.4" fill="none"><path d="M40 57V26M31 55l-5-25M49 55l5-25"/></g>',
+    star: '<path d="M40 20l5.5 12.5 13.5 1.2-10.2 9 3.1 13.3L40 49l-11.9 7 3.1-13.3-10.2-9 13.5-1.2z" fill="#000"/><circle cx="40" cy="39" r="3" fill="#fff"/>',
+    anchor: '<g fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"><circle cx="40" cy="22" r="5"/><path d="M40 27v32M30 34h20M24 48q3 13 16 13t16-13"/></g>',
+  };
+  const SEA_ORDER = ["fish", "wave", "shell", "star", "fish", "anchor"];
+  const SEA_DOTS = [0, 1, 2, 3, 4].map((i) => `<circle cx="${11 + i * 14.5}" cy="9.6" r="2.4"/>`).join("") + [0, 1, 2, 3].map((i) => `<circle cx="${21 + i * 13}" cy="76" r="2.6"/>`).join("");
+  const seaFlag = (c, i, id) => {
+    let out = "M0 0H80V86"; for (let t = 8; t >= 0; t--) out += `L${10 * t} ${t % 2 ? 96 : 86}`; out += "Z";
+    return `<svg viewBox="0 0 80 96"><defs><mask id="${id}"><path d="${out}" fill="#fff"/>${SEA_MOTIF[SEA_ORDER[i % 6]]}${SEA_DOTS}</mask></defs><path d="${out}" fill="${c}" mask="url(#${id})"/></svg>`;
+  };
+  document.querySelectorAll(".papel").forEach((p, pi) => {
     const flags = p.querySelector(".papel__flags");
     const n = isMobile() ? 6 : 11;
     let html = "";
@@ -47,7 +62,7 @@
       const c = ["#e4007c", "#ff8c00", "#14b1a4", "#ffc93c", "#5c2d91", "#f5ead6"][i % 6];
       const sag = Math.sin((i / (n - 1)) * Math.PI) * 18; // string sags in the middle
       html += `<div class="papel__flag" style="--d:${(3 + (i % 4) * 0.45).toFixed(2)}s;--delay:${(-i * 0.37).toFixed(2)}s;--y:${sag.toFixed(1)}px">
-        <svg viewBox="0 0 80 96"><path fill="${c}" fill-rule="evenodd" d="${papelPath(80, 96, i)}"/></svg></div>`;
+        ${ENO ? seaFlag(c, i, `sea${pi}-${i}`) : `<svg viewBox="0 0 80 96"><path fill="${c}" fill-rule="evenodd" d="${papelPath(80, 96, i)}"/></svg>`}</div>`;
     }
     flags.innerHTML = html;
     // the string (follows the sag)
@@ -61,6 +76,11 @@
     <g class="skp-al"><path d="M17 31l-8 14l-2 14"/></g><g class="skp-ar"><path d="M33 31l8 14l2 14"/></g>
     <g class="skp-ll"><path d="M20 60l-3 20l1 20M18 100h-5"/></g><g class="skp-lr"><path d="M30 60l3 20l-1 20M32 100h5"/></g>
     <svg x="11" y="0" width="28" height="32" viewBox="0 0 40 46" stroke="none"><path fill="${c}" fill-rule="evenodd" d="M20 2C9 2 3 9.5 3 18c0 5.5 2.6 9.6 6 12v6c0 2 1.5 3.5 3.5 3.5h15c2 0 3.5-1.5 3.5-3.5v-6c3.4-2.4 6-6.5 6-12C37 9.5 31 2 20 2ZM8.5 19a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM21.5 19a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM20 25.5l-2.6 4.3h5.2Z"/><path d="M15 33.5v6M20 33.5v6M25 33.5v6M11.5 33.5h17" stroke="#1d1030" stroke-width="1.4" stroke-linecap="round"/><circle cx="13.5" cy="19" r="1.6" fill="${c}"/><circle cx="26.5" cy="19" r="1.6" fill="${c}"/></svg></svg>`;
+  const BEACH_GEAR = [
+    '<ellipse cx="25" cy="60" rx="15" ry="6" fill="none" stroke="#fff8ec" stroke-width="5"/><ellipse cx="25" cy="60" rx="15" ry="6" fill="none" stroke="#ff4d6d" stroke-width="5" stroke-dasharray="9 9"/><ellipse cx="25" cy="60" rx="17.6" ry="8.6" fill="none" stroke="#1d1030" stroke-width=".9"/>',
+    '<rect x="13" y="9" width="24" height="10" rx="5" fill="rgba(124,199,232,.75)" stroke="#1d1030" stroke-width="1.4"/><path d="M37 13h3V-2" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>',
+    '<g transform="rotate(-12 44 60)"><ellipse cx="46" cy="62" rx="5.5" ry="30" fill="#ffd166" stroke="#1d1030" stroke-width="1.4"/><path d="M46 34v56" stroke="#ff4d6d" stroke-width="2"/></g>',
+  ];
   document.querySelectorAll(".t-hero .papel").forEach((p) => {
     // colour, extra thread beyond the flag height (px); the third is marigold on the turquoise phone ground, turquoise on the marigold PC one
     const PUPS = [["#f5ead6", -14], ["#e4007c", 12], [isMobile() ? "#ffc93c" : "#14b1a4", 0]];
@@ -69,6 +89,7 @@
       e.className = "papel__pup";
       e.style.cssText = `--d:${(2.9 + i * 0.45).toFixed(2)}s;--delay:${(-i * 0.9).toFixed(2)}s`;
       e.innerHTML = `<i></i>${skeleton(c)}`;
+      if (ENO) e.querySelector("svg").insertAdjacentHTML("beforeend", BEACH_GEAR[i]); // Enoshima: swim ring, snorkel, surfboard
       p.append(e);
       return e;
     });

@@ -958,3 +958,32 @@ svg text, svg textPath { font-family: "Zen Antique", serif !important; font-weig
 html.film-open, html.film-open body { overflow: hidden; overscroll-behavior: none; }
 .film { overscroll-behavior: contain; touch-action: none; }
 .film__video { touch-action: manipulation; }
+
+/* ---------- Enoshima — hero ground: a faint tile of fish skeletons (still 200x140 svg tile: costs nothing to scroll) ---------- */
+.t-hero__fish { display: none; }
+.page-eno .t-hero__fish { display: block; position: absolute; inset: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'140'%3E%3Cg%20transform%3D'translate(20%2020)%20scale(.7)'%20opacity%3D'.2'%3E%3Cg%20fill%3D'none'%20stroke%3D'%231d1030'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M96%2025c-6-12-16-17-26-17'%2F%3E%3Cpath%20d%3D'M96%2025c-6%2012-16%2017-26%2017'%2F%3E%3Cpath%20d%3D'M70%208c-3%206-3%2028%200%2034'%2F%3E%3Ccircle%20cx%3D'84'%20cy%3D'21'%20r%3D'3.5'%2F%3E%3Cpath%20d%3D'M14%2025h56'%2F%3E%3Cpath%20d%3D'M24%2014v22M34%2012v26M44%2011v28M54%2012v26M62%2014v22'%2F%3E%3Cpath%20d%3D'M14%2025L3%2013M14%2025L3%2037M3%2013v24'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(170%2080)%20scale(-.6%20.6)'%20opacity%3D'.2'%3E%3Cg%20fill%3D'none'%20stroke%3D'%231d1030'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M96%2025c-6-12-16-17-26-17'%2F%3E%3Cpath%20d%3D'M96%2025c-6%2012-16%2017-26%2017'%2F%3E%3Cpath%20d%3D'M70%208c-3%206-3%2028%200%2034'%2F%3E%3Ccircle%20cx%3D'84'%20cy%3D'21'%20r%3D'3.5'%2F%3E%3Cpath%20d%3D'M14%2025h56'%2F%3E%3Cpath%20d%3D'M24%2014v22M34%2012v26M44%2011v28M54%2012v26M62%2014v22'%2F%3E%3Cpath%20d%3D'M14%2025L3%2013M14%2025L3%2037M3%2013v24'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 200px 140px repeat; }
+@media (min-width: 769px) { .page-eno .t-hero__bg { background-image: none; } } /* the fish replace the Talavera tile here */
+
+/* Enoshima seam: letters bob like waves, the outline skulls wear goggles + snorkel and blow bubbles */
+.pr-seam__l { display: inline-block; font-weight: inherit; animation: pr-seam-wave 2.6s ease-in-out calc(var(--i) * -.16s) infinite; }
+@keyframes pr-seam-wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.pr-seam__skull svg .pr-seam__goggle { fill: rgba(124, 199, 232, .45); stroke: #fff8e1; stroke-width: 3px; }
+.pr-seam__skull svg .pr-seam__tube { stroke: #ffb347; stroke-width: 4px; }
+.pr-seam__bub { position: absolute; left: 96%; top: 2%; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 248, 225, .75); opacity: 0; animation: pr-seam-bub 4.8s linear infinite; }
+.pr-seam__bub:nth-of-type(2) { width: 9px; height: 9px; margin-left: 14px; animation-delay: -1.2s; }
+.pr-seam__bub:nth-of-type(3) { width: 11px; height: 11px; margin-left: -10px; animation-delay: -2.4s; }
+.pr-seam__bub:nth-of-type(4) { width: 7px; height: 7px; margin-left: 6px; animation-delay: -3.6s; }
+@keyframes pr-seam-bub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-100px); opacity: 0; } }
+.pr-seam__skull--a .pr-seam__bub { left: 104%; top: 55%; } /* this skull sits at the top edge: blow the bubbles from lower so they are not cut off */
+@media (prefers-reduced-motion: reduce) { .pr-seam__l, .pr-seam__bub { animation: none !important; } .pr-seam__bub { display: none; } }
+
+/* Enoshima 02: the stamp is a life ring (only the words turn), a starfish pins the print, gulls fly over the photo */
+.page-tacos .stamp--ring svg { animation: none; }
+.page-tacos .stamp--ring svg circle { fill: none; }
+.stamp--ring .stamp__spin { transform-origin: 50px 50px; animation: spin 18s linear infinite; }
+.pr-star { position: absolute; z-index: 4; width: 54px; left: -18px; top: -22px; transform: rotate(-14deg); filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3)); }
+.pr-gulls { position: absolute; z-index: 3; left: 8%; top: -60px; width: 60%; pointer-events: none; fill: none; stroke: #fff8ec; stroke-width: 3; stroke-linecap: round; animation: pr-gulls 5s ease-in-out infinite; }
+@keyframes pr-gulls { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(14px, -8px); } }
+@media (min-width: 769px) { .pr-star { width: 70px; left: -24px; top: -28px; } .pr-gulls { top: -90px; width: 46%; } }
+@media (prefers-reduced-motion: reduce) { .stamp--ring .stamp__spin, .pr-gulls { animation: none; } }

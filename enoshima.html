@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Zen+Antique&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612190130">
+  <link rel="stylesheet" href="css/style.css?v=202612190300">
 </head>
 <body class="page-tacos page-eno" data-theme="crema">
 
@@ -99,6 +99,8 @@
     <section class="t-hero" data-theme="crema" aria-label="MIGO Beach Enoshima">
       <div class="t-hero__bg" aria-hidden="true">
         <!-- PC only: sun rays behind the logo, a huge outlined word behind the frame, a vertical line in the right margin -->
+        <!-- Enoshima: fish skeletons (Día de Muertos fish) swimming across the hero ground; phones lay it over the WebGL rays -->
+        <i class="t-hero__fish"></i>
         <div class="t-hero__deco">
           <i class="t-hero__sun"></i>
           <b class="t-hero__word">TACOS</b>
@@ -129,7 +131,7 @@
         </h1>
       </div>
       <!-- phones only: skeleton peeking over the top edge of the photo slideshow, hands on the edge -->
-      <img decoding="async" class="t-hero__peek" src="assets/img/hero-skeleton.webp" width="800" height="724" alt="">
+      <img decoding="async" class="t-hero__peek" src="assets/img/eno/hero-skeleton-beach.webp" width="800" height="721" alt="">
       <!-- the MIGO Beach taco logo (ink, gently bobbing) in the space above the card; links home -->
       <a href="index.html" aria-label="MIGO トップ"><span class="t-hero__logo t-hero__logo--eno" role="img" aria-label="ORIGINAL TACOS MIGO"><i></i></span></a>
       <!-- phones only: cream card from the left edge straddling the frame's top -->
@@ -159,26 +161,30 @@
 
     <!-- big outline words drifting across the 01 → 02 seam (decoration) -->
     <div class="pr-seam" aria-hidden="true"><div class="pr-seam__in">
-      <div class="pr-seam__row"><span>TACOS TACOS TACOS TACOS TACOS TACOS TACOS TACOS TACOS TACOS </span></div>
-      <div class="pr-seam__row"><span>BEACH BEACH BEACH BEACH BEACH BEACH BEACH BEACH BEACH BEACH </span></div>
-      <i class="pr-seam__skull pr-seam__skull--a"><svg viewBox="0 0 40 46"><path d="M20 2C9 2 3 9.5 3 18c0 5.5 2.6 9.6 6 12v6c0 2 1.5 3.5 3.5 3.5h15c2 0 3.5-1.5 3.5-3.5v-6c3.4-2.4 6-6.5 6-12C37 9.5 31 2 20 2Z"/><circle cx="13.5" cy="19" r="5"/><circle cx="26.5" cy="19" r="5"/><path d="M20 25.5l-2.6 4.3h5.2ZM15 33.5v6M20 33.5v6M25 33.5v6M11.5 33.5h17"/></svg></i>
-      <i class="pr-seam__skull pr-seam__skull--b"><svg viewBox="0 0 40 46"><path d="M20 2C9 2 3 9.5 3 18c0 5.5 2.6 9.6 6 12v6c0 2 1.5 3.5 3.5 3.5h15c2 0 3.5-1.5 3.5-3.5v-6c3.4-2.4 6-6.5 6-12C37 9.5 31 2 20 2Z"/><circle cx="13.5" cy="19" r="5"/><circle cx="26.5" cy="19" r="5"/><path d="M20 25.5l-2.6 4.3h5.2ZM15 33.5v6M20 33.5v6M25 33.5v6M11.5 33.5h17"/></svg></i>
+      <div class="pr-seam__row"><span><b class="pr-seam__l" style="--i:0">T</b><b class="pr-seam__l" style="--i:1">A</b><b class="pr-seam__l" style="--i:2">C</b><b class="pr-seam__l" style="--i:3">O</b><b class="pr-seam__l" style="--i:4">S</b> <b class="pr-seam__l" style="--i:5">T</b><b class="pr-seam__l" style="--i:6">A</b><b class="pr-seam__l" style="--i:7">C</b><b class="pr-seam__l" style="--i:8">O</b><b class="pr-seam__l" style="--i:9">S</b> <b class="pr-seam__l" style="--i:10">T</b><b class="pr-seam__l" style="--i:11">A</b><b class="pr-seam__l" style="--i:12">C</b><b class="pr-seam__l" style="--i:13">O</b><b class="pr-seam__l" style="--i:14">S</b> <b class="pr-seam__l" style="--i:15">T</b><b class="pr-seam__l" style="--i:16">A</b><b class="pr-seam__l" style="--i:17">C</b><b class="pr-seam__l" style="--i:18">O</b><b class="pr-seam__l" style="--i:19">S</b> <b class="pr-seam__l" style="--i:20">T</b><b class="pr-seam__l" style="--i:21">A</b><b class="pr-seam__l" style="--i:22">C</b><b class="pr-seam__l" style="--i:23">O</b><b class="pr-seam__l" style="--i:24">S</b> <b class="pr-seam__l" style="--i:25">T</b><b class="pr-seam__l" style="--i:26">A</b><b class="pr-seam__l" style="--i:27">C</b><b class="pr-seam__l" style="--i:28">O</b><b class="pr-seam__l" style="--i:29">S</b> <b class="pr-seam__l" style="--i:30">T</b><b class="pr-seam__l" style="--i:31">A</b><b class="pr-seam__l" style="--i:32">C</b><b class="pr-seam__l" style="--i:33">O</b><b class="pr-seam__l" style="--i:34">S</b> <b class="pr-seam__l" style="--i:35">T</b><b class="pr-seam__l" style="--i:36">A</b><b class="pr-seam__l" style="--i:37">C</b><b class="pr-seam__l" style="--i:38">O</b><b class="pr-seam__l" style="--i:39">S</b> <b class="pr-seam__l" style="--i:40">T</b><b class="pr-seam__l" style="--i:41">A</b><b class="pr-seam__l" style="--i:42">C</b><b class="pr-seam__l" style="--i:43">O</b><b class="pr-seam__l" style="--i:44">S</b> <b class="pr-seam__l" style="--i:45">T</b><b class="pr-seam__l" style="--i:46">A</b><b class="pr-seam__l" style="--i:47">C</b><b class="pr-seam__l" style="--i:48">O</b><b class="pr-seam__l" style="--i:49">S</b> </span></div>
+      <div class="pr-seam__row"><span><b class="pr-seam__l" style="--i:0">B</b><b class="pr-seam__l" style="--i:1">E</b><b class="pr-seam__l" style="--i:2">A</b><b class="pr-seam__l" style="--i:3">C</b><b class="pr-seam__l" style="--i:4">H</b> <b class="pr-seam__l" style="--i:5">B</b><b class="pr-seam__l" style="--i:6">E</b><b class="pr-seam__l" style="--i:7">A</b><b class="pr-seam__l" style="--i:8">C</b><b class="pr-seam__l" style="--i:9">H</b> <b class="pr-seam__l" style="--i:10">B</b><b class="pr-seam__l" style="--i:11">E</b><b class="pr-seam__l" style="--i:12">A</b><b class="pr-seam__l" style="--i:13">C</b><b class="pr-seam__l" style="--i:14">H</b> <b class="pr-seam__l" style="--i:15">B</b><b class="pr-seam__l" style="--i:16">E</b><b class="pr-seam__l" style="--i:17">A</b><b class="pr-seam__l" style="--i:18">C</b><b class="pr-seam__l" style="--i:19">H</b> <b class="pr-seam__l" style="--i:20">B</b><b class="pr-seam__l" style="--i:21">E</b><b class="pr-seam__l" style="--i:22">A</b><b class="pr-seam__l" style="--i:23">C</b><b class="pr-seam__l" style="--i:24">H</b> <b class="pr-seam__l" style="--i:25">B</b><b class="pr-seam__l" style="--i:26">E</b><b class="pr-seam__l" style="--i:27">A</b><b class="pr-seam__l" style="--i:28">C</b><b class="pr-seam__l" style="--i:29">H</b> <b class="pr-seam__l" style="--i:30">B</b><b class="pr-seam__l" style="--i:31">E</b><b class="pr-seam__l" style="--i:32">A</b><b class="pr-seam__l" style="--i:33">C</b><b class="pr-seam__l" style="--i:34">H</b> <b class="pr-seam__l" style="--i:35">B</b><b class="pr-seam__l" style="--i:36">E</b><b class="pr-seam__l" style="--i:37">A</b><b class="pr-seam__l" style="--i:38">C</b><b class="pr-seam__l" style="--i:39">H</b> <b class="pr-seam__l" style="--i:40">B</b><b class="pr-seam__l" style="--i:41">E</b><b class="pr-seam__l" style="--i:42">A</b><b class="pr-seam__l" style="--i:43">C</b><b class="pr-seam__l" style="--i:44">H</b> <b class="pr-seam__l" style="--i:45">B</b><b class="pr-seam__l" style="--i:46">E</b><b class="pr-seam__l" style="--i:47">A</b><b class="pr-seam__l" style="--i:48">C</b><b class="pr-seam__l" style="--i:49">H</b> </span></div>
+      <i class="pr-seam__skull pr-seam__skull--a"><svg viewBox="0 0 40 46"><path d="M20 2C9 2 3 9.5 3 18c0 5.5 2.6 9.6 6 12v6c0 2 1.5 3.5 3.5 3.5h15c2 0 3.5-1.5 3.5-3.5v-6c3.4-2.4 6-6.5 6-12C37 9.5 31 2 20 2Z"/><circle cx="13.5" cy="19" r="5"/><circle cx="26.5" cy="19" r="5"/><path d="M20 25.5l-2.6 4.3h5.2ZM15 33.5v6M20 33.5v6M25 33.5v6M11.5 33.5h17"/><path class="pr-seam__goggle" d="M5 13h30a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-6-4-6 4H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z"/><path class="pr-seam__tube" d="M38 20h4V-10a4 4 0 0 0-4-4h-3"/></svg><b class="pr-seam__bub"></b><b class="pr-seam__bub"></b><b class="pr-seam__bub"></b><b class="pr-seam__bub"></b></i>
+      <i class="pr-seam__skull pr-seam__skull--b"><svg viewBox="0 0 40 46"><path d="M20 2C9 2 3 9.5 3 18c0 5.5 2.6 9.6 6 12v6c0 2 1.5 3.5 3.5 3.5h15c2 0 3.5-1.5 3.5-3.5v-6c3.4-2.4 6-6.5 6-12C37 9.5 31 2 20 2Z"/><circle cx="13.5" cy="19" r="5"/><circle cx="26.5" cy="19" r="5"/><path d="M20 25.5l-2.6 4.3h5.2ZM15 33.5v6M20 33.5v6M25 33.5v6M11.5 33.5h17"/><path class="pr-seam__goggle" d="M5 13h30a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-6-4-6 4H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z"/><path class="pr-seam__tube" d="M38 20h4V-10a4 4 0 0 0-4-4h-3"/></svg><b class="pr-seam__bub"></b><b class="pr-seam__bub"></b><b class="pr-seam__bub"></b><b class="pr-seam__bub"></b></i>
     </div></div>
 
     <!-- 02 THE DETAILS -->
     <section class="pr pr-detail" id="details" data-theme="noche">
       <div class="pr-grid">
         <figure class="pr-photo">
+          <svg class="pr-gulls" viewBox="0 0 200 80" aria-hidden="true"><path d="M20 40q10-12 20 0q10-12 20 0"/><path d="M90 20q7-9 14 0q7-9 14 0"/><path d="M140 50q8-10 16 0q8-10 16 0"/></svg>
           <div class="pr-torn pr-torn--sq" data-torn="21"><img decoding="async" src="assets/img/eno/sunset-house.jpg" alt="夕焼けの浜辺に建つ、MIGO の看板の海の家" loading="lazy" data-pr-zoom style="object-position:50% 55%"></div>
-          <div class="stamp stamp--detail" aria-hidden="true">
+          <div class="stamp stamp--detail stamp--ring" aria-hidden="true">
             <svg viewBox="0 0 100 100">
-              <defs><path id="stampc2" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-              <circle cx="50" cy="50" r="49" fill="#ff8c00"/>
-              <text font-family="DM Mono" font-size="8.2" letter-spacing="2.6" fill="#15120f"><textPath href="#stampc2">DÍA DE MUERTOS · ENOSHIMA · </textPath></text>
-              <use href="#i-calavera" x="30" y="30" width="40" height="40"/>
+              <defs><path id="stampc2" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs>
+              <circle cx="50" cy="50" r="38" stroke="#fff8ec" stroke-width="22"/>
+              <circle cx="50" cy="50" r="38" stroke="#ff4d4d" stroke-width="22" stroke-dasharray="29.8 29.8" transform="rotate(-22 50 50)"/>
+              <circle cx="50" cy="50" r="49" stroke="#1d1030" stroke-width="1.6"/><circle cx="50" cy="50" r="27" stroke="#1d1030" stroke-width="1.6"/>
+              <path d="M50 1q6 8 0 16M99 50q-8 6-16 0M50 99q-6-8 0-16M1 50q8-6 16 0" fill="none" stroke="#e8d3a8" stroke-width="3"/>
+              <g class="stamp__spin"><text font-family="DM Mono" font-size="7.4" letter-spacing="2.2" fill="#1d1030"><textPath href="#stampc2">PLAYA · ENOSHIMA · MAR · </textPath></text></g>
+              <use href="#i-calavera" x="36" y="36" width="28" height="28"/>
             </svg>
           </div>
-          <div class="pr-print pr-print--detail" data-pr-drop="-2.5"><img decoding="async" src="assets/img/eno/bar-skulls.jpg" alt="カウンターに並ぶボトルと、がいこつのボトル" loading="lazy" style="object-position:50% 60%"></div>
+          <div class="pr-print pr-print--detail" data-pr-drop="-2.5"><img decoding="async" src="assets/img/eno/bar-skulls.jpg" alt="カウンターに並ぶボトルと、がいこつのボトル" loading="lazy" style="object-position:50% 60%"><svg class="pr-star" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3l6 15 16 1.4-12.2 10.4 3.8 15.6L25 37.2 11.4 45.4l3.8-15.6L3 19.4 19 18z" fill="#ff8c5a" stroke="#1d1030" stroke-width="1.4" stroke-linejoin="round"/><g fill="#fff3e0"><circle cx="25" cy="16" r="1.5"/><circle cx="25" cy="25" r="1.8"/><circle cx="17" cy="22" r="1.3"/><circle cx="33" cy="22" r="1.3"/><circle cx="21" cy="31" r="1.3"/><circle cx="29" cy="31" r="1.3"/></g></svg></div>
         </figure>
         <div class="pr-copy">
           <h2 class="pr-big pr-big--sm pr-cream"><span data-split style="display:block">Tacos on</span><span data-split data-delay=".1" style="display:block">the shore</span></h2>
@@ -236,7 +242,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="js/common.js?v=202612182150"></script>
-  <script src="js/tacos.js?v=202612190130"></script>
+  <script src="js/tacos.js?v=202612190145"></script>
   <script src="js/promo-sections.js?v=202612161640"></script>
 </body>
 </html>
