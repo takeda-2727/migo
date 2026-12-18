@@ -656,6 +656,27 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 /* ---------- Daikanyama — hero photo strips (phones only, see the 768px block) ---------- */
 .t-hero__slides, .t-hero__peek, .t-hero__card, .t-hero__logo, .t-hero__gl { display: none; }
+/* PC: the same pieces as the phone hero, laid out across the screen —
+   the turning record logo on the left, the framed photo slideshow on the right with the skeleton peeking over it
+   and the cream card on its top-left corner; the papel string (with its puppets) runs above everything */
+@media (min-width: 769px) {
+  .page-tacos .t-hero { --pc-top: 44vh; --pc-left: 36%; }
+  .page-tacos .t-hero__slides { display: block; position: absolute; z-index: 0; left: var(--pc-left); right: 4%; top: var(--pc-top); bottom: 7vh; overflow: hidden;
+    border: 1.5px solid var(--noche); box-shadow: 0 0 0 6px var(--crema), 0 0 0 7.5px var(--noche), 0 18px 40px rgba(29, 16, 48, .25); }
+  .page-tacos .t-hero__logo { display: block; position: absolute; z-index: 3; left: 6%; top: calc(var(--pc-top) + 1vh); height: min(48vh, 27vw); aspect-ratio: 560 / 688; }
+  .page-tacos .t-hero__logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .page-tacos .t-hero__logo-disc { clip-path: ellipse(49.6% 40.4% at 50% 50.9%); transform-origin: 50% 50.9%; animation: spin 14s linear infinite; }
+  .page-tacos .t-hero__logo-still { -webkit-mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%);
+    mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%); }
+  .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 3; left: calc(var(--pc-left) + (96% - var(--pc-left)) * .56); top: var(--pc-top);
+    width: min(15vw, 30vh); height: auto; transform: translateY(-89%); pointer-events: none; }
+  .page-tacos .t-hero__card { display: flex; flex-direction: column; justify-content: center; position: absolute; z-index: 4;
+    left: calc(var(--pc-left) - 26px); top: calc(var(--pc-top) - 38px); height: 76px; padding: 0 34px; background: var(--crema); color: var(--noche);
+    border: 1.5px solid var(--noche); border-radius: 40px; box-shadow: 0 0 0 5px var(--crema), 0 0 0 6.5px var(--noche); pointer-events: none; }
+  .page-tacos .t-hero__card b { font: 400 26px/1.05 var(--f-script); white-space: nowrap; }
+  .page-tacos .t-hero__card b br { display: none; }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) { .page-tacos .t-hero__logo-disc { animation: none; } }
 /* stacked photos: the current one sits in place, the next waits on the right, the old one leaves to the left */
 .t-hero__slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
 .t-hero__slide.is-on { transform: none; }
@@ -727,9 +748,17 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .pr-seam__row + .pr-seam__row { top: 190px; }
 .pr-seam__row span { display: inline-block; font: 400 clamp(118px, 9vw, 150px)/1 var(--f-blk); color: transparent; -webkit-text-stroke: 2px rgba(255, 248, 225, .75); animation: pr-seam-flow 26s linear infinite; }
 .pr-seam__row + .pr-seam__row span { color: rgba(142, 42, 34, .22); -webkit-text-stroke: 0; animation: pr-seam-back 30s linear infinite; }
+/* big outline skulls in the same cream line as TACOS, behind the words: top-left and bottom-right (above the 02 tear at 260px) */
+.pr-seam__skull { --w: clamp(130px, 12vw, 200px); position: absolute; z-index: -1; width: var(--w); display: block; animation: pr-seam-bob 7s ease-in-out infinite; }
+.pr-seam__skull svg { display: block; width: 100%; overflow: visible; fill: none; stroke: rgba(255, 248, 225, .7); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.pr-seam__skull svg * { vector-effect: non-scaling-stroke; }
+.pr-seam__skull--a { left: 4%; top: 16px; }
+.pr-seam__skull--b { right: 4%; top: calc(252px - var(--w) * 1.15); animation-delay: -3.5s; }
+@media (min-width: 769px) { .pr-seam__skull { --w: clamp(130px, 10vw, 170px); } .pr-seam__skull--a { top: -40px; } .pr-seam__skull--b { top: 150px; } }
+@keyframes pr-seam-bob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
 @keyframes pr-seam-flow { to { transform: translateX(-50%); } }
 @keyframes pr-seam-back { from { transform: translateX(-50%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .pr-seam__row span { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pr-seam__row span, .pr-seam__skull { animation: none !important; } }
 /* wide screens: the 01 print hangs low and the rows run much longer, so drop the seam further and tilt less */
 @media (min-width: 769px) { .pr-table { padding-bottom: calc(clamp(28px, 4vw, 64px) + 300px); } .pr-seam__row { transform: rotate(-2deg); } }
 .pr-detail { --seam2: #F0892E; background-color: var(--pr-dred); color: #F3E6CF; background-image: var(--pr-grain), linear-gradient(var(--seam2) 30px, var(--pr-dred) 480px); } /* 02 starts from the orange 01 ends on, then turns red */
