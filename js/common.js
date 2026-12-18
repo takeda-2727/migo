@@ -450,10 +450,9 @@
       ready().then(done);
       return;
     }
-    // first visit: MIGO bounces in letter by letter, then the screen splits MI | GO (red | blue) to reveal the page
+    // first visit: MIGO bounces in letter by letter, then the screen splits MI | GO (orange | blue) to reveal the page
     const letters = [0, 1, 2, 3].map((i) => loader.querySelectorAll(`.loader__logo span:nth-child(${i + 1})`));
     const halves = loader.querySelectorAll(".loader__half");
-    gsap.set(halves, { backgroundColor: "#15120f" });
     // start the bounce only once the logo font is in (capped), so MIGO never shows in a fallback serif
     const logoFont = document.fonts
       ? Promise.race([document.fonts.load('1em "Shrikhand"', "MIGO").catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
@@ -469,8 +468,7 @@
       intro.progress(1);
       gsap.timeline()
         .to(loader.querySelectorAll(".loader__logo"), { scale: 1.06, duration: 0.18, ease: "power2.out" })
-        .to(halves[0], { backgroundColor: "#d8432c", duration: 0.25, ease: "none" }, "<")
-        .to(halves[1], { backgroundColor: "#0d6a85", duration: 0.25, ease: "none" }, "<")
+        .to(loader.querySelectorAll(".loader__fl"), { opacity: 1, duration: 0.25, ease: "none" }, "<")
         .to(halves[0], { xPercent: -55, duration: 1.1, ease: "expo.inOut" }, "+=.2")
         .to(halves[1], { xPercent: 55, duration: 1.1, ease: "expo.inOut" }, "<")
         .add(done, "-=.7")
