@@ -934,3 +934,27 @@ svg text, svg textPath { font-family: "Zen Antique", serif !important; font-weig
 .page-eno .pr-detail { --seam2: #2a7fb8; --pr-dred: #0a2a4a; background-color: #0a2a4a; }
 .page-eno .pr-menu, .page-eno .footer { background-color: #061a2e; }
 .page-eno .pr-map { background-color: #eef3f5; }
+
+/* ---------- Daikanyama — the record logo opens the shop film ---------- */
+.t-hero__film { all: unset; cursor: pointer; }
+.t-hero__film:focus-visible .t-hero__logo { outline: 2px solid var(--noche); outline-offset: 6px; border-radius: 50%; }
+.film { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 56px 16px;
+  background: rgba(10, 6, 18, .9); opacity: 0; transition: opacity .35s ease; }
+.film[hidden] { display: none; }
+.film.is-open { opacity: 1; }
+.film__video { display: block; width: min(100%, 1100px, calc((100svh - 112px) * 588 / 248)); aspect-ratio: 588 / 248; background: #000;
+  border: 1.5px solid var(--crema); box-shadow: 0 0 0 5px var(--noche), 0 0 0 6.5px var(--crema), 0 30px 80px rgba(0, 0, 0, .5); }
+.film__close { all: unset; position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+  color: var(--crema); font: 400 34px/1 var(--f-body); }
+.film__close:focus-visible { outline: 2px solid var(--crema); border-radius: 50%; }
+/* tap hint: the record hops every few seconds and a blinking "◀ TAP" sits beside it */
+.t-hero__film .t-hero__logo { animation: logoHop 3s ease-in-out infinite; }
+.t-hero__tap { position: absolute; left: 104%; top: 42%; white-space: nowrap; pointer-events: none;
+  font: 400 12px/1 var(--f-body); font-style: normal; color: var(--noche); animation: tapBlink 1.4s ease-in-out infinite; }
+@media (min-width: 769px) { .t-hero__tap { font-size: 16px; left: 102%; top: 46%; } }
+@keyframes logoHop { 0%, 80%, 100% { transform: translateY(0) rotate(0); } 85% { transform: translateY(-10px) rotate(-4deg); } 90% { transform: translateY(0) rotate(2deg); } 95% { transform: translateY(-4px); } }
+@keyframes tapBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .t-hero__film .t-hero__logo, .t-hero__tap { animation: none; } }
+html.film-open, html.film-open body { overflow: hidden; overscroll-behavior: none; }
+.film { overscroll-behavior: contain; touch-action: none; }
+.film__video { touch-action: manipulation; }

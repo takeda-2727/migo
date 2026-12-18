@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Zen+Antique&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612190300">
+  <link rel="stylesheet" href="css/style.css?v=202612190130">
 </head>
 <body class="page-tacos" data-theme="crema">
 
@@ -131,7 +131,7 @@
       <!-- phones only: skeleton peeking over the top edge of the photo slideshow, hands on the edge -->
       <img decoding="async" class="t-hero__peek" src="assets/img/hero-skeleton.webp" width="800" height="724" alt="">
       <!-- phones only: door-sticker logo (record) in the space above the card; links home like the header logo does on PC -->
-      <a href="index.html" aria-label="MIGO トップ"><span class="t-hero__logo"><img decoding="async" class="t-hero__logo-disc" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="MIGO Daikanyama"><img decoding="async" class="t-hero__logo-still" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="" aria-hidden="true"></span></a>
+      <button type="button" class="t-hero__film" aria-label="MIGO Daikanyama のムービーを見る" aria-haspopup="dialog" data-film="assets/video/daikanyama-film.mp4" data-cursor="PLAY"><span class="t-hero__logo"><img decoding="async" class="t-hero__logo-disc" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="MIGO Daikanyama"><img decoding="async" class="t-hero__logo-still" src="assets/img/hero-door-logo.webp" width="560" height="688" alt="" aria-hidden="true"><i class="t-hero__tap" aria-hidden="true">◀ TAP</i></span></button>
       <!-- phones only: cream card from the left edge straddling the frame's top -->
       <span class="t-hero__card" aria-hidden="true"><b>MIGO<br> Daikanyama</b></span>
     </section>
@@ -224,6 +224,12 @@
 
   </main>
 
+  <!-- film player: opens from the record logo in the hero -->
+  <div class="film" role="dialog" aria-modal="true" aria-label="MIGO Daikanyama ムービー" hidden>
+    <button type="button" class="film__close" aria-label="閉じる">×</button>
+    <video class="film__video" controls playsinline preload="none" poster="assets/video/daikanyama-film.jpg"></video>
+  </div>
+
   <footer class="footer" data-theme="noche">
     <p class="footer__big"><span data-split>¡Gracias!</span></p>
     <div class="footer__grid">
@@ -239,7 +245,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="js/common.js?v=202612182150"></script>
-  <script src="js/tacos.js?v=202612190050"></script>
+  <script src="js/tacos.js?v=202612190130"></script>
   <script src="js/promo-sections.js?v=202612161640"></script>
 </body>
 </html>

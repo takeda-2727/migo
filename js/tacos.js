@@ -497,3 +497,31 @@
     scrollTrigger: { trigger: w.closest("p"), start: "top 90%", end: "top 35%", scrub: 0.6 } }));
 })();
 
+
+/* ---------- Daikanyama: the record logo opens the shop film in a dialog ---------- */
+(() => {
+  const btn = document.querySelector(".t-hero__film"), box = document.querySelector(".film");
+  if (!btn || !box) return;
+  const video = box.querySelector("video"), close = box.querySelector(".film__close");
+  const lenis = () => window.MIGO && window.MIGO.lenis;
+  const open = () => {
+    if (!video.src) video.src = btn.dataset.film;
+    box.hidden = false; requestAnimationFrame(() => box.classList.add("is-open"));
+    lenis() && lenis().stop();
+    video.currentTime = 0; video.play().catch(() => {});
+    document.documentElement.classList.add("film-open"); // no page scroll behind the player
+    close.focus({ preventScroll: true });
+  };
+  const shut = () => {
+    video.pause(); box.classList.remove("is-open");
+    setTimeout(() => { box.hidden = true; }, 350);
+    document.documentElement.classList.remove("film-open");
+    lenis() && lenis().start();
+    // the button box itself sits further down the hero: focusing it must not scroll the page there
+    btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", open);
+  close.addEventListener("click", shut);
+  box.addEventListener("click", (e) => { if (e.target === box) shut(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) shut(); });
+})();
