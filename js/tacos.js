@@ -261,12 +261,12 @@
     g.strokeStyle = "#e4007c"; g.lineWidth = 12; g.beginPath(); g.arc(cx, cx, lr - 14, 0, 7); g.stroke();
     g.strokeStyle = "#15120f"; g.lineWidth = 2; g.beginPath(); g.arc(cx, cx, lr - 26, 0, 7); g.stroke();
     g.fillStyle = "#15120f"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = '400 92px "Shrikhand", serif'; g.fillText("MIGO", cx, cx - 34);
-    g.font = '400 30px "Anton", sans-serif'; g.fillText("TACOS · DAIKANYAMA", cx, cx + 46);
-    g.font = '400 17px "DM Mono", monospace'; g.fillText("SIDE A   ·   33⅓ RPM", cx, cx + 86);
+    g.font = '400 92px "Metamorphous", serif'; g.fillText("MIGO", cx, cx - 34);
+    g.font = '400 30px "Zen Antique", serif'; g.fillText("TACOS · DAIKANYAMA", cx, cx + 46);
+    g.font = '400 17px "Zen Antique", serif'; g.fillText("SIDE A   ·   33⅓ RPM", cx, cx + 86);
     // circular text
     const txt = " ✿ DÍA DE MUERTOS ✿ HECHO CON AMOR ✿ TOKYO ✿ TACOS";
-    g.font = '400 15px "DM Mono", monospace';
+    g.font = '400 15px "Zen Antique", serif';
     for (let i = 0; i < txt.length; i++) {
       const a = (i / txt.length) * Math.PI * 2 - Math.PI / 2;
       g.save(); g.translate(cx + Math.cos(a) * (lr - 46), cx + Math.sin(a) * (lr - 46)); g.rotate(a + Math.PI / 2); g.fillText(txt[i], 0, 0); g.restore();

@@ -23,10 +23,10 @@
   --fg: var(--ink);
   --line: color-mix(in srgb, var(--fg) 22%, transparent);
 
-  --f-display: "Anton", "Zen Kaku Gothic New", sans-serif;
-  --f-script: "Shrikhand", "Anton", cursive;
-  --f-body: "Zen Kaku Gothic New", system-ui, sans-serif;
-  --f-mono: "DM Mono", ui-monospace, monospace;
+  --f-display: "Metamorphous", "Zen Antique", serif;
+  --f-script: "Metamorphous", "Zen Antique", serif;
+  --f-body: "Zen Antique", serif;
+  --f-mono: "Zen Antique", serif;
 
   --ease: cubic-bezier(.19, 1, .22, 1);
   --ease-io: cubic-bezier(.77, 0, .175, 1);
@@ -129,7 +129,7 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
 /* the italic glyphs overhang their box (esp. the last O); Safari clips a transformed letter to its box,
    so pad each letter's box sideways and cancel it with negative margins (spacing unchanged) */
 .loader__logo span { display: inline-block; will-change: transform; padding: 0 .12em; margin: 0 -.12em; }
-/* keep MIGO hidden until its font (Shrikhand) is in, so it never flashes in a fallback serif; common.js adds .is-go */
+/* keep MIGO hidden until its font (Metamorphous) is in, so it never flashes in a fallback serif; common.js adds .is-go */
 .loader__logo { opacity: 0; }
 .loader.is-go .loader__logo { opacity: 1; }
 html.is-visited .loader, html.pt-enter .loader { display: none; }
@@ -224,6 +224,10 @@ html.pt-leaving body::after { transition: opacity .3s ease; }
   transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease);
 }
 .header__nav a:hover::after, .header__nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+/* instagram icon beside the page links */
+.header__nav .header__ig { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; }
+.header__nav .header__ig svg { width: 100%; height: 100%; display: block; }
+.header__nav .header__ig::after { display: none; }
 .header__menu { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
 .header__menu span { position: absolute; width: 16px; height: 1.5px; background: currentColor; transition: transform .5s var(--ease); }
 .header__menu span:first-child { transform: translateY(-3px); }
@@ -397,7 +401,7 @@ main, .footer { position: relative; z-index: 1; }
 .grow-word--plain { color: inherit; font-size: calc(1em + .4em * var(--g, 0)); } /* 02 貸切: body-text colour, max 1.4x */
 .sp-br { display: none; }
 @media (max-width: 768px) { .sp-br { display: inline; } } /* phones: start the growing word on its own line so it never jumps */
-#concept p, #private p { font-family: "FOT-筑紫明朝 Pr6N", "FOT-TsukuMin Pr6N", "TsukuMinPr6N-L", "筑紫明朝", "Yu Mincho Light", "YuMincho", "游明朝", "Yu Mincho", serif; font-weight: 300; }
+#concept p, #private p { font-family: "Zen Antique", serif; font-weight: 300; }
 .stamp { position: absolute; right: -36px; top: -36px; width: 140px; height: 140px; z-index: 2; color: var(--ink); }
 .stamp svg { width: 100%; height: 100%; animation: spin 18s linear infinite; }
 
@@ -606,7 +610,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   .page-tacos .t-hero__card { display: flex; flex-direction: column; justify-content: center; position: absolute; z-index: 4; left: 0;
     top: calc(var(--slides-top) - 32px); height: 62px; padding: 0 30px 0 18px; background: var(--crema); color: var(--noche); pointer-events: none;
     border: 1.5px solid var(--noche); border-left: 0; border-radius: 0 32px 32px 0; box-shadow: 0 0 0 4px var(--crema), 0 0 0 5.5px var(--noche); }
-  /* the header logo, set in the card (same Shrikhand face) on two lines so the card stays clear of the skeleton */
+  /* the header logo, set in the card (same face as the loader) on two lines so the card stays clear of the skeleton */
   .page-tacos .t-hero__card b { font: 400 20px/1.05 var(--f-script); white-space: nowrap; }
   /* skeleton peeking over the slideshow: the poncho hem (89% down the image) sits on the slideshow top, the hands hang over it */
   .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 5; right: 2%; top: var(--slides-top); transform: translateY(-89%); width: 46%; height: auto; pointer-events: none; }
@@ -672,7 +676,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .page-tacos {
   --pr-cream: #F1EAD5; --pr-ink: #1D1B18; --pr-red: #B0262A; --pr-green: #2E7A55; --pr-mint: #BFE2CF;
   --pr-dred: #A82B2B; --pr-gold: #E7A55E; --pr-lime: #DCEB4A; --pr-yellow: #E6DC1E; --pr-blue: #1F4BAA; --pr-teal: #2E6E5A;
-  --f-blk: "Archivo Black", "Anton", sans-serif; --f-arc: "Archivo", sans-serif; --f-scr: "Great Vibes", cursive;
+  --f-blk: "Metamorphous", "Zen Antique", serif; --f-arc: "Zen Antique", serif; --f-scr: "Metamorphous", "Zen Antique", serif;
   --pr-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .pr { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 64px) clamp(20px, 4.4vw, 84px); color: var(--pr-ink); background-image: var(--pr-grain); }
@@ -718,10 +722,10 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .pr-big--intro { font-size: clamp(44px, 5.4vw, 96px); }
 .pr-big--sm { font-size: clamp(34px, 3.6vw, 68px); line-height: 1; }
 .pr-intro-text { margin: 0 0 1.6em; max-width: 30em; }
-.pr-intro-text p { margin: 0 0 .9em; font: 300 clamp(15px, 1.25vw, 17px)/2.1 "FOT-筑紫明朝 Pr6N", "FOT-TsukuMin Pr6N", "TsukuMinPr6N-L", "筑紫明朝", "Yu Mincho Light", "YuMincho", "游明朝", "Yu Mincho", serif; }
+.pr-intro-text p { margin: 0 0 .9em; font: 300 clamp(15px, 1.25vw, 17px)/2.1 "Zen Antique", serif; }
 /* 01 / 02 intro text: no motion, larger and stronger (regular-weight mincho, no Light faces) */
 .pr-intro-text--plain { max-width: 32em; }
-.pr-intro-text--plain p { font: 500 clamp(17px, 1.45vw, 20px)/2 "FOT-筑紫明朝 Pr6N", "FOT-TsukuMin Pr6N", "筑紫明朝", "YuMincho", "游明朝", "Yu Mincho", serif; color: #111; }
+.pr-intro-text--plain p { font: 500 clamp(17px, 1.45vw, 20px)/2 "Zen Antique", serif; color: #111; }
 .pr-detail .pr-intro-text--plain p { color: #FFF6E6; } /* 02 sits on red: light text */
 .pr-script { margin: .1em 0 .35em; font-family: var(--f-scr); font-size: clamp(40px, 5.2vw, 84px); line-height: 1.1; }
 .pr-rule { border: 0; height: 2px; background: currentColor; margin: 0 0 1.1em; max-width: 420px; }
@@ -746,7 +750,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .pr-end__kicker { color: #B03A3A; padding-bottom: 14px; border-bottom: 2px solid #B03A3A; }
 .pr-end__title { margin: .2em 0 0; font: 400 clamp(90px, 13vw, 230px)/.9 var(--f-blk); color: #1F2A24; }
 .pr-end__sub { margin: .2em 0 0; font: 700 clamp(26px, 3.2vw, 52px)/1 var(--f-arc); letter-spacing: .16em; color: #1F2A24; }
-.pr-end__jp { margin: 1.2em 0 0; font: 300 clamp(22px, 2.6vw, 46px)/1.3 "FOT-筑紫明朝 Pr6N", "FOT-TsukuMin Pr6N", "TsukuMinPr6N-L", "筑紫明朝", "Yu Mincho Light", "YuMincho", "游明朝", "Yu Mincho", serif; letter-spacing: .14em; color: #1F2A24; }
+.pr-end__jp { margin: 1.2em 0 0; font: 300 clamp(22px, 2.6vw, 46px)/1.3 "Zen Antique", serif; letter-spacing: .14em; color: #1F2A24; }
 .pr-end__foot { margin-top: 3em; color: #6E8475; }
 
 /* ---------- mobile ---------- */
@@ -790,7 +794,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 /* ACCESS / MAP */
 .pr-map { background-color: var(--pr-cream); }
 .pr-map__grid { display: grid; grid-template-columns: .8fr 1.4fr; gap: clamp(24px, 4vw, 72px); align-items: center; margin: clamp(32px, 4vw, 64px) 0 clamp(16px, 2vw, 32px); }
-.pr-map__addr { margin: 14px 0 28px; font: 300 clamp(18px, 1.8vw, 26px)/1.8 "FOT-筑紫明朝 Pr6N", "FOT-TsukuMin Pr6N", "TsukuMinPr6N-L", "筑紫明朝", "Yu Mincho Light", "YuMincho", "游明朝", "Yu Mincho", serif; }
+.pr-map__addr { margin: 14px 0 28px; font: 300 clamp(18px, 1.8vw, 26px)/1.8 "Zen Antique", serif; }
 .pr-map__frame { aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
 .pr-map__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 768px) { .pr-map__grid { grid-template-columns: 1fr; } .pr-map__frame { aspect-ratio: 4 / 5; } }
@@ -811,3 +815,10 @@ video::-webkit-media-controls-overlay-play-button,
 video::-webkit-media-controls-play-button,
 video::-webkit-media-controls-panel,
 video::-webkit-media-controls { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none; }
+
+/* ---------- site-wide typeface ----------
+   Zen Antique carries all running text, labels, buttons and the English / numbers inside them;
+   Metamorphous is kept for the big display words (titles, MIGO) through --f-display / --f-script / --f-blk / --f-scr.
+   both come in one weight only, so everything is set at 400 with natural spacing */
+body, body *:not(svg):not(svg *) { font-weight: 400 !important; letter-spacing: normal !important; }
+svg text, svg textPath { font-family: "Zen Antique", serif !important; font-weight: 400 !important; }

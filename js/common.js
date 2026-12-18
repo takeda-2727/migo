@@ -396,7 +396,7 @@
     const loader = document.getElementById("loader");
     const visited = sessionStorage.getItem("migo-visited") === "1";
     // fonts.ready alone can resolve before the web fonts have even been requested: ask for them explicitly
-    const FAMILIES = ["Shrikhand", "Anton", "DM Mono", "Zen Kaku Gothic New", "Archivo Black", "Great Vibes", "Noto Sans JP"];
+    const FAMILIES = ["Metamorphous", "Zen Antique"];
     const fontsReady = document.fonts
       ? Promise.all(FAMILIES.map((f) => document.fonts.load(`1em "${f}"`).catch(() => {}))).then(() => document.fonts.ready)
       : Promise.resolve();
@@ -455,7 +455,7 @@
     const halves = loader.querySelectorAll(".loader__half");
     // start the bounce only once the logo font is in (capped), so MIGO never shows in a fallback serif
     const logoFont = document.fonts
-      ? Promise.race([document.fonts.load('1em "Shrikhand"', "MIGO").catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
+      ? Promise.race([document.fonts.load('1em "Metamorphous"', "MIGO").catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
       : Promise.resolve();
     const intro = gsap.timeline({ paused: true, delay: 0.05 });
     letters.forEach((pair, i) => {

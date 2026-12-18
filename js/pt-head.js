@@ -66,8 +66,8 @@
       d.classList.add("pt-fonts");
       Promise.race([
         Promise.all([
-          document.fonts.load('1em "' + (th.script ? "Shrikhand" : "Anton") + '"', th.title),
-          document.fonts.load('12px "DM Mono"', th.kicker),
+          document.fonts.load('1em "Metamorphous"', th.title),
+          document.fonts.load('12px "Zen Antique"', th.kicker),
         ]),
         new Promise(function (r) { setTimeout(r, 1200); }),
       ]).then(show, show);
