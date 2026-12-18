@@ -105,7 +105,7 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
 /* ---------- loader (first visit per session) ---------- */
 .loader { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
 /* two halves share one centred logo; each clips its own side so the split cuts MI | GO */
-/* film look: dark warm ground with orange / pink light leaks, moving grain, flickering vignette */
+/* film look: dark warm ground with orange / pink light leaks, still grain, vignette (no jitter) */
 .loader__half {
   position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
   background:
@@ -114,14 +114,12 @@ body[data-theme="dark"]::after, body[data-theme="sea"]::after { display: none; }
     radial-gradient(ellipse at 50% 50%, #241a14 0%, #0c0806 75%);
   color: #f6ead2; will-change: transform;
 }
-.loader__half::after { content: ""; position: absolute; inset: -60px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%20.97%20%200%200%200%200%20.9%20%200%200%200%20.35%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"); animation: loaderGrain .5s steps(4) infinite; }
-.loader__half::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 120px rgba(0, 0, 0, .75); animation: loaderFlicker .18s infinite; }
+.loader__half::after { content: ""; position: absolute; inset: -60px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%20.97%20%200%200%200%200%20.9%20%200%200%200%20.35%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"); }
+.loader__half::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 120px rgba(0, 0, 0, .75); }
 /* the colour each half flashes to before the split (common.js fades it in) */
 .loader__fl { position: absolute; inset: 0; opacity: 0; }
 .loader__half--a .loader__fl { background: #e8641c; }
 .loader__half--b .loader__fl { background: #0d6a85; }
-@keyframes loaderGrain { 25% { transform: translate(-30px, 20px); } 50% { transform: translate(20px, -30px); } 75% { transform: translate(-10px, -10px); } }
-@keyframes loaderFlicker { 50% { opacity: .9; } }
 .loader__half--a { clip-path: inset(0 calc(50% - 1px) 0 0); } /* the halves overlap by 2px so no hairline of the page shows down the middle */
 .loader__half--b { clip-path: inset(0 0 0 calc(50% - 1px)); }
 .loader__logo {
