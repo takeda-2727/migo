@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Archivo+Black&family=Archivo:wdth,wght@62..125,400..900&family=Great+Vibes&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612161720">
+  <link rel="stylesheet" href="css/style.css?v=202612182050">
 </head>
 <body class="page-tacos" data-theme="crema">
 
@@ -135,27 +135,10 @@
       <span class="t-hero__card" aria-hidden="true"><b>MIGO<br>Daikanyama</b></span>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="tapes" aria-hidden="true">
-      <div class="marquee tape tape--a">
-        <div class="marquee__track">
-          <span class="marquee__item">Tacos <svg><use href="#i-calavera"/></svg></span>
-          <span class="marquee__item">MIGO Daikanyama <svg><use href="#i-flor"/></svg></span>
-          <span class="marquee__item">Music <svg><use href="#i-calavera"/></svg></span>
-        </div>
-      </div>
-      <div class="marquee tape tape--b" data-reverse="1" data-speed=".8">
-        <div class="marquee__track">
-          <span class="marquee__item">Tacos ✿ MIGO Daikanyama ✿ Music ✿</span>
-        </div>
-      </div>
-    </div>
-
     <!-- ===== PROMO STORY — scenes from the MIGO promo, rebuilt as real sections ===== -->
 
     <!-- 01 THE TABLE -->
     <section class="pr pr-table" id="table">
-      <header class="pr-head"><span>MIGO / DAIKANYAMA</span><span>01&nbsp;&nbsp;&nbsp;THE TABLE</span></header>
       <div class="pr-grid">
         <figure class="pr-photo">
           <div class="pr-torn" data-torn="11"><img src="assets/promo/table.jpg" alt="タコス、ナチョス、サラダ、ポテトが並ぶMIGOのテーブル" loading="lazy" data-pr-zoom></div>
@@ -164,7 +147,6 @@
         </figure>
         <div class="pr-copy">
           <h2 class="pr-big pr-big--intro pr-red"><span data-split style="display:block">Introduction</span><span data-split data-delay=".1" style="display:block">to MIGO</span></h2>
-          <p class="pr-script pr-green" data-fade data-delay=".2">Buen provecho</p>
           <hr class="pr-rule" data-fade data-delay=".25">
           <div class="pr-intro-text pr-intro-text--plain">
             <p>代官山のキャッスルストリートにある、10席だけのメキシカン「MIGO Daikanyama」。</p>
@@ -174,9 +156,14 @@
       </div>
     </section>
 
+    <!-- big outline words drifting across the 01 → 02 seam (decoration) -->
+    <div class="pr-seam" aria-hidden="true"><div class="pr-seam__in">
+      <div class="pr-seam__row"><span>TACOS TACOS TACOS TACOS TACOS TACOS TACOS TACOS TACOS TACOS </span></div>
+      <div class="pr-seam__row"><span>MUSIC MUSIC MUSIC MUSIC MUSIC MUSIC MUSIC MUSIC MUSIC MUSIC </span></div>
+    </div></div>
+
     <!-- 02 THE DETAILS -->
     <section class="pr pr-detail" id="details" data-theme="noche">
-      <header class="pr-head"><span>MIGO / THE DETAILS</span><span>02&nbsp;&nbsp;&nbsp;TAKE A CLOSER LOOK</span></header>
       <div class="pr-grid">
         <figure class="pr-photo">
           <div class="pr-torn pr-torn--sq" data-torn="21"><img src="assets/promo/door_logo.jpg" alt="MIGO Daikanyama の入口。ガラス扉にレコード型のロゴ" loading="lazy" data-pr-zoom style="object-position:50% 35%"></div>
@@ -192,14 +179,13 @@
         </figure>
         <div class="pr-copy">
           <h2 class="pr-big pr-big--sm pr-cream"><span data-split style="display:block">Your own space,</span><span data-split data-delay=".1" style="display:block">your own music</span></h2>
-          <p class="pr-script pr-gold" data-fade data-delay=".2">the good stuff</p>
           <hr class="pr-rule" data-fade data-delay=".25">
           <div class="pr-intro-text pr-intro-text--plain">
             <p>店内は貸切もOK。貸切なら好きな音楽を流して、誰にも邪魔されない自分たちだけの空間で、美味しいタコスとお酒を楽しめます。</p>
             <p>誕生日や打ち上げ、仲間内のパーティーにぜひ。</p>
           </div>
           <div class="btn-row">
-            <a class="btn btn--rosa" href="tel:07091623535" data-fade data-delay=".36" data-magnetic>Call 070-9162-3535
+            <a class="btn btn--rosa" href="tel:07091623535" data-fade data-delay=".36" data-magnetic>電話する　070-9162-3535
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             <a class="btn btn--rosa" href="https://www.instagram.com/migo_daikanyama/" target="_blank" rel="noopener" data-fade data-delay=".4" data-magnetic>Instagram
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".5" fill="currentColor" stroke="none"/></svg></a>
@@ -210,7 +196,6 @@
 
     <!-- MENU -->
     <section class="pr pr-menu" id="menu" data-theme="noche" aria-label="Menu">
-      <header class="pr-head"><span>MIGO / MENU</span><span>1 DRINK PER PERSON&nbsp;&nbsp;/&nbsp;&nbsp;1ドリンク制</span></header>
       <div class="pr-menu__list">
         <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_1_tacos.jpg" alt="MENU — TACOS：Suadero（ビーフ）700円、Carnitas（ポーク）500円、Chicken（チキン）500円、Ajillo（アヒージョ）600円、Birria（ビリア・2pc）1,400円、Daily Special（日替わり）700円" loading="lazy" width="2480" height="1446"></figure>
         <figure class="pr-menu__card" data-fade><img src="assets/promo/menu_2_others.jpg" alt="OTHERS：Burrito（ブリトー）1,100円、Quesadilla（ケサディーヤ）900円（チーズのみ900円／トッピング：ハラペーニョ+300円・メープルシロップ+200円）、Taco Rice（タコライス）1,200円、Birria Noodles（ビリアラーメン）800円、Dorilocos（ドリロコス）900円" loading="lazy" width="2480" height="947"></figure>
@@ -220,13 +205,11 @@
 
     <!-- ACCESS / MAP -->
     <section class="pr pr-map" id="access" aria-label="Access">
-      <header class="pr-head"><span>MIGO / ACCESS</span><span>CASTLE STREET, DAIKANYAMA</span></header>
       <div class="pr-map__grid">
         <div class="pr-map__info">
-          <p class="pr-label" data-fade>FIND US</p>
           <p class="pr-map__addr" data-fade data-delay=".1">〒150-0034<br>東京都渋谷区代官山町13-8</p>
           <div class="btn-row" data-fade data-delay=".2">
-            <a class="btn btn--rosa" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E4%BB%A3%E5%AE%98%E5%B1%B1%E7%94%BA13-8" target="_blank" rel="noopener" data-magnetic>Google Maps
+            <a class="btn btn--rosa" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E4%BB%A3%E5%AE%98%E5%B1%B1%E7%94%BA13-8" target="_blank" rel="noopener" data-magnetic>地図を見る
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
@@ -258,7 +241,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="js/common.js?v=202612161640"></script>
-  <script src="js/tacos.js?v=202612161640"></script>
+  <script src="js/tacos.js?v=202612182020"></script>
   <script src="js/promo-sections.js?v=202612161640"></script>
 </body>
 </html>

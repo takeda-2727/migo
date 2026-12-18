@@ -96,6 +96,124 @@
 
 
   /* =========================================================
+     Phones: hero ground drawn in WebGL — the same marigold → sub-colour gradient,
+     paper grain and rays as the CSS background, with light pulses running out
+     along the rays from behind the skeleton. The CSS background stays underneath
+     as the fallback (no WebGL / not a phone).
+     ========================================================= */
+  (() => {
+    const bg = document.querySelector(".page-tacos .t-hero__bg");
+    if (!bg) return;
+    const cv = document.createElement("canvas");
+    cv.className = "t-hero__gl";
+    cv.setAttribute("aria-hidden", "true");
+    const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    if (!gl) return;
+    const css = getComputedStyle(bg); // the hero colours are defined on the page, not on :root
+    const rgb = (v) => {
+      const h = css.getPropertyValue(v).trim().replace("#", "");
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    };
+    const FRAG = `
+      precision mediump float;
+      uniform vec2 R; uniform float T; uniform float D; uniform vec3 MAIN; uniform vec3 SUB;
+      const vec3 INK = vec3(.11, .06, .19);
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      void main() {
+        float y = 1. - gl_FragCoord.y / R.y;
+        vec3 c = mix(MAIN, SUB, smoothstep(.10, .95, y));
+        vec2 p = gl_FragCoord.xy - vec2(.72 * R.x, .78 * R.y);           // rays start behind the skeleton (72% across, 22% down)
+        float f = fract(atan(p.y, p.x) / 6.28318 * 30.);                 // 30 rays
+        float ray = smoothstep(0., .06, f) * (1. - smoothstep(.44, .5, f));
+        float pulse = .45 + .55 * pow(.5 + .5 * sin(length(p) / R.y * 14. - T * 2.2), 3.);
+        c = mix(c, vec3(1.), ray * .26 * pulse);
+        c = mix(c, INK, hash(floor(gl_FragCoord.xy / D)) * .22);          // paper grain
+        gl_FragColor = vec4(c, 1.);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = (n) => gl.getUniformLocation(pr, n);
+    gl.uniform3fv(u("MAIN"), rgb("--hero-main"));
+    gl.uniform3fv(u("SUB"), rgb("--hero-sub"));
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    gl.uniform1f(u("D"), dpr);
+    bg.prepend(cv);
+    document.documentElement.classList.add("hero-gl");
+
+    // 01 carries the hero's grain on below the seam: draw the very same grain once with this context,
+    // read it back and hand it to the page (01 and 02 use it) as a repeating background (--hero-grain, css/style.css)
+    const table = document.querySelector(".page-tacos .pr-table");
+    let grainDone = false;
+    const grainTile = () => {
+      if (grainDone || !table) return;
+      grainDone = true;
+      const GF = `precision mediump float; uniform float D;
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        void main() { gl_FragColor = vec4(hash(floor(gl_FragCoord.xy / D)) * .22, 0., 0., 1.); }`;
+      const gp = gl.createProgram();
+      gl.attachShader(gp, sh(gl.VERTEX_SHADER, "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }"));
+      gl.attachShader(gp, sh(gl.FRAGMENT_SHADER, GF));
+      gl.bindAttribLocation(gp, loc, "p");
+      gl.linkProgram(gp);
+      if (!gl.getProgramParameter(gp, gl.LINK_STATUS)) return;
+      const W = Math.round(bg.clientWidth * dpr), H = Math.round(bg.clientHeight * dpr), h = Math.min(H, 512);
+      cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+      gl.useProgram(gp);
+      gl.uniform1f(gl.getUniformLocation(gp, "D"), dpr);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const px = new Uint8Array(W * h * 4);
+      gl.readPixels(0, 0, W, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      gl.useProgram(pr);
+      const c2 = document.createElement("canvas");
+      c2.width = W; c2.height = h;
+      const g2 = c2.getContext("2d"), img = g2.createImageData(W, h);
+      for (let i = 0; i < px.length; i += 4) { // ink (#1d1030-ish INK of the shader) at the grain's strength
+        img.data[i] = 28; img.data[i + 1] = 15; img.data[i + 2] = 48; img.data[i + 3] = px[i];
+      }
+      g2.putImageData(img, 0, 0);
+      c2.toBlob((b) => {
+        if (!b) return;
+        document.body.style.setProperty("--hero-grain", `url(${URL.createObjectURL(b)})`);
+        document.body.style.setProperty("--hero-grain-size", `${W / dpr}px ${h / dpr}px`);
+      });
+    };
+
+    const t0 = performance.now();
+    let raf = 0, inView = true;
+    const draw = () => {
+      const W = Math.round(bg.clientWidth * dpr), H = Math.round(bg.clientHeight * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+      gl.uniform2f(u("R"), W, H);
+      gl.uniform1f(u("T"), reduce ? 0 : (performance.now() - t0) / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const loop = () => { draw(); raf = requestAnimationFrame(loop); };
+    const mq = matchMedia("(max-width: 768px)");
+    // run only on phones, while the hero is on screen and the tab is visible (one still frame with reduced motion)
+    const update = () => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (!mq.matches) return;
+      grainTile();
+      if (reduce) { draw(); return; }
+      if (inView && !document.hidden) loop();
+    };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; update(); }).observe(bg);
+    document.addEventListener("visibilitychange", update);
+    mq.addEventListener("change", update);
+    update();
+  })();
+
+  /* =========================================================
      WebGL — spinning 3D vinyl (amanation cube behaviour:
      overshoot scale-in + full spin, sin float, drag to rotate)
      ========================================================= */

@@ -507,7 +507,8 @@ main, .footer { position: relative; z-index: 1; }
   --rosa-mx: #e4007c; --cempa: #ff8c00; --vela: #ffc93c; --turquesa: #14b1a4; --hueso: #f5ead6;
   --cream: var(--hueso); --paper: var(--hueso);
   --crema: #f3ead6; /* card + photo-frame cream */
-  --hero-main: #ffc93c; /* marigold: hero / header / page ground (sub colour still to be decided) */
+  --hero-main: #ffc93c; /* marigold: hero / header / page ground */
+  --hero-sub: #14b1a4; /* sub colour: turquoise (trial: ⑧ gradient, client still deciding) */
   --chili: var(--rosa-mx); --marigold: var(--cempa); --rosa: var(--rosa-mx);
   --bg: #fff;
   --line: color-mix(in srgb, var(--fg) 22%, transparent);
@@ -532,16 +533,6 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 .t-hero__glow { position: absolute; inset: auto 0 0 0; height: 55%; background: radial-gradient(60% 80% at 50% 100%, rgba(255, 140, 0, .28), transparent 70%); pointer-events: none; }
 .page-tacos .t-hero__title { color: var(--hueso); text-shadow: 0 .03em 0 var(--rosa-mx), 0 .06em 0 #0b0612; }
 .page-tacos .t-hero__title small { color: var(--vela); }
-
-/* crossing tapes (two tilted marquees) */
-.tapes { position: relative; height: clamp(150px, 20vw, 260px); overflow-x: clip; overflow-y: visible; display: grid; place-items: center; margin: clamp(20px, 4vh, 48px) 0; }
-.tape { position: absolute; left: -5%; right: -5%; border: 0; padding: 10px 0; }
-.tape .marquee__item { font-size: clamp(34px, 5.4vw, 84px); }
-.tape .marquee__item svg { width: .9em; height: .9em; }
-.tape--a { background: var(--rosa-mx); color: var(--hueso); transform: rotate(-4deg); z-index: 2; box-shadow: 0 18px 40px -18px rgba(29, 16, 48, .6); }
-.tape--a .marquee__item i { color: var(--vela); }
-.tape--b { background: var(--noche); color: var(--cempa); transform: rotate(3deg); }
-.tape--b .marquee__item { font-family: var(--f-mono); font-size: clamp(14px, 1.4vw, 20px); letter-spacing: .3em; padding: 8px 0; }
 
 /* concept / cards / bars */
 .page-tacos .stamp svg circle { fill: var(--cempa); }
@@ -569,7 +560,6 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 @media (max-width: 768px) {
   .section { padding: 72px var(--gutter); }
   .page-tacos .t-menu { padding: 64px 0; }
-  .tapes { margin: 8px 0; height: 140px; }
 
   /* hero: record + marigold sun share one centre; text stacks at the bottom */
   .page-tacos .t-hero__rays, .page-tacos .t-hero__sun { left: 50%; top: 36%; }
@@ -582,11 +572,19 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   /* slideshow top: low enough that the whole skeleton (hat included) fits under the header —
      skeleton above the edge = 46vw wide × 724/800 tall × 89% ≈ 37.1vw */
   .page-tacos .t-hero { --slides-top: max(32%, calc(var(--header-h) + 37.1vw + 24px)); }
-  /* faint diagonal hatching behind the framed slideshow, carried up through the header (both start at y = 0, so the lines meet) */
-  .page-tacos .t-hero__bg, .page-tacos .header { background-image: repeating-linear-gradient(-45deg, rgba(29, 16, 48, .07) 0 1px, transparent 1px 9px); }
-  /* framed slideshow: thin line, cream gap, thin line */
-  .page-tacos .t-hero__slides { display: block; position: absolute; left: 16px; right: 16px; top: var(--slides-top); height: 44%; z-index: 0; overflow: hidden;
-    border: 1.5px solid var(--noche); box-shadow: 0 0 0 5px var(--crema), 0 0 0 6.5px var(--noche); }
+  /* marigold at the top fading into the sub colour toward the flags; the header shows the top slice of the same picture (both start at y = 0) */
+  /* on top of it: fine paper grain + faint white rays fanning out from behind the skeleton */
+  .page-tacos .t-hero__bg, .page-tacos .header {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.11%20%200%200%200%200%20.06%20%200%200%200%200%20.19%20%200%200%200%20.28%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"),
+      repeating-conic-gradient(from 0deg at 72% 22%, rgba(255, 255, 255, .16) 0 6deg, transparent 6deg 12deg),
+      linear-gradient(var(--hero-main) 10%, var(--hero-sub) 95%);
+    background-size: 160px 160px, 100% 100svh, 100% 100svh; background-repeat: repeat, no-repeat, no-repeat; background-position: 0 0; }
+  /* WebGL version of that ground, with light running out along the rays (js/tacos.js); the header goes see-through so the bar shows the same moving picture */
+  .page-tacos .t-hero__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-gl .page-tacos .header { background: none; }
+  /* slideshow runs edge to edge; the frame (thin line, cream gap, thin line) stays on the top and bottom only */
+  .page-tacos .t-hero__slides { display: block; position: absolute; left: 0; right: 0; top: var(--slides-top); height: 44%; z-index: 0; overflow: hidden;
+    border-block: 1.5px solid var(--noche); box-shadow: 0 -5px 0 var(--crema), 0 5px 0 var(--crema), 0 -6.5px 0 var(--noche), 0 6.5px 0 var(--noche); }
   /* papel picado hangs just below the framed slideshow instead of under the header */
   .page-tacos .t-hero .papel { top: calc(var(--slides-top) + 44% + 20px); }
   /* door-sticker logo: from the top of the screen down to just above the card, left side (the skeleton has the right).
@@ -621,7 +619,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 
 /* ---------- Daikanyama — hero photo strips (phones only, see the 768px block) ---------- */
-.t-hero__slides, .t-hero__peek, .t-hero__card, .t-hero__logo { display: none; }
+.t-hero__slides, .t-hero__peek, .t-hero__card, .t-hero__logo, .t-hero__gl { display: none; }
 /* stacked photos: the current one sits in place, the next waits on the right, the old one leaves to the left */
 .t-hero__slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
 .t-hero__slide.is-on { transform: none; }
@@ -649,6 +647,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 /* phones: no header logo (the door-sticker logo in the hero links home) and no menu button —
    the two page links sit on the right of the header from the start */
 @media (max-width: 768px) {
+  .page-tacos .header { position: absolute; } /* phones: the bar scrolls away with the hero instead of staying pinned */
   .page-tacos .header__logo, .page-tacos .header__menu { display: none; }
   .page-tacos .header__nav { display: flex; margin-left: auto; gap: 16px; }
   .page-tacos .header__nav a { font-size: 11px; }
@@ -667,7 +666,37 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 }
 .pr { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 64px) clamp(20px, 4.4vw, 84px); color: var(--pr-ink); background-image: var(--pr-grain); }
 .pr-table, .pr-end { background-color: var(--pr-cream); }
-.pr-detail { background-color: var(--pr-dred); color: #F3E6CF; }
+.pr-table { --seam: var(--hero-main); --seam2: #F0892E; background-color: #FFE9AE; /* pale marigold */ background-image: var(--pr-grain), linear-gradient(transparent calc(100% - 320px), var(--seam2) 100%), linear-gradient(var(--seam) 30px, color-mix(in srgb, var(--seam) 55%, transparent) 9%, color-mix(in srgb, var(--seam) 25%, transparent) 20%, color-mix(in srgb, var(--seam) 8%, transparent) 32%, transparent 42%);
+  padding-bottom: calc(clamp(28px, 4vw, 64px) + 190px); } /* room at the bottom for the colour to turn orange before 02, and for the drifting words (.pr-seam) */ /* the colour at the bottom of the hero bleeds down into the cream (marigold on desktop, turquoise on phones) */
+/* phones: 01 picks up from the bottom of the hero */
+@media (max-width: 768px) {
+  .page-tacos .pr-table { --seam: var(--hero-sub); /* plus the hero's grain over the whole section: the very tile the hero shader draws (js/tacos.js), CSS grain if no WebGL */
+    background-image: var(--hero-grain, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.11%20%200%200%200%200%20.06%20%200%200%200%200%20.19%20%200%200%200%20.28%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E")), linear-gradient(transparent calc(100% - 320px), var(--seam2) 100%), linear-gradient(var(--seam) 30px, color-mix(in srgb, var(--seam) 55%, transparent) 9%, color-mix(in srgb, var(--seam) 25%, transparent) 20%, color-mix(in srgb, var(--seam) 8%, transparent) 32%, transparent 42%);
+    background-size: var(--hero-grain-size, 160px 160px), auto, auto; }
+  /* nothing may darken the top of 01, or it reads darker than the hero right at the seam: the vignette only works on the lower half */
+  .page-tacos .pr-table::after { -webkit-mask: linear-gradient(transparent 30%, #000 55%, transparent 85%); mask: linear-gradient(transparent 30%, #000 55%, transparent 85%); }
+  /* 02 gets the same grain, and its top is left undarkened too, so the orange meets the orange across the tear */
+  .page-tacos .pr-detail { background-image: var(--hero-grain, var(--pr-grain)), linear-gradient(var(--seam2) 30px, var(--pr-dred) 480px); background-size: var(--hero-grain-size, auto), auto; }
+  .page-tacos .pr-detail::after { -webkit-mask: linear-gradient(transparent 15%, #000 50%); mask: linear-gradient(transparent 15%, #000 50%); }
+  /* the hero's rays carry on faintly below the seam, offset half a ray from the hero's (lit where the hero is dark), so the two alternate across the tear */
+  .page-tacos .pr-table::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 72% calc(30px - .78 * max(100svh, 620px)), transparent 0 6deg, rgba(255, 255, 255, .17) 6deg 12deg);
+    -webkit-mask: linear-gradient(#000 40px, transparent 50%); mask: linear-gradient(#000 40px, transparent 50%); }
+}
+/* 01 → 02 seam: big words drifting across it — outlined TACOS one way, faint filled MUSIC the other.
+   A zero-height strip between the two sections, drawn over both (02 overlaps 01 by the tear) */
+.pr-seam { position: relative; z-index: 2; height: 0; pointer-events: none; }
+.pr-seam__in { position: absolute; left: 0; right: 0; top: -260px; height: 400px; overflow: hidden; }
+.pr-seam__row { position: absolute; left: 0; top: 70px; white-space: nowrap; transform: rotate(-5deg); transform-origin: 0 50%; }
+.pr-seam__row + .pr-seam__row { top: 190px; }
+.pr-seam__row span { display: inline-block; font: 400 clamp(118px, 9vw, 150px)/1 var(--f-blk); color: transparent; -webkit-text-stroke: 2px rgba(255, 248, 225, .75); animation: pr-seam-flow 26s linear infinite; }
+.pr-seam__row + .pr-seam__row span { color: rgba(142, 42, 34, .22); -webkit-text-stroke: 0; animation: pr-seam-back 30s linear infinite; }
+@keyframes pr-seam-flow { to { transform: translateX(-50%); } }
+@keyframes pr-seam-back { from { transform: translateX(-50%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-seam__row span { animation: none !important; } }
+/* wide screens: the 01 print hangs low and the rows run much longer, so drop the seam further and tilt less */
+@media (min-width: 769px) { .pr-table { padding-bottom: calc(clamp(28px, 4vw, 64px) + 300px); } .pr-seam__row { transform: rotate(-2deg); } }
+.pr-detail { --seam2: #F0892E; background-color: var(--pr-dred); color: #F3E6CF; background-image: var(--pr-grain), linear-gradient(var(--seam2) 30px, var(--pr-dred) 480px); } /* 02 starts from the orange 01 ends on, then turns red */
 
 /* shared magazine parts */
 .pr-head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid currentColor;
@@ -730,6 +759,12 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
     radial-gradient(40% 55% at 0% 15%, rgba(255, 150, 60, .07), transparent 70%),
     radial-gradient(40% 55% at 100% 85%, rgba(255, 90, 110, .06), transparent 70%),
     radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(10, 5, 0, .16) 100%); }
+
+/* torn-paper top edge where the colour changes (01 cream under the hero, 02 red, menu black, access cream): the section overlaps the one above by the tear */
+.pr-table, .pr-detail, .pr-menu, .pr-map { --tear: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040%20L12.9%2020.3%20L20.5%2013.4%20L32.7%2019.1%20L39.8%2027.3%20L54.0%2017.0%20L64.0%2025.2%20L79.2%209.7%20L92.2%2013.2%20L107.6%2011.5%20L121.5%2018.7%20L129.9%209.1%20L149.1%2029.3%20L156.8%2017.8%20L176.1%2012.2%20L188.0%2020.1%20L203.4%2014.2%20L211.8%2029.7%20L224.0%2013.1%20L237.7%2015.3%20L245.9%2025.0%20L256.8%2015.7%20L263.9%2028.4%20L273.2%2027.5%20L285.8%2013.2%20L300.3%2016.8%20L316.9%2022.4%20L324.8%2012.9%20L337.1%2010.0%20L343.8%2017.1%20L359.3%2022.2%20L378.7%2015.1%20L390.8%2018.9%20L402.9%2026.4%20L400%2040Z%22%2F%3E%3C%2Fsvg%3E"); margin-top: -30px; padding-top: calc(clamp(28px, 4vw, 64px) + 30px);
+  filter: drop-shadow(0 -3px 0 rgba(0, 0, 0, .12));
+  -webkit-mask: var(--tear) 0 0 / 100% 32px repeat-x, linear-gradient(#000 0 0) 0 31px / 100% 100% no-repeat;
+  mask: var(--tear) 0 0 / 100% 32px repeat-x, linear-gradient(#000 0 0) 0 31px / 100% 100% no-repeat; }
 
 /* ---------- MENU (shop menu split into its three rows) ---------- */
 .pr-menu { background-color: #17130F; color: #E9DCC0; }
