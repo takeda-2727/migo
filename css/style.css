@@ -605,7 +605,14 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   /* door-sticker logo: from the top of the screen down to just above the card, left side (the skeleton has the right).
      Sits above the fixed header (z 120): on phones the header only has the two page links, on the right. */
   .page-tacos .t-hero__logo { display: block; position: absolute; z-index: 121; left: 18px; top: 8px;
-    height: calc(var(--slides-top) - 32px - 22px); width: auto; }
+    height: calc(var(--slides-top) - 32px - 22px); aspect-ratio: 560 / 688; }
+  /* the record turns slowly; the MIGO banner and the Daikanyama line stay still on a second copy laid on top
+     (disc: centre 280,350 / radius 278 of the 560x688 image) */
+  .page-tacos .t-hero__logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .page-tacos .t-hero__logo-disc { clip-path: ellipse(49.6% 40.4% at 50% 50.9%); transform-origin: 50% 50.9%; animation: spin 14s linear infinite; }
+  .page-tacos .t-hero__logo-still { -webkit-mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%);
+    mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%); }
+  @media (prefers-reduced-motion: reduce) { .page-tacos .t-hero__logo-disc { animation: none; } }
   /* card from the left edge, straddling the frame's top: thin line, cream gap, thin line (like the frame) */
   .page-tacos .t-hero__card { display: flex; flex-direction: column; justify-content: center; position: absolute; z-index: 4; left: 0;
     top: calc(var(--slides-top) - 32px); height: 62px; padding: 0 30px 0 18px; background: var(--crema); color: var(--noche); pointer-events: none;
