@@ -640,7 +640,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   /* the header logo, set in the card (same face as the loader) on two lines so the card stays clear of the skeleton */
   .page-tacos .t-hero__card b { font: 400 20px/1.05 var(--f-script); white-space: nowrap; }
   /* skeleton peeking over the slideshow: the poncho hem (89% down the image) sits on the slideshow top, the hands hang over it */
-  .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 5; right: 2%; top: var(--slides-top); transform: translateY(-89%); width: 46%; height: auto; pointer-events: none; }
+  .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 5; right: 2%; top: var(--slides-top); translate: 0 -89%; width: 46%; height: auto; pointer-events: none; }
   .page-tacos .t-hero__title { align-self: end; margin: 0 0 18px; font-size: clamp(88px, 27vw, 150px); }
   .page-tacos .t-hero__title small { font-size: .24em; margin-top: .3em; }
 
@@ -662,6 +662,14 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
 
 /* ---------- Daikanyama — hero photo strips (phones only, see the 768px block) ---------- */
 .t-hero__slides, .t-hero__peek, .t-hero__card, .t-hero__logo, .t-hero__gl { display: none; }
+/* the peeking skeleton sways from its hands on the frame top and now and then shakes with a laugh (phones and PC; the lift is on `translate`) */
+.t-hero__peek { transform-origin: 50% 89%; animation: peek-sway 10s ease-in-out infinite; }
+@keyframes peek-sway {
+  0%, 100% { transform: rotate(0); } 15% { transform: rotate(-3deg); } 35% { transform: rotate(3deg); } 50% { transform: rotate(0); }
+  56% { transform: translateY(-2%) rotate(-2deg); } 58% { transform: rotate(2deg); } 60% { transform: translateY(-2%) rotate(-2deg); } 62% { transform: rotate(2deg); } 64% { transform: translateY(-1%) rotate(-1deg); } 66% { transform: rotate(0); }
+  80% { transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) { .t-hero__peek { animation: none; } }
 /* PC: the same pieces as the phone hero, laid out across the screen —
    the turning record logo on the left, the framed photo slideshow on the right with the skeleton peeking over it
    and the cream card on its top-left corner; the papel string (with its puppets) runs above everything */
@@ -681,7 +689,7 @@ body.page-tacos::after { display: none; } /* pure white ground: no film grain */
   .page-tacos .t-hero__logo-still { -webkit-mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%);
     mask: radial-gradient(ellipse 49.6% 40.4% at 50% 50.9%, transparent 99.5%, #000 100%), linear-gradient(#000 15.5%, transparent 15.5%); }
   .page-tacos .t-hero__peek { display: block; position: absolute; z-index: 3; left: calc(var(--pc-left) + var(--pc-w) * .56); top: var(--pc-top);
-    width: min(13vw, 25vh); height: auto; transform: translateY(-89%); pointer-events: none; }
+    width: min(13vw, 25vh); height: auto; translate: 0 -89%; pointer-events: none; }
   .page-tacos .t-hero__card { display: flex; flex-direction: column; justify-content: center; position: absolute; z-index: 4;
     left: calc(var(--pc-left) - 26px); top: calc(var(--pc-top) - 38px); height: 76px; padding: 0 34px; background: var(--crema); color: var(--noche);
     border: 1.5px solid var(--noche); border-radius: 40px; box-shadow: 0 0 0 5px var(--crema), 0 0 0 6.5px var(--noche); pointer-events: none; }
